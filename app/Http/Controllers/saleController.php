@@ -70,7 +70,7 @@ class saleController extends Controller
 
     public function saleList(Request $request){
         $actor = auth('admin')->user();
-        $query = SaleProduct::with('salesperson')->orderBy('id','desc');
+        $query = SaleProduct::with(['salesperson', 'customer', 'items'])->orderBy('date','desc')->orderBy('id','desc');
         // Non-admin users should only see their own generated bills
         if($actor && !$this->hasAdminPrivileges($actor)){
             $query->where('salespersonId', $actor->id);

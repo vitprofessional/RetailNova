@@ -132,4 +132,37 @@ class Ui30DesktopFixesTest extends TestCase
         $this->withHeader('User-Agent', 'Mozilla/5.0 (Linux; Android 13) Mobile')
             ->get(route('saleList'))->assertOk()->assertSee($label);
     }
+
+    public function test_desktop_sales_history_uses_receipt_cards_and_keeps_tenant_scoped_legacy_tools(): void
+    {
+        $inventory = $this->inventory(1);
+        $this->inventory(2);
+        $ownCustomer = Customer::forceCreate(['name' => 'Own desktop customer', 'mobile' => '01700000001', 'businessId' => 1]);
+        $foreignCustomer = Customer::forceCreate(['name' => 'Private foreign customer', 'mobile' => '01700000002', 'businessId' => 2]);
+        $actor = $this->actor('admin', 1);
+        $this->actingAs($actor, 'admin');
+        $ownSale = $this->sell($inventory, 1, false, $ownCustomer, ['payment_method' => 'cash']);
+        SaleProduct::forceCreate([
+            'invoice' => 'FOREIGN-DESKTOP-SALE', 'customerId' => $foreignCustomer->id, 'businessId' => 2,
+            'salespersonId' => $actor->id, 'date' => now()->toDateString(), 'grandTotal' => 999,
+            'paidAmount' => 999, 'curDue' => 0, 'payment_method' => 'cash',
+        ]);
+
+        $response = $this->withHeader('User-Agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)')
+            ->get(route('saleList'))
+            ->assertOk()
+            ->assertSee('data-sales-list', false)
+            ->assertSee('data-sales-summary', false)
+            ->assertSee('data-sales-card', false)
+            ->assertSee('salesCardsSearch', false)
+            ->assertSee('data-sales-tools', false)
+            ->assertSee(route('newsale'))
+            ->assertSee(route('invoicePage', ['id' => $ownSale->id]))
+            ->assertSee('Own desktop customer')
+            ->assertDontSee('Private foreign customer');
+
+        $document = new \DOMDocument();
+        @$document->loadHTML('<?xml encoding="UTF-8">'.$response->getContent());
+        $this->assertCount(1, (new \DOMXPath($document))->query('//*[@data-sales-card]'));
+    }
 }

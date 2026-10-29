@@ -8,6 +8,7 @@ use App\Models\InvoiceItem;
 use App\Models\Product;
 use App\Models\ProductStock;
 use App\Models\SaleProduct;
+use App\Support\LocalizedNumber;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Carbon;
 
@@ -27,21 +28,23 @@ if ($businessId < 1) {
 
 $categories = [];
 for ($index = 1; $index <= 8; $index++) {
-    $name = 'ডেমো বিভাগ '.$index;
-    $category = App\Models\Category::withoutGlobalScopes()->where('businessId', $businessId)->where('name', $name)->first() ?? new App\Models\Category();
+    $oldName = 'ডেমো বিভাগ '.$index;
+    $name = 'ডেমো বিভাগ '.LocalizedNumber::digits($index, 'bn');
+    $category = App\Models\Category::withoutGlobalScopes()->where('businessId', $businessId)->whereIn('name', [$oldName, $name])->first() ?? new App\Models\Category();
     $category->forceFill(['businessId' => $businessId, 'name' => $name])->save();
     $categories[] = $category;
 }
 
 $products = [];
 for ($index = 1; $index <= 30; $index++) {
-    $name = 'ডেমো প্রোডাক্ট '.str_pad((string) $index, 2, '0', STR_PAD_LEFT);
-    $product = Product::withoutGlobalScopes()->firstOrNew(['businessId' => $businessId, 'name' => $name]);
+    $oldName = 'ডেমো প্রোডাক্ট '.str_pad((string) $index, 2, '0', STR_PAD_LEFT);
+    $name = 'ডেমো প্রোডাক্ট '.LocalizedNumber::digits(str_pad((string) $index, 2, '0', STR_PAD_LEFT), 'bn');
+    $product = Product::withoutGlobalScopes()->where('businessId', $businessId)->whereIn('name', [$oldName, $name])->first() ?? new Product();
     $product->forceFill([
         'businessId' => $businessId,
         'name' => $name,
-        'brand' => 'ডেমো ব্র্যান্ড '.(($index % 4) + 1),
-        'category' => $categories[($index - 1) % 8]->name,
+        'brand' => 'ডেমো ব্র্যান্ড '.LocalizedNumber::digits((($index % 4) + 1), 'bn'),
+        'category' => $categories[($index - 1) % 8]->getRawOriginal('name'),
         'unitName' => 'পিস',
         'quantity' => '5',
         'details' => null,
