@@ -7,6 +7,7 @@
     <title>@yield('title', isset($pageTitle) ? $pageTitle : config('app.name', 'Retail Nova'))</title>
 
     <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/retailnova-mark.svg') }}">
     <link rel="shortcut icon" href="{{asset('eshop')}}/assets/images/favicon.ico" />
     <link rel="stylesheet" href="{{asset('eshop')}}/assets/css/backend-plugin.min.css">
     <link rel="stylesheet" href="{{asset('eshop')}}/assets/css/backende209.css?v=1.0.0">

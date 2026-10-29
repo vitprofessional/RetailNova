@@ -1,21 +1,6 @@
 @php
-    $rnDesktopNavigation = app(\App\Services\BusinessNavigation::class)->groups();
-    $rnDesktopGroups = [
-        ['dashboard', 'desktop.home', 'ri-home-5-line', null],
-        ['sale', 'sales_management', 'ri-shopping-bag-3-line', 'newsale'],
-        ['parchase', 'new_purchase', 'ri-inbox-archive-line', 'addPurchase'],
-        ['category', 'product_catalog', 'ri-box-3-line', 'productlist'],
-        ['product', 'customer_directory', 'ri-group-line', 'addCustomer'],
-        ['product', 'supplier_directory', 'ri-truck-line', 'addSupplier'],
-        ['account', 'new_expense', 'ri-receipt-line', 'expense.list'],
-        ['account', 'transactions', 'ri-safe-2-line', 'account.transactions'],
-        ['reports', 'reports_analytics', 'ri-bar-chart-box-line', 'reports.business'],
-        ['settings', 'business_settings', 'ri-settings-3-line', 'addBusinessSetupPage'],
-    ];
-    $rnDesktopItems = collect($rnDesktopNavigation)->mapWithKeys(fn ($group) => [$group['id'] => $group]);
-    $rnDesktopCurrentGroup = collect($rnDesktopNavigation)->first(function ($group) {
-        return collect($group['items'])->contains(fn ($item) => request()->routeIs(...$item['active']));
-    });
+    $rnDesktopGroups = app(\App\Services\DesktopNavigation::class)->sections();
+    $rnDesktopCurrent = collect($rnDesktopGroups)->first(fn ($group) => $group['active']);
     $rnDesktopActor = auth('admin')->user();
     $rnDesktopInitials = collect(preg_split('/\s+/u', trim((string) ($rnDesktopActor?->fullName ?? ''))))
         ->filter()->take(2)->map(fn ($part) => mb_substr($part, 0, 1))->implode('');
@@ -31,7 +16,11 @@
 <header class="rn-desktop-shell" data-desktop-shell style="display:none">
     <div class="rn-d-topbar">
         <a class="rn-d-brand" href="{{ route('dashboard') }}" aria-label="{{ __('navigation.dashboard') }}">
-            <img src="{{ asset('logo.png') }}" alt="" width="35" height="35">
+            <svg class="rn-d-brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                <path d="M5 5v30M8 5v30" class="rn-d-brand-binding"/>
+                <rect x="10" y="4" width="27" height="32" rx="5" class="rn-d-brand-paper"/>
+                <text x="23.5" y="27" text-anchor="middle" class="rn-d-brand-glyph">র</text>
+            </svg>
             <span>রিটেইল নোভা</span>
         </a>
         <form class="rn-d-search" role="search" data-rn-quick-search action="{{ route('desktop.search') }}" method="get">
@@ -46,97 +35,40 @@
             @if(\Illuminate\Support\Facades\Route::has('newsale'))
                 <a class="rn-d-new-sale" href="{{ route('newsale') }}"><i class="ri-add-line" aria-hidden="true"></i>{{ __('desktop.new_sale') }} <kbd data-latin-ok>F2</kbd></a>
             @endif
-            <a class="rn-d-profile" href="{{ route('admin.profile.show') }}" aria-label="{{ __('navigation.my_profile') }}" title="{{ $rnDesktopActor?->fullName ?? __('navigation.my_profile') }}">{{ $rnDesktopInitials ?: 'র' }}</a>
+            @if(\Illuminate\Support\Facades\Route::has('admin.profile.show'))
+                <a class="rn-d-profile" href="{{ route('admin.profile.show') }}" aria-label="{{ __('navigation.my_profile') }}" title="{{ $rnDesktopActor?->fullName ?? __('navigation.my_profile') }}">{{ $rnDesktopInitials ?: 'র' }}</a>
+            @endif
         </div>
     </div>
-    <nav class="rn-d-main-nav" aria-label="{{ __('desktop.main_navigation') }}">
-        @foreach($rnDesktopGroups as [$groupId, $labelKey, $icon, $preferredRoute])
-            @php
-                $label = str_starts_with($labelKey, 'desktop.') ? __($labelKey) : __('navigation.'.$labelKey);
-                $group = $rnDesktopItems->get($groupId);
-                $availableItems = $group ? collect($group['items'])->filter(fn ($item) => \Illuminate\Support\Facades\Route::has($item['route'])) : collect();
-                $item = $preferredRoute
-                    ? $availableItems->first(fn ($item) => $item['route'] === $preferredRoute)
-                    : $availableItems->first();
-                $item = $item ?: $availableItems->first();
-                $matchedGroupItem = $availableItems->first(fn ($entry) => request()->routeIs(...$entry['active']));
-                $relatedSectionIds = match ($groupId) {
-                    'sale' => ['service'],
-                    'parchase' => [],
-                    default => [],
-                };
-                $relatedActive = collect($rnDesktopNavigation)
-                    ->whereIn('id', $relatedSectionIds)
-                    ->flatMap(fn ($section) => $section['items'])
-                    ->contains(fn ($entry) => request()->routeIs(...$entry['active']));
-                if ($groupId === 'sale') {
-                    $relatedActive = $relatedActive || request()->routeIs('returnSaleList', 'returnSale', 'rma.*');
-                } elseif ($groupId === 'parchase') {
-                    $relatedActive = request()->routeIs('purchase.return.*', 'returnPurchaseList', 'returnPurchase', 'serialList');
-                }
-                $active = $matchedGroupItem && (
-                    $groupId === 'product'
-                        ? $matchedGroupItem['route'] === $item['route']
-                        : ($groupId === 'account'
-                            ? str_starts_with($matchedGroupItem['route'], $preferredRoute === 'expense.list' ? 'expense.' : 'account.')
-                            : true)
-                ) || $relatedActive;
-            @endphp
-            @if($group && $item)
-                <div class="rn-d-nav-wrap" data-nav-group="{{ $groupId }}">
-                    <a class="rn-d-nav-item {{ $active ? 'is-active' : '' }}" href="{{ route($item['route']) }}" data-desktop-route="{{ $item['route'] }}" @if($active) aria-current="page" @endif @if($item['route'] === 'addPurchase') data-desktop-hotkey="F3" @endif>
-                        <span class="rn-d-nav-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
-                        <span>{{ $label }}</span>
-                        @if($item['route'] === 'productlist' && $rnDesktopLowStockCount > 0)<b class="rn-d-nav-badge">{{ \App\Support\LocalizedNumber::count($rnDesktopLowStockCount) }}</b>@endif
-                    </a>
-                </div>
+    <nav class="rn-d-main-nav" aria-label="{{ __('desktop.main_navigation') }}" data-desktop-main-nav>
+        @foreach($rnDesktopGroups as $group)
+            @php $mainItem = $group['primary_item']; @endphp
+            @if($mainItem)
+                <a class="rn-d-nav-item {{ $group['active'] ? 'is-active' : '' }}" href="{{ route($mainItem['route']) }}" data-nav-group="{{ $group['id'] }}" data-desktop-route="{{ $mainItem['route'] }}" @if($group['active']) aria-current="page" @endif @if($mainItem['route'] === 'addPurchase') data-desktop-hotkey="F3" @endif>
+                    <span class="rn-d-nav-icon"><i class="{{ $group['icon'] }}" aria-hidden="true"></i></span>
+                    <span>{{ __($group['key']) }}</span>
+                    @if($group['id'] === 'category' && $rnDesktopLowStockCount > 0)<b class="rn-d-nav-badge">{{ \App\Support\LocalizedNumber::count($rnDesktopLowStockCount) }}</b>@endif
+                </a>
+            @else
+                <span class="rn-d-nav-item is-unavailable" data-nav-group="{{ $group['id'] }}" aria-disabled="true"><span class="rn-d-nav-icon"><i class="{{ $group['icon'] }}" aria-hidden="true"></i></span><span>{{ __($group['key']) }}</span></span>
             @endif
         @endforeach
     </nav>
     @if(\Illuminate\Support\Facades\Route::has('addProduct'))<a class="rn-d-hotkey-target" data-desktop-hotkey="F4" href="{{ route('addProduct') }}" tabindex="-1" aria-hidden="true"></a>@endif
-    @php
-        $rnDesktopSectionRoute = request()->route()?->getName();
-        $rnDesktopSectionTarget = match ($rnDesktopCurrentGroup['id'] ?? null) {
-            'service' => $rnDesktopItems->get('sale'),
-            'warranty' => str_starts_with((string) $rnDesktopSectionRoute, 'returnPurchase')
-                || str_starts_with((string) $rnDesktopSectionRoute, 'purchase.return')
-                || $rnDesktopSectionRoute === 'serialList'
-                ? $rnDesktopItems->get('parchase') : $rnDesktopItems->get('sale'),
-            default => $rnDesktopCurrentGroup,
-        };
-        $rnDesktopSectionItems = $rnDesktopSectionTarget
-            ? collect($rnDesktopSectionTarget['items'])
-            : collect();
-        if (($rnDesktopSectionTarget['id'] ?? null) === 'sale') {
-            $rnDesktopSectionItems = $rnDesktopSectionItems
-                ->merge(collect($rnDesktopItems->get('warranty')['items'] ?? [])->filter(fn ($item) => in_array($item['route'], ['returnSaleList', 'rma.index'], true)))
-                ->merge($rnDesktopItems->get('service')['items'] ?? []);
-        } elseif (($rnDesktopSectionTarget['id'] ?? null) === 'parchase') {
-            $rnDesktopSectionItems = $rnDesktopSectionItems
-                ->merge(collect($rnDesktopItems->get('warranty')['items'] ?? [])->filter(fn ($item) => in_array($item['route'], ['returnPurchaseList', 'serialList'], true)));
-        }
-        $rnDesktopSectionItems = $rnDesktopSectionItems->filter(fn ($item) => \Illuminate\Support\Facades\Route::has($item['route']))->unique('route');
-        $rnDesktopSectionOrder = match ($rnDesktopSectionTarget['id'] ?? null) {
-            'sale' => ['newsale', 'saleList', 'returnSaleList', 'quotation.create', 'quotation.list', 'provideService', 'serviceProvideList', 'addServiceName', 'rma.index'],
-            'parchase' => ['addPurchase', 'purchaseList', 'returnPurchaseList', 'serialList'],
-            default => [],
-        };
-        if ($rnDesktopSectionOrder) {
-            $rnDesktopSectionItems = $rnDesktopSectionItems->sortBy(function ($item) use ($rnDesktopSectionOrder) {
-                $position = array_search($item['route'], $rnDesktopSectionOrder, true);
-                return $position === false ? 999 : $position;
-            })->values();
-        } else {
-            $rnDesktopSectionItems = $rnDesktopSectionItems->values();
-        }
-    @endphp
-    @if($rnDesktopCurrentGroup && $rnDesktopSectionItems->count() > 1)
-        <nav class="rn-d-section-nav" data-desktop-section-nav data-section-group="{{ $rnDesktopSectionTarget['id'] }}" aria-label="{{ __('desktop.section_navigation') }}">
-            <strong>{{ __('navigation.'.$rnDesktopSectionTarget['key']) }}</strong>
-            @foreach($rnDesktopSectionItems as $sectionItem)
-                @php $sectionActive = request()->routeIs(...$sectionItem['active']); @endphp
-                <a href="{{ route($sectionItem['route']) }}" data-desktop-route="{{ $sectionItem['route'] }}" class="{{ $sectionActive ? 'is-active' : '' }}" @if($sectionActive) aria-current="page" @endif @if($sectionItem['route'] === 'addPurchase') data-desktop-hotkey="F3" @elseif($sectionItem['route'] === 'addProduct') data-desktop-hotkey="F4" @endif>{{ __('navigation.'.$sectionItem['key']) }}</a>
+    @if($rnDesktopCurrent && count($rnDesktopCurrent['tabs']) > 0)
+        <nav class="rn-d-section-nav" data-desktop-section-nav data-section-group="{{ $rnDesktopCurrent['id'] }}" aria-label="{{ __('desktop.section_navigation') }}">
+            @foreach($rnDesktopCurrent['tabs'] as $tab)
+                @php $tabActive = request()->routeIs(...$tab['active']); @endphp
+                <a href="{{ route($tab['route']) }}" data-desktop-route="{{ $tab['route'] }}" class="{{ $tabActive ? 'is-active' : '' }}" @if($tabActive) aria-current="page" @endif @if($tab['route'] === 'addPurchase') data-desktop-hotkey="F3" @elseif($tab['route'] === 'addProduct') data-desktop-hotkey="F4" @endif>{{ __('navigation.'.$tab['key']) }}</a>
             @endforeach
         </nav>
+        @if(!empty($rnDesktopCurrent['inner_tabs']) && request()->routeIs('provideService', 'serviceProvideList', 'addServiceName'))
+            <nav class="rn-d-service-nav" data-desktop-service-nav aria-label="{{ __('navigation.service') }}">
+                @foreach($rnDesktopCurrent['inner_tabs'] as $tab)
+                    @php $tabActive = request()->routeIs(...$tab['active']); @endphp
+                    <a href="{{ route($tab['route']) }}" data-desktop-route="{{ $tab['route'] }}" class="{{ $tabActive ? 'is-active' : '' }}" @if($tabActive) aria-current="page" @endif>{{ __('navigation.'.$tab['key']) }}</a>
+                @endforeach
+            </nav>
+        @endif
     @endif
 </header>

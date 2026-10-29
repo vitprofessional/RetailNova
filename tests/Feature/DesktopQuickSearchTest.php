@@ -119,69 +119,32 @@ class DesktopQuickSearchTest extends TestCase
             'password' => bcrypt('test-only'), 'businessId' => $business->id, 'role' => 'admin',
         ]);
         $this->actingAs($actor, 'admin');
-        $groups = collect(app(BusinessNavigation::class)->groups())->keyBy('id');
-
-        foreach ([
-            ['sale', 'saleList'],
-            ['parchase', 'purchaseList'],
-            ['category', 'productlist'],
-            ['product', 'addCustomer'],
-            ['service', 'provideService'],
-            ['warranty', 'returnSaleList'],
-            ['account', 'expense.list'],
-            ['reports', 'reports.business'],
-            ['settings', 'addBusinessSetupPage'],
-        ] as [$groupId, $routeName]) {
-            if (!\Route::has($routeName) || !$groups->has($groupId)) {
-                continue;
-            }
-            $expectedItems = collect($groups->get($groupId)['items']);
-            $sectionGroup = $groupId;
-            if (in_array($groupId, ['sale', 'service', 'warranty'], true)) {
-                $sectionGroup = 'sale';
-                $expectedItems = collect($groups->get('sale')['items'])
-                    ->merge($groups->get('service')['items'] ?? [])
-                    ->merge(collect($groups->get('warranty')['items'] ?? [])->filter(fn ($item) => in_array($item['route'], ['returnSaleList', 'rma.index'], true)));
-            } elseif ($groupId === 'parchase') {
-                $expectedItems = $expectedItems->merge(collect($groups->get('warranty')['items'] ?? [])->filter(fn ($item) => in_array($item['route'], ['returnPurchaseList', 'serialList'], true)));
-            }
-            $expected = $expectedItems
-                ->filter(fn ($item) => \Route::has($item['route']))
-                ->unique('route');
-            $sectionOrder = match ($sectionGroup) {
-                'sale' => ['newsale', 'saleList', 'returnSaleList', 'quotation.create', 'quotation.list', 'provideService', 'serviceProvideList', 'addServiceName', 'rma.index'],
-                'parchase' => ['addPurchase', 'purchaseList', 'returnPurchaseList', 'serialList'],
-                default => [],
-            };
-            if ($sectionOrder) {
-                $expected = $expected->sortBy(fn ($item) => (($position = array_search($item['route'], $sectionOrder, true)) === false) ? 999 : $position);
-            }
-            $expected = $expected->pluck('route')->values()->all();
-            $response = $this->get(route($routeName))->assertOk()->assertSee('data-desktop-section-nav', false);
-            $this->assertSame($expected, $this->sectionRoutes($response->getContent()), $groupId);
-            $response->assertSee('data-section-group="'.$sectionGroup.'"', false);
-            $response->assertDontSee('rn-d-nav-menu', false);
-            $this->assertContains($this->mainRouteForGroup($response->getContent(), $sectionGroup), $expected, $groupId);
-        }
+        app()->setLocale('bn');
+        $sections = app(\App\Services\DesktopNavigation::class)->sections();
+        $this->assertCount(10, $sections);
+        $this->assertSame(
+            ['হোম','বিক্রি','কেনা','প্রোডাক্ট ও স্টক','কাস্টমার','সাপ্লায়ার','খরচ','ক্যাশবক্স','রিপোর্ট','সেটিংস'],
+            collect($sections)->map(fn ($section) => __($section['key']))->all()
+        );
+        $allowed = collect(app(BusinessNavigation::class)->groups())->flatMap(fn ($group) => $group['items'])->pluck('route')->unique()->all();
+        $covered = collect($sections)->flatMap(fn ($section) => collect($section['tabs'])->merge($section['inner_tabs'] ?? [])->pluck('route'))->unique()->all();
+        $this->assertSame([], array_values(array_diff($allowed, $covered)), 'Every authorized source route must be represented in a department tab.');
 
         $sales = $this->get(route('saleList'))->assertOk();
-        $sales->assertSee('data-desktop-route="newsale"', false)
-            ->assertSee('data-desktop-route="saleList"', false);
+        $sales->assertSee('data-desktop-main-nav', false)
+            ->assertSee('data-section-group="sale"', false)
+            ->assertSee('data-desktop-route="newsale"', false)
+            ->assertSee('data-desktop-route="saleList"', false)
+            ->assertDontSee('<strong>বিক্রি</strong>', false)
+            ->assertDontSee('rn-d-nav-menu', false);
         $this->assertContains('saleList', $this->activeDesktopRoutes($sales->getContent()));
 
         $actor->update(['role' => 'salesmanager']);
-        $salesGroups = collect(app(BusinessNavigation::class)->groups())->keyBy('id');
-        $authorized = collect($salesGroups->get('sale')['items'])
-            ->merge($salesGroups->get('service')['items'] ?? [])
-            ->merge(collect($salesGroups->get('warranty')['items'] ?? [])->filter(fn ($item) => in_array($item['route'], ['returnSaleList', 'rma.index'], true)));
-        $sectionOrder = ['newsale', 'saleList', 'returnSaleList', 'quotation.create', 'quotation.list', 'provideService', 'serviceProvideList', 'addServiceName', 'rma.index'];
-        $expected = $authorized->filter(fn ($item) => \Route::has($item['route']))->unique('route')
-            ->sortBy(fn ($item) => (($position = array_search($item['route'], $sectionOrder, true)) === false) ? 999 : $position)
-            ->pluck('route')->values()->all();
-        $response = $this->get(route('saleList'))->assertOk();
-        $this->assertSame($expected, $this->sectionRoutes($response->getContent()));
         $allowed = collect(app(BusinessNavigation::class)->groups())->flatMap(fn ($group) => $group['items'])->pluck('route')->all();
-        $this->assertSame([], array_values(array_diff($this->desktopRouteNames($response->getContent()), $allowed)));
-        $this->assertNotContains('audits.index', $allowed);
+        $response = $this->get(route('saleList'))->assertOk();
+        $renderedRoutes = $this->desktopRouteNames($response->getContent());
+        $this->assertSame([], array_values(array_diff($renderedRoutes, $allowed)));
+        $this->assertNotContains('audits.index', $renderedRoutes);
+        $this->assertNotContains('expense.list', $renderedRoutes);
     }
 }
