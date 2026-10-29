@@ -206,12 +206,11 @@ class BusinessOwnershipIntegrityTest extends TestCase
             ->assertSee('Catalog In Stock')
             ->assertSee('Catalog Low Stock')
             ->assertDontSee('Foreign Catalog Product')
-            ->assertSeeInOrder([
-                __('inventory.catalog_metrics_total'), 'data-stat-value="3"',
-                __('inventory.catalog_metrics_in_stock'), 'data-stat-value="1"',
-                __('inventory.catalog_metrics_low_stock'), 'data-stat-value="1"',
-                __('inventory.catalog_metrics_out_of_stock'), 'data-stat-value="1"',
-            ], false);
+            ->assertSee('data-product-summary', false)
+            ->assertSee('data-total="3"', false)
+            ->assertSee('data-in-stock="1"', false)
+            ->assertSee('data-low-stock="1"', false)
+            ->assertSee('data-out-of-stock="1"', false);
 
         $this->assertDatabaseHas('products', ['id' => $outOfStock->id, 'businessId' => 1]);
     }

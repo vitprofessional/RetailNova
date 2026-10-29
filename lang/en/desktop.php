@@ -93,4 +93,13 @@ return [
     'nav_cashbox' => 'Cashbox',
     'nav_reports' => 'Reports',
     'nav_settings' => 'Settings',
+    'product_count' => 'products',
+    'product_sort' => 'Sort by',
+    'product_sort_newest' => 'Newest first',
+    'product_sell' => 'Sell',
+    'product_buy' => 'Buy',
+    'product_price_missing' => 'Price not set',
+    'product_more_tools' => 'More tools',
+    'product_stock_label' => 'Stock',
+    'product_stock_suffix' => '',
 ];

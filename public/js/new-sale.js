@@ -6,6 +6,29 @@
   const feedback = document.getElementById('saleSearchFeedback');
   const rows = document.getElementById('productDetails');
   const t = (key, values) => window.RNTranslate(key, values);
+  // Desktop catalog cards can deep-link a product into the normal sale flow.
+  // The product is selected only after the signed-in customer's authorized
+  // catalog has populated the existing select control.
+  let requestedProduct = window.matchMedia('(min-width: 1024px)').matches
+    ? new URLSearchParams(window.location.search).get('addProduct')
+    : null;
+  const customerForRequestedProduct = document.getElementById('customerName');
+  const consumeRequestedProduct = () => {
+    if (!requestedProduct || product.disabled || customerForRequestedProduct?.dataset.customerReady !== '1') return;
+    const option = Array.from(product.options).find(item => item.value === requestedProduct);
+    if (!option) return;
+    product.value = option.value;
+    product.dispatchEvent(new Event('change', {bubbles: true}));
+    requestedProduct = null;
+    const url = new URL(window.location.href);
+    url.searchParams.delete('addProduct');
+    window.history.replaceState({}, '', url);
+  };
+  if (requestedProduct && customerForRequestedProduct) {
+    new MutationObserver(consumeRequestedProduct).observe(product, {childList: true, attributes: true, subtree: true});
+    new MutationObserver(consumeRequestedProduct).observe(customerForRequestedProduct, {attributes: true, attributeFilter: ['data-customer-ready', 'data-selection-version']});
+    customerForRequestedProduct.addEventListener('change', consumeRequestedProduct);
+  }
   const filter = () => {
     const query = search.value.trim().toLocaleLowerCase();
     let count = 0;

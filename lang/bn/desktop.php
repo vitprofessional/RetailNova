@@ -93,4 +93,13 @@ return [
     'nav_cashbox' => 'ক্যাশবক্স',
     'nav_reports' => 'রিপোর্ট',
     'nav_settings' => 'সেটিংস',
+    'product_count' => 'প্রোডাক্ট',
+    'product_sort' => 'সাজান',
+    'product_sort_newest' => 'নতুন আগে',
+    'product_sell' => 'বিক্রি',
+    'product_buy' => 'কিনুন',
+    'product_price_missing' => 'দাম নেই',
+    'product_more_tools' => 'আরও কাজ',
+    'product_stock_label' => 'স্টক',
+    'product_stock_suffix' => 'টি',
 ];

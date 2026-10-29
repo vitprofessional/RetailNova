@@ -7,6 +7,7 @@ use App\Models\Customer;
 use App\Models\InvoiceItem;
 use App\Models\Product;
 use App\Models\ProductStock;
+use App\Models\PurchaseProduct;
 use App\Models\SaleProduct;
 use App\Support\LocalizedNumber;
 use Illuminate\Contracts\Console\Kernel;
@@ -52,8 +53,30 @@ for ($index = 1; $index <= 30; $index++) {
     ])->save();
     $products[] = $product;
 
+    $stockQuantity = $index % 7 === 0 ? 0 : (($index % 5) + 1);
+    $buyPrice = 180 + ($index * 35);
+    $salePrice = $buyPrice + (int) round($buyPrice * 0.3);
+    $purchase = PurchaseProduct::withoutGlobalScopes()->firstOrNew([
+        'businessId' => $businessId,
+        'reference' => 'D2FIX-STOCK-'.str_pad((string) $index, 2, '0', STR_PAD_LEFT),
+    ]);
+    $purchase->forceFill([
+        'businessId' => $businessId,
+        'productName' => $product->id,
+        'supplier' => null,
+        'invoice' => 'D2FIX-PUR-'.str_pad((string) $index, 2, '0', STR_PAD_LEFT),
+        'purchase_date' => Carbon::today()->toDateString(),
+        'qty' => $stockQuantity,
+        'buyPrice' => $buyPrice,
+        'salePriceExVat' => $salePrice,
+        'salePriceInVat' => null,
+        'totalAmount' => $buyPrice * $stockQuantity,
+        'grandTotal' => $buyPrice * $stockQuantity,
+        'paidAmount' => $buyPrice * $stockQuantity,
+        'dueAmount' => 0,
+    ])->save();
     $stock = ProductStock::withoutGlobalScopes()->where('businessId', $businessId)->where('productId', $product->id)->first() ?? new ProductStock();
-    $stock->forceFill(['businessId' => $businessId, 'productId' => $product->id, 'currentStock' => $index % 7 === 0 ? 0 : (($index % 5) + 1)])->save();
+    $stock->forceFill(['businessId' => $businessId, 'productId' => $product->id, 'purchaseId' => $purchase->id, 'currentStock' => $stockQuantity])->save();
 }
 
 $customerNames = ['সাধারণ কাস্টমার', 'জামাল এন্টারপ্রাইজ', 'রহিম স্টোর', 'করিম ট্রেডার্স', 'নূর স্টোর'];

@@ -165,4 +165,31 @@ class Ui30DesktopFixesTest extends TestCase
         @$document->loadHTML('<?xml encoding="UTF-8">'.$response->getContent());
         $this->assertCount(1, (new \DOMXPath($document))->query('//*[@data-sales-card]'));
     }
+
+    public function test_desktop_product_catalog_uses_tenant_scoped_cards_and_preserves_legacy_tools(): void
+    {
+        $ownInventory = $this->inventory(1);
+        $foreignInventory = $this->inventory(2);
+        $actor = $this->actor('admin', 1);
+        $this->actingAs($actor, 'admin');
+
+        $response = $this->withHeader('User-Agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)')
+            ->get(route('productlist'))
+            ->assertOk()
+            ->assertSee('data-desktop-product-catalog', false)
+            ->assertSee('data-product-card', false)
+            ->assertSee('data-product-tools', false)
+            ->assertSee(route('addProduct'))
+            ->assertSee(route('barcode.index'))
+            ->assertSee(route('newsale', ['addProduct' => $ownInventory['product']->id]))
+            ->assertSee($ownInventory['product']->name)
+            ->assertSee(\App\Support\LocalizedNumber::money(150))
+            ->assertDontSee($foreignInventory['product']->name)
+            ->assertDontSee('rn-inventory-stat', false);
+
+        $document = new \DOMDocument();
+        @$document->loadHTML('<?xml encoding="UTF-8">'.$response->getContent());
+        $cards = (new \DOMXPath($document))->query('//*[@data-product-card]');
+        $this->assertCount(1, $cards, 'Only products owned by the authenticated business should be rendered.');
+    }
 }

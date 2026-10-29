@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\ProductUnit;
+use App\Models\PurchaseProduct;
 use Alert;
 use Illuminate\Support\Facades\Auth;
 use App\Models\ProductStock;
@@ -194,6 +195,16 @@ class productController extends Controller
                     $data = $productQuery->get()->filter(fn (Product $product) => $product->is_low_stock)->values();
                 } else {
                     $data = $productQuery->get();
+                }
+                $latestPurchases = $workflow->scoped(PurchaseProduct::query())
+                    ->whereIn('productName', $data->pluck('id'))
+                    ->orderByDesc('id')
+                    ->get(['productName', 'salePriceInVat', 'salePriceExVat'])
+                    ->unique('productName')
+                    ->keyBy('productName');
+                foreach ($data as $product) {
+                    $purchase = $latestPurchases->get($product->id);
+                    $product->setAttribute('catalog_price', $purchase?->salePriceInVat ?? $purchase?->salePriceExVat);
                 }
                 $stockSummary = ['total' => $data->count(), 'in_stock' => 0, 'low_stock' => 0, 'out_of_stock' => 0];
                 foreach ($data as $product) {
