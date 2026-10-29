@@ -8,7 +8,9 @@
         : ($hour >= 17 && $hour < 21 ? __('dashboard.good_evening') : __('dashboard.good_night')));
     $formatDashboardMoney = static function ($amount) use ($dashboardCurrencySymbol, $dashboardCurrencyPosition, $dashboardCurrencyNegParentheses) {
         $number = is_numeric($amount) ? (float) $amount : 0.0;
-        $formatted = number_format(abs($number), 2, '.', ',');
+        $absolute = abs($number);
+        $formatted = number_format($absolute, floor($absolute) === $absolute ? 0 : 2, '.', ',');
+        $formatted = \App\Support\LocalizedNumber::digits($formatted);
         $value = $dashboardCurrencyPosition === 'right'
             ? $formatted . "\u{00A0}" . $dashboardCurrencySymbol
             : $dashboardCurrencySymbol . $formatted;

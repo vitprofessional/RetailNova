@@ -7,6 +7,7 @@ use App\Models\AdminUser;
 use App\Models\BusinessSetup;
 use App\Models\Customer;
 use App\Models\InvoiceItem;
+use App\Models\Product;
 use App\Models\SaleProduct;
 use App\Services\DashboardToday;
 use Carbon\Carbon;
@@ -28,6 +29,8 @@ class DesktopDashboardTodayTest extends TestCase
         ]);
         Customer::forceCreate(['businessId'=>1,'name'=>'North Customer','openingBalance'=>25]);
         Customer::forceCreate(['businessId'=>2,'name'=>'South Customer','openingBalance'=>900]);
+        Product::forceCreate(['businessId'=>1,'name'=>'North Product','quantity'=>'5']);
+        Product::forceCreate(['businessId'=>2,'name'=>'South Product','quantity'=>'5']);
         Account::forceCreate(['businessId'=>1,'account_code'=>'1000','account_name'=>'Cash','account_type'=>'asset','current_balance'=>410,'opening_balance'=>0,'is_active'=>true]);
         Account::forceCreate(['businessId'=>1,'account_code'=>'1100','account_name'=>'Bank Account','account_type'=>'asset','current_balance'=>800,'opening_balance'=>0,'is_active'=>true]);
         Account::forceCreate(['businessId'=>2,'account_code'=>'1000','account_name'=>'Cash','account_type'=>'asset','current_balance'=>9900,'opening_balance'=>0,'is_active'=>true]);
@@ -57,6 +60,11 @@ class DesktopDashboardTodayTest extends TestCase
         $this->assertSame(425.0, $summary['due']);
         $this->assertSame(200.0, $summary['profit']);
         $this->assertSame(500.0, $summary['yesterday_sales']);
+        $this->assertSame(1, $summary['quick']['products']);
+        $this->assertSame(1, $summary['quick']['due_customers']);
+        $this->assertSame(0, $summary['quick']['today_purchases']);
+        $this->assertSame(0.0, $summary['quick']['today_expense']);
+        $this->assertSame(0, $summary['quick']['today_returns']);
         $this->assertSame(['SAL-NORTH-1','SAL-NORTH-0'], array_column($summary['recent'],'invoice'));
         $this->assertCount(7, $summary['series']['labels']);
         $this->assertCount(7, $summary['series']['due']);
@@ -77,6 +85,7 @@ class DesktopDashboardTodayTest extends TestCase
             ->assertSee(__('desktop.home_attention'))
             ->assertSee(__('desktop.home_quick_actions'))
             ->assertSee(__('desktop.home_recent_sales'))
+            ->assertSee('rn-d-home-receipts', false)
             ->assertDontSee('data-desktop-section-nav', false)
             ->assertDontSee('rn-financial-chart', false);
         $this->assertSame(6, substr_count($this->get(route('dashboard'))->getContent(), 'data-desktop-quick-action'));

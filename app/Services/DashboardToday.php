@@ -5,9 +5,12 @@ namespace App\Services;
 use App\Models\AdminUser;
 use App\Models\Account;
 use App\Models\Customer;
+use App\Models\ExpenseEntry;
 use App\Models\InvoiceItem;
 use App\Models\Product;
 use App\Models\ProductStock;
+use App\Models\PurchaseProduct;
+use App\Models\SaleReturn;
 use App\Models\SaleProduct;
 use App\Support\BusinessContext;
 use Carbon\Carbon;
@@ -64,6 +67,18 @@ class DashboardToday
             ->filter(fn (Product $product) => (int) $product->quantity > 0 && $product->total_stock < (int) $product->quantity)->count();
         $overdue = (clone $dueSales)->whereDate('date', '<=', $day->copy()->subDays(30)->toDateString())->count();
         $held = $this->own(SaleProduct::query(), $businessId)->whereIn('status', ['hold','Hold','on_hold'])->count();
+        $productCount = $this->own(Product::query(), $businessId)->count();
+        $todayPurchases = $this->own(PurchaseProduct::query(), $businessId)->whereDate('purchase_date', $day->toDateString());
+        $todayExpense = (float) $this->own(ExpenseEntry::query(), $businessId)->whereDate('expense_date', $day->toDateString())->sum('amount');
+        $todayReturns = $this->own(SaleReturn::query(), $businessId)->whereDate('created_at', $day->toDateString())->count();
+        $dueCustomerSaleIds = (clone $dueSales)->whereNotNull('customerId')->distinct()->pluck('customerId');
+        $dueCustomerCount = $this->own(Customer::query(), $businessId)->where(function ($query) use ($dueCustomerSaleIds) {
+            $query->whereRaw('CAST(COALESCE(openingBalance, 0) AS DECIMAL(14,2)) > 0');
+            if ($dueCustomerSaleIds->isNotEmpty()) $query->orWhereIn('id', $dueCustomerSaleIds);
+        })->count();
+        $monthSaleIds = $this->own(SaleProduct::query(), $businessId)
+            ->whereBetween('date', [$day->copy()->startOfMonth()->toDateString(), $day->toDateString()])->pluck('id');
+        $monthProfit = $monthSaleIds->isEmpty() ? 0.0 : (float) $this->own(InvoiceItem::query(), $businessId)->whereIn('saleId', $monthSaleIds)->sum('profitTotal');
         $recent = $this->own(SaleProduct::query()->with(['customer'])->withCount('items'), $businessId)
             ->orderByDesc('date')->orderByDesc('id')->limit(5)->get()
             ->map(fn (SaleProduct $sale) => [
@@ -81,6 +96,14 @@ class DashboardToday
             'due'=>$due,
             'profit'=>$todaySaleIds->isEmpty() ? 0.0 : (float)$this->own(InvoiceItem::query(),$businessId)->whereIn('saleId',$todaySaleIds)->sum('profitTotal'),
             'count'=>$todaySaleIds->count(),'recent'=>$recent,
+            'month_profit'=>$monthProfit,
+            'quick'=>[
+                'today_purchases'=>(clone $todayPurchases)->count(),
+                'products'=>$productCount,
+                'due_customers'=>$dueCustomerCount,
+                'today_expense'=>$todayExpense,
+                'today_returns'=>$todayReturns,
+            ],
             'series'=>['labels'=>$labels,'sales'=>$sales,'cash'=>$cash,'profit'=>$profit,
                 'due'=>$this->dailyDueSeries($businessId, $day)],
             'attention'=>['low_stock'=>$lowStock,'overdue'=>$overdue,'held'=>$held],
