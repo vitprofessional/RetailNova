@@ -101,6 +101,8 @@ async function inspectPage(page) {
       if (el.matches('input,textarea') || el.closest('[data-latin-ok]') || el.closest('[aria-hidden="true"]')) return false;
       return /[0-9]/.test(el.textContent);
     }).slice(0, 30).map(el => ({ text: el.textContent.trim().slice(0,80), tag: el.tagName.toLowerCase(), className: typeof el.className === 'string' ? el.className : '' })) : [];
+    const bannedTerms = document.documentElement.lang.startsWith('bn') ? leaves.filter(el => /(?:^|[^\p{L}\p{M}])(?:মহাজন|পণ্য|মাল|বেচা|ক্রয়)(?=$|[^\p{L}\p{M}])/u.test(el.textContent.trim()))
+      .slice(0, 20).map(el => ({ text: el.textContent.trim().slice(0,100), tag: el.tagName.toLowerCase() })) : [];
     const dangerProbe = document.createElement('span');
     dangerProbe.style.color = 'var(--rn-color-danger)';
     document.body.appendChild(dangerProbe);
@@ -211,7 +213,7 @@ async function inspectPage(page) {
       range.selectNodeContents(el);
       return range.getClientRects().length > 1 || el.scrollWidth > el.clientWidth;
     }).map(el => el.textContent.trim().slice(0,40));
-    return { badFont, badSize, overflow, desktopOnlyVisible, nestedCards, latinDigits, negativeMoney, emptyAvatars, headingGutter, nativeDialogs, brokenActionIcons, overlappingControls, stickyCoveredFields, bottomSpacing, shortPageScroll, unwrappedFlash, wrappedNumbers, isDocument };
+    return { badFont, badSize, overflow, desktopOnlyVisible, nestedCards, latinDigits, bannedTerms, negativeMoney, emptyAvatars, headingGutter, nativeDialogs, brokenActionIcons, overlappingControls, stickyCoveredFields, bottomSpacing, shortPageScroll, unwrappedFlash, wrappedNumbers, isDocument };
   });
 }
 
@@ -490,7 +492,7 @@ async function main() {
           await page.screenshot({ path: path.join(out, 'scroll-end', slug + '.png'), fullPage: false });
           await page.evaluate(() => window.scrollTo(0, 0));
         }
-        for (const check of ['badFont','badSize','nestedCards','latinDigits','negativeMoney','emptyAvatars','headingGutter','nativeDialogs','brokenActionIcons','overlappingControls','stickyCoveredFields','bottomSpacing','shortPageScroll','desktopOnlyVisible','unwrappedFlash']) if (result[check].length) findings.push({ page: url, check, details: result[check] });
+        for (const check of ['badFont','badSize','nestedCards','latinDigits','bannedTerms','negativeMoney','emptyAvatars','headingGutter','nativeDialogs','brokenActionIcons','overlappingControls','stickyCoveredFields','bottomSpacing','shortPageScroll','desktopOnlyVisible','unwrappedFlash']) if (result[check].length) findings.push({ page: url, check, details: result[check] });
         if (result.wrappedNumbers.length) findings.push({ page: url, check: 'wrapped-numbers', details: result.wrappedNumbers });
         if (result.overflow) findings.push({ page: url, check: 'horizontal-overflow' });
         if (result.isDocument) {

@@ -60,8 +60,8 @@ class MobileQualityAuditSeeder extends Seeder
         // This account is a disposable fixture. A Bengali name avoids false Latin-digit findings.
         $actor->forceFill(['fullName' => 'পরীক্ষা প্রশাসক', 'preferred_locale' => 'bn'])->save();
         $customer = $this->firstOrCreate(Customer::class, ['businessId' => $businessId, 'name' => 'অডিট কাস্টমার'], ['mobile' => '01700000000']);
-        $supplier = $this->firstOrCreate(Supplier::class, ['businessId' => $businessId, 'name' => 'অডিট মহাজন'], ['mobile' => '01800000000']);
-        $product = $this->firstOrCreate(Product::class, ['businessId' => $businessId, 'name' => 'অডিট পণ্য']);
+        $supplier = $this->firstOrCreate(Supplier::class, ['businessId' => $businessId, 'name' => 'অডিট সাপ্লায়ার'], ['mobile' => '01800000000']);
+        $product = $this->firstOrCreate(Product::class, ['businessId' => $businessId, 'name' => 'অডিট প্রোডাক্ট']);
         $this->firstOrCreate(Account::class,
             ['businessId' => $businessId, 'account_code' => 'MOBILE-AUDIT-CASH-'.$businessId],
             ['account_name' => 'অডিট ক্যাশ অ্যাকাউন্ট', 'account_type' => Account::TYPE_ASSET,
@@ -98,7 +98,7 @@ class MobileQualityAuditSeeder extends Seeder
         );
         $this->firstOrCreate(QuotationItem::class,
             ['businessId' => $businessId, 'quotation_id' => $quotation->id, 'product_id' => $product->id],
-            ['description' => 'অডিট পণ্য', 'qty' => 1, 'unit_price' => 150,
+            ['description' => 'অডিট প্রোডাক্ট', 'qty' => 1, 'unit_price' => 150,
                 'discount_percent' => 0, 'discount_amount' => 0, 'line_total' => 150]
         );
 

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'product' => 'পণ্য',
+    'product' => 'প্রোডাক্ট',
     'quantity' => 'পরিমাণ',
     'rate' => 'দর',
     'amount' => 'মোট',

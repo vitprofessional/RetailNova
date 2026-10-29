@@ -46,12 +46,12 @@ for(const locale of ['en','bn'])for(const width of [320,360,375,390,430,576,768,
  check(baseLayout.cols===(width>=1200?2:1),'Summary placement mismatch');check(!baseLayout.overflow,'Empty purchase overflow');
  check(await page.locator('[data-purchase-leave]').count()===2,'Back/Cancel missing');
  await page.locator('#supplierName').selectOption(String(fixture.supplierId));check(await page.locator('#productName').isEnabled(),'Supplier did not enable products');
- const selectedProductHelp=locale==='en'?'Product selected. Select Add To List to include it.':'পণ্য নির্বাচন করা হয়েছে। তালিকায় যোগ করতে বোতামটি চাপুন।';
- const chooseProductHelp=locale==='en'?'Supplier selected. Choose a product to add.':'মহাজন নির্বাচন করা হয়েছে। যোগ করতে একটি পণ্য বেছে নিন।';
+ const selectedProductHelp=locale==='en'?'Product selected. Select Add To List to include it.':'প্রোডাক্ট নির্বাচন করা হয়েছে। তালিকায় যোগ করতে বোতামটি চাপুন।';
+ const chooseProductHelp=locale==='en'?'Supplier selected. Choose a product to add.':'সাপ্লায়ার নির্বাচন করা হয়েছে। যোগ করতে একটি প্রোডাক্ট বেছে নিন।';
  check(await page.locator('[data-purchase-supplier-help]').innerText()===(await page.locator('#productName').inputValue()?selectedProductHelp:chooseProductHelp),'Supplier helper did not follow actual selection state');
  for(const id of fixture.productIds){
   await page.locator('#productName').selectOption(String(id));
-  check(await page.locator('[data-purchase-supplier-help]').innerText()===(locale==='en'?'Product selected. Select Add To List to include it.':'পণ্য নির্বাচন করা হয়েছে। তালিকায় যোগ করতে বোতামটি চাপুন।'),'Product helper did not follow selection state');
+  check(await page.locator('[data-purchase-supplier-help]').innerText()===(locale==='en'?'Product selected. Select Add To List to include it.':'প্রোডাক্ট নির্বাচন করা হয়েছে। তালিকায় যোগ করতে বোতামটি চাপুন।'),'Product helper did not follow selection state');
   await page.locator('#addProductRow').press('Enter');
  }
  await page.waitForFunction(()=>document.querySelectorAll('#productDetails tr').length===2);

@@ -5,7 +5,7 @@ return [
     'home' => 'হোম',
     'section_navigation' => 'এই অংশের পাতা',
     'new_sale' => 'নতুন বিক্রি',
-    'product' => 'পণ্য',
+    'product' => 'প্রোডাক্ট',
     'customer' => 'কাস্টমার',
     'sale_invoice' => 'বিক্রির চালান',
     'purchase_invoice' => 'কেনার চালান',

@@ -105,6 +105,8 @@ fs.mkdirSync(output, { recursive: true });
         const oldTop=document.querySelector('.rn-topbar');
         const gold=(el)=>{const c=getComputedStyle(el).backgroundColor;return c==='rgb(242, 179, 61)';};
         const money=[...document.querySelectorAll('.rn-d-money')].filter(visible).filter(el=>{const r=el.getBoundingClientRect();return r.width<el.scrollWidth;});
+        const bannedTerms=[...document.querySelectorAll('body *')].filter(el=>el.children.length===0&&visible(el)&&/(?:^|[^\p{L}\p{M}])(?:মহাজন|পণ্য|মাল|বেচা|ক্রয়)(?=$|[^\p{L}\p{M}])/u.test(el.textContent.trim()))
+          .slice(0,20).map(el=>({text:el.textContent.trim().slice(0,100),tag:el.tagName.toLowerCase()}));
         const mainNav=shell?.querySelector('.rn-d-main-nav');
         const sectionNav=shell?.querySelector('.rn-d-section-nav');
         const mainActive=mainNav?.querySelector('[aria-current="page"]');
@@ -113,6 +115,7 @@ fs.mkdirSync(output, { recursive: true });
         const activeGroup=mainActive?.closest('[data-nav-group]')?.dataset.navGroup||null;
         return {shell:visible(shell),topRows:visible(shell?.querySelector('.rn-d-topbar'))&&visible(shell?.querySelector('.rn-d-main-nav')),
           sidebar:visible(side),legacyTopbar:visible(oldTop),overflow:document.documentElement.scrollWidth>innerWidth,
+          bannedTerms,
           moneyWrap:money.slice(0,3).map(el=>el.innerText),
           activeNavigation:{sectionGroup,activeGroup,activeTabs:sectionActive.length},
           navCount:shell?.querySelectorAll('.rn-d-main-nav a').length||0,
@@ -120,6 +123,7 @@ fs.mkdirSync(output, { recursive: true });
       });
       if (!result.shell || !result.topRows || result.sidebar || result.legacyTopbar) findings.push({width,url,kind:'shell',result});
       if (result.overflow) findings.push({width,url,kind:'horizontal-overflow'});
+      if (result.bannedTerms.length) findings.push({width,url,kind:'banned-bengali-terms',details:result.bannedTerms});
       if (result.moneyWrap.length) findings.push({width,url,kind:'money-wrap',details:result.moneyWrap});
       if (result.activeNavigation.sectionGroup && result.activeNavigation.activeGroup !== result.activeNavigation.sectionGroup) findings.push({width,url,kind:'active-main-section',details:result.activeNavigation});
       if (result.activeNavigation.sectionGroup && result.activeNavigation.activeTabs !== 1) findings.push({width,url,kind:'active-section-tab',details:result.activeNavigation});

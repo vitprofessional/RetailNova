@@ -46,7 +46,7 @@ async function main() {
     if (toastText !== `ক্যাটাগরি যোগ হয়েছে — ${categoryName}`) throw new Error(`Unexpected category toast: ${toastText}`);
     const selectedCategory = await page.locator('#categoryList').inputValue();
 
-    await page.locator('#name').fill(`Q13 সম্পাদনা পণ্য ${Date.now()}`);
+    await page.locator('#name').fill(`Q13 সম্পাদনা প্রোডাক্ট ${Date.now()}`);
     await page.locator('form[data-rn-product-form] button[type="submit"]').last().click();
     await page.waitForURL(/product\/list|product-list/i, { timeout: 15000 });
 

@@ -264,7 +264,7 @@ class MobileInvoiceVariantsTest extends TestCase
     {
         [$business, $actor] = $this->businessAndActor();
         $customer = Customer::forceCreate(['name' => 'PDF Customer', 'businessId' => $business->id]);
-        $product = Product::forceCreate(['name' => 'বাংলা যুক্তবর্ণ পণ্য', 'businessId' => $business->id]);
+        $product = Product::forceCreate(['name' => 'বাংলা যুক্তবর্ণ প্রোডাক্ট', 'businessId' => $business->id]);
         $purchase = PurchaseProduct::forceCreate([
             'businessId' => $business->id, 'productName' => $product->id,
             'supplier' => '0', 'invoice' => 'PDF-PURCHASE-1', 'purchase_date' => '2026-10-27',
@@ -346,7 +346,7 @@ class MobileInvoiceVariantsTest extends TestCase
         $actor->save();
         $customer = Customer::forceCreate(['name' => 'সাধারণ কাস্টমার', 'businessId' => $business->id]);
         $definitions = [
-            ['name' => 'উচ্চক্ষমতাসম্পন্ন প্রযুক্তি প্রিন্টার যুক্তবর্ণসহ দীর্ঘ পরীক্ষামূলক পণ্যের নাম এবং বাণিজ্যিক ব্যবহারের জন্য অতিরিক্ত সংযুক্ত অংশ', 'qty' => 1, 'rate' => 1000],
+            ['name' => 'উচ্চক্ষমতাসম্পন্ন প্রযুক্তি প্রিন্টার যুক্তবর্ণসহ দীর্ঘ পরীক্ষামূলক প্রোডাক্টের নাম এবং বাণিজ্যিক ব্যবহারের জন্য অতিরিক্ত সংযুক্ত অংশ', 'qty' => 1, 'rate' => 1000],
             ['name' => 'Ωmega Adapter', 'qty' => 2, 'rate' => 2000],
             ['name' => '১২ ভোল্ট ব্যাটারি', 'qty' => 12, 'rate' => 1250],
         ];

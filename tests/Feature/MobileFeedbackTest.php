@@ -32,11 +32,11 @@ class MobileFeedbackTest extends TestCase
     {
         $this->inventory();
         $this->actingAs($this->actor('admin'), 'admin')
-            ->withSession(['success' => 'পণ্য যোগ হয়েছে'])
+            ->withSession(['success' => 'প্রোডাক্ট যোগ হয়েছে'])
             ->get(route('dashboard'))
             ->assertOk()
             ->assertSee('data-rn-feedback', false)
-            ->assertSee('পণ্য যোগ হয়েছে')
+            ->assertSee('প্রোডাক্ট যোগ হয়েছে')
             ->assertSee('data-rn-toast', false)
             ->assertSee('rn-mobile-feedback.js', false);
     }
@@ -45,11 +45,11 @@ class MobileFeedbackTest extends TestCase
     {
         $this->inventory();
         $this->actingAs($this->actor('admin'), 'admin')
-            ->withSession(['errors' => (new ViewErrorBag)->put('default', new MessageBag(['name' => ['পণ্যের নাম আবশ্যক']]))])
+            ->withSession(['errors' => (new ViewErrorBag)->put('default', new MessageBag(['name' => ['প্রোডাক্টের নাম আবশ্যক']]))])
             ->get(route('addProduct'))
             ->assertOk()
             ->assertSee('data-rn-error-banner', false)
-            ->assertSee('পণ্যের নাম আবশ্যক')
+            ->assertSee('প্রোডাক্টের নাম আবশ্যক')
             ->assertSee('data-rn-error-map', false)
             ->assertSee('data-rn-error-close', false);
     }
@@ -59,12 +59,12 @@ class MobileFeedbackTest extends TestCase
         $this->inventory();
         $this->actingAs($this->actor('admin'), 'admin')
             ->withSession(['alert.config' => json_encode([
-                'icon' => 'success', 'title' => 'সফল', 'text' => 'পণ্য যোগ হয়েছে — পরীক্ষার পণ্য',
+                'icon' => 'success', 'title' => 'সফল', 'text' => 'প্রোডাক্ট যোগ হয়েছে — পরীক্ষার প্রোডাক্ট',
             ], JSON_UNESCAPED_UNICODE)])
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('পণ্য যোগ হয়েছে — পরীক্ষার পণ্য')
-            ->assertDontSee('সফল — পণ্য যোগ হয়েছে', false);
+            ->assertSee('প্রোডাক্ট যোগ হয়েছে — পরীক্ষার প্রোডাক্ট')
+            ->assertDontSee('সফল — প্রোডাক্ট যোগ হয়েছে', false);
     }
 
     public function test_mobile_product_create_returns_to_catalog_with_record_and_specific_toast(): void
@@ -73,9 +73,9 @@ class MobileFeedbackTest extends TestCase
         $this->inventory();
         $this->actingAs($this->actor('admin'), 'admin');
 
-        $response = $this->post(route('saveProduct'), ['name' => 'মোবাইল তালিকা পণ্য']);
+        $response = $this->post(route('saveProduct'), ['name' => 'মোবাইল তালিকা প্রোডাক্ট']);
 
         $response->assertRedirect(route('productlist'));
-        $this->assertDatabaseHas('products', ['name' => 'মোবাইল তালিকা পণ্য', 'businessId' => 1]);
+        $this->assertDatabaseHas('products', ['name' => 'মোবাইল তালিকা প্রোডাক্ট', 'businessId' => 1]);
     }
 }

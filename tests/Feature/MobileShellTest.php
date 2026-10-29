@@ -116,7 +116,7 @@ class MobileShellTest extends TestCase
         $sections = iterator_to_array($xpath->query('//*[@id="rn-more"]//section[@data-rn-more-section]'));
         $this->assertSame(['sale', 'purchase', 'inventory', 'people', 'finance', 'settings'], array_map(fn ($s) => $s->getAttribute('data-rn-more-section'), $sections));
         $this->assertSame(
-            ['বিক্রি', 'কেনা', 'পণ্য ও স্টক', 'কাস্টমার ও মহাজন', 'হিসাব ও খরচ', 'সেটিংস'],
+            ['বিক্রি', 'কেনা', 'প্রোডাক্ট ও স্টক', 'কাস্টমার ও সাপ্লায়ার', 'হিসাব ও খরচ', 'সেটিংস'],
             array_map(fn ($s) => trim($xpath->query('.//h3', $s)->item(0)->textContent), $sections),
         );
         foreach ($sections as $section) {
@@ -386,7 +386,7 @@ class MobileShellTest extends TestCase
 
     public function test_bangla_wording_is_consistent(): void
     {
-        // One word per concept: কাস্টমার, কোটেশন, ক্যাটাগরি, নষ্ট পণ্য, পুরো টাকা, পেমেন্টের ধরন.
+        // One word per concept: কাস্টমার, কোটেশন, ক্যাটাগরি, নষ্ট প্রোডাক্ট, পুরো টাকা, পেমেন্টের ধরন.
         $retired = ['/(?<!বি)ক্রেতা/u', '/গ্রাহক/u', '/মূল্যপ্রস্তাব/u', '/বিভাগ/u', '/ক্ষতির নথি/u', '/ক্ষতিগ্রস্ত/u', '/ঠিক টাকা/u', '/পরিশোধ পদ্ধতি/u'];
         foreach (glob(lang_path('bn/*.php')) as $file) {
             $text = file_get_contents($file);
@@ -395,7 +395,7 @@ class MobileShellTest extends TestCase
             }
         }
         $this->assertSame('বিক্রেতা', __('sales.salesperson', [], 'bn'), 'Salesperson keeps its own word.');
-        $this->assertSame('নষ্ট পণ্য যোগ করুন', __('navigation.record_damage', [], 'bn'));
+        $this->assertSame('নষ্ট প্রোডাক্ট যোগ করুন', __('navigation.record_damage', [], 'bn'));
         $this->assertSame('কোটেশন', __('common.quotation', [], 'bn'));
         $this->assertSame('ক্যাটাগরি', __('common.category', [], 'bn'));
     }

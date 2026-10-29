@@ -31,7 +31,7 @@ async function main() {
       banner: (await page.locator('[data-rn-error-message]').textContent()).trim(),
       retainedInput: await form.locator('input[name="barCode"]').inputValue(),
     };
-    if (!result.banner.includes('পণ্যের নাম') || result.retainedInput !== 'Q12-KEEP-001') {
+    if (!result.banner.includes('প্রোডাক্টের নাম') || result.retainedInput !== 'Q12-KEEP-001') {
       throw new Error(`Required-field banner/input regression: ${JSON.stringify(result)}`);
     }
     if (process.env.RN_MOBILE_SCREENSHOT) await page.screenshot({ path: process.env.RN_MOBILE_SCREENSHOT, fullPage: true });

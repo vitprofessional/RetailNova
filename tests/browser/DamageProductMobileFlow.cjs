@@ -44,7 +44,7 @@ async function main() {
   await page.locator('[data-damage-submit]').click();
   await page.waitForURL(/damage\/product\/list/, { timeout: 15000 });
   await page.waitForTimeout(500);
-  const success = await page.getByText(/নষ্ট পণ্য সংরক্ষিত|Damage saved/i).first().textContent().catch(() => '');
+  const success = await page.getByText(/নষ্ট প্রোডাক্ট সংরক্ষিত|Damage saved/i).first().textContent().catch(() => '');
   if (!success) throw new Error('Expected specific damage save toast after submit.');
   await page.screenshot({ path: path.join(output, 'damage-saved.png'), fullPage: true });
   await browser.close();

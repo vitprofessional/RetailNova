@@ -169,7 +169,7 @@ class MobileReportCardsTest extends TestCase
             ->assertSee('ব্যবসার ওভারভিউ')
             ->assertSee('রিপোর্ট ডাউনলোড')
             ->assertSee('গত ৭ দিনের বিক্রি')
-            ->assertSee('এই সময়ে কোনো পণ্য বিক্রি হয়নি।')
+            ->assertSee('এই সময়ে কোনো প্রোডাক্ট বিক্রি হয়নি।')
             ->assertDontSee('Business Overview')
             ->assertDontSee('Download report');
     }

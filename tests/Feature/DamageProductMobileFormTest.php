@@ -53,8 +53,8 @@ class DamageProductMobileFormTest extends TestCase
     {
         app()->setLocale('bn');
         [$business, , $actor] = $this->mobileAdmin();
-        $first = Product::forceCreate(['name' => 'প্রথম পণ্য', 'businessId' => $business->id]);
-        $second = Product::forceCreate(['name' => 'দ্বিতীয় পণ্য', 'businessId' => $business->id]);
+        $first = Product::forceCreate(['name' => 'প্রথম প্রোডাক্ট', 'businessId' => $business->id]);
+        $second = Product::forceCreate(['name' => 'দ্বিতীয় প্রোডাক্ট', 'businessId' => $business->id]);
         ProductStock::forceCreate(['productId' => $first->id, 'currentStock' => 2, 'businessId' => $business->id]);
         ProductStock::forceCreate(['productId' => $first->id, 'currentStock' => 3, 'businessId' => $business->id]);
         ProductStock::forceCreate(['productId' => $second->id, 'currentStock' => 4, 'businessId' => $business->id]);
@@ -66,7 +66,7 @@ class DamageProductMobileFormTest extends TestCase
                 $second->id => ['product_id' => $second->id, 'qty' => 2, 'buy_price' => 40, 'sale_price' => 70],
             ],
         ])->assertRedirect(route('damageProductList'))
-            ->assertSessionHas('success', 'নষ্ট পণ্য সংরক্ষিত — ২টি পণ্য');
+            ->assertSessionHas('success', 'নষ্ট প্রোডাক্ট সংরক্ষিত — ২টি প্রোডাক্ট');
 
         $this->assertSame(2, ProductStock::withoutGlobalScopes()->where('businessId', $business->id)->where('productId', $first->id)->sum('currentStock'));
         $this->assertSame(2, ProductStock::withoutGlobalScopes()->where('businessId', $business->id)->where('productId', $second->id)->sum('currentStock'));

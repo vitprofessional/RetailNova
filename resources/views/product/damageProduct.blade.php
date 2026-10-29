@@ -22,7 +22,7 @@
     </section>
     @error('items')<div class="rn-m-error-banner" role="alert" data-rn-error-banner>{{ $message }}</div>@enderror
     <footer class="rn-m-sticky-actions rn-m-damage-sticky" data-damage-sticky>
-        <div><span data-damage-summary-count>০টি পণ্য</span><strong data-damage-summary-total>৳০</strong></div>
+        <div><span data-damage-summary-count>০টি প্রোডাক্ট</span><strong data-damage-summary-total>৳০</strong></div>
         <button type="submit" class="rn-m-btn rn-m-btn--primary" data-damage-submit disabled>{{ __('common.save') }}</button>
     </footer>
 </form>
@@ -171,7 +171,7 @@
             const quantity = items.reduce((sum, item) => sum + item.quantity, 0);
             const total = items.reduce((sum, item) => sum + item.quantity * item.price, 0);
             form.querySelector('[data-damage-count]').textContent = `${digits(items.length)}টি`;
-            form.querySelector('[data-damage-summary-count]').textContent = `${digits(items.length)}টি পণ্য`;
+            form.querySelector('[data-damage-summary-count]').textContent = `${digits(items.length)}টি প্রোডাক্ট`;
             form.querySelector('[data-damage-summary-total]').textContent = money(total);
             submit.disabled = items.length === 0;
             empty.hidden = items.length > 0;
