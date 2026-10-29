@@ -50,7 +50,7 @@
                             <input type="date" class="form-control rn-filter-input" data-table-target="damageTable" data-filter-date="to">
                         </div>
                     </div>
-                    <table id="damageTable" class="data-tables table mb-0 table-bordered rn-table-pro">
+                    <table id="damageTable" class="{{ $damageList->isNotEmpty() ? 'data-tables ' : '' }}table mb-0 table-bordered rn-table-pro">
                         <thead class="bg-white text-uppercase">
                             <tr>
                                 <th>
@@ -111,6 +111,7 @@
                 if(window.jQuery && typeof jQuery.fn.DataTable === 'function'){
                     var $t = $('#damageTable');
                     if(!$t.length) return;
+                    if($t.find('tbody td[colspan]').length) return;
                     if(!$.fn.DataTable.isDataTable($t)){
                         var opts = { pageLength: 10, order: [], lengthChange: false };
                         // Enable buttons export if Buttons extension is present

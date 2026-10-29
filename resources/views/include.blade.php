@@ -21,6 +21,9 @@
         <link rel="stylesheet" href="{{ asset('css/rn-mobile.css') }}?v={{ filemtime(public_path('css/rn-mobile.css')) }}">
         <link rel="stylesheet" href="{{ asset('css/rn-m-components.css') }}?v={{ filemtime(public_path('css/rn-m-components.css')) }}">
     @endmobile
+    @desktop
+        <link rel="stylesheet" href="{{ asset('css/rn-desktop.css') }}?v={{ filemtime(public_path('css/rn-desktop.css')) }}">
+    @enddesktop
     <link rel="stylesheet" href="{{asset('eshop')}}/assets/vendor/fortawesome/fontawesome-free/css/all.min.css">
     {{-- Libraries load from public/vendor/ (App\Support\VendorAsset); a missing local copy falls back to its CDN. --}}
     @desktop
@@ -770,6 +773,7 @@
       @mobile
       @include('partials.mobile-shell')
       @else
+      @include('partials.desktop-shell')
       <div class="iq-sidebar sidebar-default rn-sidebar" id="rn-sidebar">
           <div class="iq-sidebar-logo rn-sidebar-brand">
               <a href="{{ route('dashboard') }}" class="header-logo rn-sidebar-brand-link" title="{{ $rnBusinessName }}" aria-label="{{ $rnBusinessName }} — {{ __('navigation.dashboard') }}">
@@ -1076,6 +1080,7 @@
     </div>
     <!-- Wrapper End-->
     @desktop
+    <script src="{{ asset('js/rn-desktop.js') }}?v={{ filemtime(public_path('js/rn-desktop.js')) }}" defer></script>
     @include('partials.view-mode-return')
     <footer class="iq-footer rn-footer">
         <div class="container-fluid">
@@ -1083,7 +1088,7 @@
                 <div class="rn-footer-identity">
                     <strong>{{ $config->count() > 0 ? ($config[0]->businessName ?? config('app.name', 'Retail Nova')) : config('app.name', 'Retail Nova') }}</strong>
                     <span>{{ $adminUser->mail ?? 'user@domain' }}</span>
-                    <span>{{ __('common.since') }} {{ optional($adminUser?->created_at)->format('j M, Y') ?? '' }}</span>
+                    <span>{{ __('common.since') }} <span>{{ \App\Support\LocalizedNumber::digits(optional($adminUser?->created_at)->format('j M, Y') ?? '') }}</span></span>
                     @if(config('app.version'))<span class="rn-footer-version">v{{ config('app.version') }}</span>@endif
                 </div>
                 <div class="rn-footer-links">
@@ -1260,7 +1265,7 @@
                 if(window.$ && typeof $.fn.DataTable === 'function' && tableId){
                     var $table = $('#'+tableId);
                     var dtInstance = null;
-                    if ($table.length) {
+                    if ($table.length && $table.hasClass('data-tables') && !$table.find('tbody td[colspan]').length) {
                         if ($.fn.DataTable.isDataTable($table)) {
                             dtInstance = $table.DataTable();
                         } else {

@@ -201,6 +201,9 @@ Route::middleware([\App\Http\Middleware\SuperAdmin::class, 'auth:admin', \App\Ht
         'metrics'
     ])->name('dashboard.metrics');
 
+    Route::get('/desktop/quick-search', [\App\Http\Controllers\DesktopQuickSearchController::class, '__invoke'])
+        ->name('desktop.search');
+
     //Coustomer&supplier Controller str
     Route::get('/add/customer',[
         coustomerSupplier::class,
