@@ -94,7 +94,7 @@ class MobileListPagesTest extends TestCase
         $this->assertCount(0, $desktop->query('//*[@data-rn-tabbar]'), 'No mobile HTML on the desktop.');
         $this->assertCount(0, $desktop->query('//link[contains(@href,"css/rn-mobile.css")]'));
         $this->assertCount(0, $desktop->query('//*[@data-rn-home]'));
-        $this->assertCount(1, $desktop->query('//main[contains(@class,"rn-dashboard")]'));
+        $this->assertCount(1, $desktop->query('//main[contains(@class,"rn-d-home")]'));
 
         $phone = $this->xpath($this->onPhone()->get(route('dashboard'))->assertOk()->getContent());
         $this->assertCount(1, $phone->query('//*[@data-rn-tabbar]'));

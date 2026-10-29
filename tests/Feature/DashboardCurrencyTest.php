@@ -36,7 +36,8 @@ class DashboardCurrencyTest extends TestCase
             ->assertOk()
             ->assertSee('data-currency-symbol="BDT-T"', false)
             ->assertSee('data-currency-position="right"', false)
-            ->assertSee('data-rn-money="0"', false)
-            ->assertSee('fmtMoney(context.parsed.y)', false);
+            ->assertSee('BDT-T', false)
+            ->assertSee('data-desktop-home', false)
+            ->assertDontSee('rn-financial-chart', false);
     }
 }

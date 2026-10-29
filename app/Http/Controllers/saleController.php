@@ -68,12 +68,18 @@ class saleController extends Controller
 
     }
 
-    public function saleList(){
+    public function saleList(Request $request){
         $actor = auth('admin')->user();
         $query = SaleProduct::with('salesperson')->orderBy('id','desc');
         // Non-admin users should only see their own generated bills
         if($actor && !$this->hasAdminPrivileges($actor)){
             $query->where('salespersonId', $actor->id);
+        }
+        if ($request->query('attention') === 'held') {
+            $query->whereIn('status', ['hold', 'Hold', 'on_hold']);
+        } elseif ($request->query('attention') === 'overdue') {
+            $query->whereRaw('CAST(COALESCE(invoiceDue, 0) AS DECIMAL(14,2)) > 0')
+                ->whereDate('date', '<=', now()->subDays(30)->toDateString());
         }
         $saleList = $query->get();
         return view('sale.saleList',[

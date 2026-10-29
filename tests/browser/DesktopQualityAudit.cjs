@@ -109,6 +109,7 @@ fs.mkdirSync(output, { recursive: true });
           .slice(0,20).map(el=>({text:el.textContent.trim().slice(0,100),tag:el.tagName.toLowerCase()}));
         const mainNav=shell?.querySelector('.rn-d-main-nav');
         const sectionNav=shell?.querySelector('.rn-d-section-nav');
+        const legacyBreadcrumbs=[...document.querySelectorAll('.breadcrumb,[class*="breadcrumb"]')].filter(visible).map(el=>el.className||el.tagName.toLowerCase());
         const mainActive=mainNav?.querySelector('[aria-current="page"]');
         const sectionActive=sectionNav?.querySelectorAll('a[aria-current="page"]')||[];
         const sectionGroup=sectionNav?.dataset.sectionGroup||null;
@@ -116,6 +117,7 @@ fs.mkdirSync(output, { recursive: true });
         return {shell:visible(shell),topRows:visible(shell?.querySelector('.rn-d-topbar'))&&visible(shell?.querySelector('.rn-d-main-nav')),
           sidebar:visible(side),legacyTopbar:visible(oldTop),overflow:document.documentElement.scrollWidth>innerWidth,
           bannedTerms,
+          legacyBreadcrumbs,
           moneyWrap:money.slice(0,3).map(el=>el.innerText),
           activeNavigation:{sectionGroup,activeGroup,activeTabs:sectionActive.length},
           navCount:shell?.querySelectorAll('.rn-d-main-nav a').length||0,
@@ -124,6 +126,7 @@ fs.mkdirSync(output, { recursive: true });
       if (!result.shell || !result.topRows || result.sidebar || result.legacyTopbar) findings.push({width,url,kind:'shell',result});
       if (result.overflow) findings.push({width,url,kind:'horizontal-overflow'});
       if (result.bannedTerms.length) findings.push({width,url,kind:'banned-bengali-terms',details:result.bannedTerms});
+      if (result.legacyBreadcrumbs.length) findings.push({width,url,kind:'legacy-breadcrumb',details:result.legacyBreadcrumbs});
       if (result.moneyWrap.length) findings.push({width,url,kind:'money-wrap',details:result.moneyWrap});
       if (result.activeNavigation.sectionGroup && result.activeNavigation.activeGroup !== result.activeNavigation.sectionGroup) findings.push({width,url,kind:'active-main-section',details:result.activeNavigation});
       if (result.activeNavigation.sectionGroup && result.activeNavigation.activeTabs !== 1) findings.push({width,url,kind:'active-section-tab',details:result.activeNavigation});
@@ -136,6 +139,7 @@ fs.mkdirSync(output, { recursive: true });
   const screenRoutes = [
     ['sales-list-1440.png', routeByName.get('saleList')],
     ['products-1440.png', routeByName.get('productlist')],
+    ['settings-1440.png', routeByName.get('addBusinessSetupPage')],
   ];
   for (const [filename,url] of screenRoutes) {
     if (!url) { findings.push({kind:'missing-screenshot-route',filename}); continue; }

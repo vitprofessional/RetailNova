@@ -184,12 +184,17 @@ class productController extends Controller
     }
 
     //product list page
-    public function productlist(){
+    public function productlist(\Illuminate\Http\Request $request){
                 $workflow = app(\App\Services\PurchaseWorkflow::class);
                 $productUnit = ProductUnit::orderBy('id','DESC')->get();
                 $category = Category::orderBy('id','DESC')->get();
                 $brand = Brand::orderBy('id','DESC')->get();
-                $data = $workflow->scoped(Product::withoutGlobalScopes()->with(['brandModel','categoryModel','unitModel','stocks']))->orderBy('id','DESC')->get();
+                $productQuery = $workflow->scoped(Product::withoutGlobalScopes()->with(['brandModel','categoryModel','unitModel','stocks']))->orderBy('id','DESC');
+                if ($request->query('attention') === 'low-stock') {
+                    $data = $productQuery->get()->filter(fn (Product $product) => $product->is_low_stock)->values();
+                } else {
+                    $data = $productQuery->get();
+                }
                 $stockSummary = ['total' => $data->count(), 'in_stock' => 0, 'low_stock' => 0, 'out_of_stock' => 0];
                 foreach ($data as $product) {
                     if ($product->is_out_of_stock) {

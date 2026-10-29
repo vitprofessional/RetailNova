@@ -20,8 +20,6 @@ class dashboardController extends Controller
 {
     public function dashboard()
     {
-        $customerOpeningTotal = (int) Customer::sum('openingBalance');
-        $supplierOpeningTotal = (int) Supplier::sum('openingBalance');
         $admin = Auth::guard('admin')->user();
         // Prefer the authenticated user's assigned business currency. Platform
         // dashboards without an assigned business retain the existing global
@@ -31,8 +29,6 @@ class dashboardController extends Controller
             : BusinessSetup::query()->latest('id')->first();
 
         return view('dashboard', [
-            'customerOpeningTotal' => $customerOpeningTotal,
-            'supplierOpeningTotal' => $supplierOpeningTotal,
             'adminUser' => $admin,
             'dashboardCurrencySymbol' => $currencySetup?->currencySymbol
                 ?: (!$admin?->businessId ? \App\Support\Currency::symbol() : ''),
@@ -40,6 +36,7 @@ class dashboardController extends Controller
             'dashboardCurrencyNegParentheses' => (bool) ($currencySetup?->currencyNegParentheses ?? true),
             // Mobile home (read-only): today's figures of the user's own business.
             'today' => app(\App\Services\DashboardToday::class)->summary($admin instanceof \App\Models\AdminUser ? $admin : null),
+            'desktopToday' => app(\App\Services\DashboardToday::class)->desktopSummary($admin instanceof \App\Models\AdminUser ? $admin : null),
         ]);
     }
 

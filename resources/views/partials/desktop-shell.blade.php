@@ -55,7 +55,7 @@
         @endforeach
     </nav>
     @if(\Illuminate\Support\Facades\Route::has('addProduct'))<a class="rn-d-hotkey-target" data-desktop-hotkey="F4" href="{{ route('addProduct') }}" tabindex="-1" aria-hidden="true"></a>@endif
-    @if($rnDesktopCurrent && count($rnDesktopCurrent['tabs']) > 0)
+    @if($rnDesktopCurrent && $rnDesktopCurrent['id'] !== 'dashboard' && count($rnDesktopCurrent['tabs']) > 0)
         <nav class="rn-d-section-nav" data-desktop-section-nav data-section-group="{{ $rnDesktopCurrent['id'] }}" aria-label="{{ __('desktop.section_navigation') }}">
             @foreach($rnDesktopCurrent['tabs'] as $tab)
                 @php $tabActive = request()->routeIs(...$tab['active']); @endphp
