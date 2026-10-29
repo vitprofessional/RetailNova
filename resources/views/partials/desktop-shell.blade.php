@@ -30,7 +30,7 @@
             <div class="rn-d-search-results" id="rn-d-search-results" role="listbox" hidden></div>
         </form>
         <div class="rn-d-top-actions">
-            <span class="rn-d-branch" title="{{ $rnBusinessName }}"><i class="ri-store-2-line" aria-hidden="true"></i><span>{{ $rnBusinessName }}</span></span>
+            <span class="rn-d-branch" title="{{ $rnBusinessName }}"><i class="ri-store-2-line" aria-hidden="true"></i><span>{{ $rnBusinessName }}</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></span>
             <button class="rn-d-icon-button" type="button" aria-label="{{ __('navigation.notifications') }}" title="{{ __('navigation.notifications') }}"><i class="ri-notification-3-line" aria-hidden="true"></i></button>
             @if(\Illuminate\Support\Facades\Route::has('newsale'))
                 <a class="rn-d-new-sale" href="{{ route('newsale') }}"><i class="ri-add-line" aria-hidden="true"></i>{{ __('desktop.new_sale') }} <kbd data-latin-ok>F2</kbd></a>
@@ -59,7 +59,7 @@
         <nav class="rn-d-section-nav" data-desktop-section-nav data-section-group="{{ $rnDesktopCurrent['id'] }}" aria-label="{{ __('desktop.section_navigation') }}">
             @foreach($rnDesktopCurrent['tabs'] as $tab)
                 @php $tabActive = request()->routeIs(...$tab['active']); @endphp
-                <a href="{{ route($tab['route']) }}" data-desktop-route="{{ $tab['route'] }}" class="{{ $tabActive ? 'is-active' : '' }}" @if($tabActive) aria-current="page" @endif @if($tab['route'] === 'addPurchase') data-desktop-hotkey="F3" @elseif($tab['route'] === 'addProduct') data-desktop-hotkey="F4" @endif>{{ __('navigation.'.$tab['key']) }}</a>
+                <a href="{{ route($tab['route']) }}" data-desktop-route="{{ $tab['route'] }}" class="{{ $tabActive ? 'is-active' : '' }}" @if($tabActive) aria-current="page" @endif @if($tab['route'] === 'addPurchase') data-desktop-hotkey="F3" @elseif($tab['route'] === 'addProduct') data-desktop-hotkey="F4" @endif>{{ isset($tab['desktop_key']) ? __('desktop.'.$tab['desktop_key']) : __('navigation.'.$tab['key']) }}</a>
             @endforeach
         </nav>
         @if(!empty($rnDesktopCurrent['inner_tabs']) && request()->routeIs('provideService', 'serviceProvideList', 'addServiceName'))

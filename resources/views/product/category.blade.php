@@ -21,6 +21,7 @@
 @endphp
 <div class="card rn-m-master-shell">
     <div class="card-body">
+        @desktop @include('partials.desktop-catalog-tabs') @enddesktop
         <div class="d-flex justify-content-between align-items-center mb-4 rn-m-form-page-title">
             <h4 class="mb-0">@if(isset($profile)) Edit Category @else Add Category @endif</h4>
         </div>

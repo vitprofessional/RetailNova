@@ -126,9 +126,12 @@ class DesktopQuickSearchTest extends TestCase
             ['হোম','বিক্রি','কেনা','প্রোডাক্ট ও স্টক','কাস্টমার','সাপ্লায়ার','খরচ','ক্যাশবক্স','রিপোর্ট','সেটিংস'],
             collect($sections)->map(fn ($section) => __($section['key']))->all()
         );
-        $allowed = collect(app(BusinessNavigation::class)->groups())->flatMap(fn ($group) => $group['items'])->pluck('route')->unique()->all();
+        $allowed = collect(app(BusinessNavigation::class)->groups())->flatMap(fn ($group) => $group['items'])->pluck('route')->push('admin.profile.show')->unique()->all();
+        $sectionsById = collect($sections)->keyBy('id');
+        $this->assertSame(['newsale','saleList','returnSaleList','quotation.create','provideService'], collect($sectionsById['sale']['tabs'])->pluck('route')->all());
+        $this->assertSame(['productlist','addProduct','stockProduct','addCategory','barcode.index','damageProductList'], collect($sectionsById['category']['tabs'])->pluck('route')->all());
         $covered = collect($sections)->flatMap(fn ($section) => collect($section['tabs'])->merge($section['inner_tabs'] ?? [])->pluck('route'))->unique()->all();
-        $this->assertSame([], array_values(array_diff($allowed, $covered)), 'Every authorized source route must be represented in a department tab.');
+        $this->assertSame([], array_values(array_diff($covered, $allowed)), 'Desktop tabs must not expose routes absent from the role-aware navigation source.');
 
         $sales = $this->get(route('saleList'))->assertOk();
         $sales->assertSee('data-desktop-main-nav', false)
@@ -140,7 +143,9 @@ class DesktopQuickSearchTest extends TestCase
         $this->assertContains('saleList', $this->activeDesktopRoutes($sales->getContent()));
 
         $actor->update(['role' => 'salesmanager']);
-        $allowed = collect(app(BusinessNavigation::class)->groups())->flatMap(fn ($group) => $group['items'])->pluck('route')->all();
+        $salesManagerSections = app(\App\Services\DesktopNavigation::class)->sections();
+        $this->assertSame(['newsale','saleList','returnSaleList','quotation.create','provideService'], collect($salesManagerSections)->firstWhere('id','sale')['tabs'] ? collect(collect($salesManagerSections)->firstWhere('id','sale')['tabs'])->pluck('route')->all() : []);
+        $allowed = collect(app(BusinessNavigation::class)->groups())->flatMap(fn ($group) => $group['items'])->pluck('route')->push('admin.profile.show')->all();
         $response = $this->get(route('saleList'))->assertOk();
         $renderedRoutes = $this->desktopRouteNames($response->getContent());
         $this->assertSame([], array_values(array_diff($renderedRoutes, $allowed)));

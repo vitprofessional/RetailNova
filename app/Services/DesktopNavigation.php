@@ -17,10 +17,10 @@ class DesktopNavigation
                 ->filter(fn ($item) => $item && Route::has($item['route']))
                 ->unique('route')->values()->all();
         };
-        $sale = $take(['newsale', 'saleList', 'returnSaleList', 'quotation.create', 'quotation.list', 'provideService']);
+        $sale = $take(['newsale', 'saleList', 'returnSaleList', 'quotation.create', 'provideService']);
         $service = $take(['provideService', 'serviceProvideList', 'addServiceName']);
         $purchase = $take(['addPurchase', 'purchaseList', 'returnPurchaseList']);
-        $inventory = $take(['productlist', 'addProduct', 'stockProduct', 'addBrand', 'addCategory', 'addProductUnit', 'barcode.index', 'damageProduct', 'damageProductList', 'serialList', 'rma.index']);
+        $inventory = $take(['productlist', 'addProduct', 'stockProduct', 'addCategory', 'barcode.index', 'damageProductList']);
         $contacts = $source->get('addCustomer');
         $customer = $contacts ? $take(['addCustomer']) : [];
         $supplier = $take(['addSupplier']);
@@ -58,6 +58,17 @@ class DesktopNavigation
                 $row['inner_tabs'] = $service;
                 // The service landing page is a single sales tab; its nested destinations appear only there.
                 $row['tabs'] = collect($row['items'])->reject(fn ($item) => in_array($item['route'], ['serviceProvideList', 'addServiceName'], true))->values()->all();
+            }
+            if ($row['id'] === 'category') {
+                $row['tabs'] = collect($row['items'])->map(function (array $item) {
+                    if ($item['route'] === 'addCategory') {
+                        $item['desktop_key'] = 'tab_categories_brands';
+                    } elseif ($item['route'] === 'damageProductList') {
+                        $item['desktop_key'] = 'tab_damaged_products';
+                    }
+
+                    return $item;
+                })->all();
             }
             return $row;
         }, $rows);
