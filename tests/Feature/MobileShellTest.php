@@ -343,6 +343,11 @@ class MobileShellTest extends TestCase
         $this->assertSame(1, $xpath->query('//*[@data-rn-product-picker and @data-mode="sale"]')->length);
         $this->assertSame(1, $xpath->query('//*[@data-rn-product-picker]//input[@data-picker-search and not(@name)]')->length);
         $this->assertSame(0, $xpath->query('//*[@data-rn-product-picker]//*[@name]')->length, 'Picker controls do not alter transaction POST fields.');
+        $desktopCart = $xpath->query('//*[@data-desktop-only and contains(concat(" ",normalize-space(@class)," ")," rn-sale-items ")]');
+        $this->assertCount(1, $desktopCart, 'The desktop selected-products panel stays marked for mobile hiding.');
+        $mobileCss = file_get_contents(public_path('css/rn-mobile.css'));
+        $this->assertIsString($mobileCss);
+        $this->assertStringContainsString('body.rn-app [data-desktop-only]', $mobileCss, 'The mobile shell hides desktop-only containers.');
         $this->assertCount(1, $xpath->query('//*[@data-rn-pos-bar]//button[@data-rn-pos-checkout]'));
         $this->assertCount(4, $xpath->query('//*[@data-rn-checkout]//input[@data-rn-checkout-method]'));
         $this->assertCount(1, $xpath->query('//*[@data-rn-checkout]//button[@data-rn-checkout-complete]'));
