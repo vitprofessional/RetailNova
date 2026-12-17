@@ -1121,7 +1121,7 @@ return [
     'notification_provided_service_not_found' => 'প্রদত্ত সেবা পাওয়া যায়নি',
     'notification_provided_service_deleted_successfully' => 'প্রদত্ত সেবা মুছে ফেলা হয়েছে',
     'notification_deletion_failed' => 'মুছে ফেলা ব্যর্থ হয়েছে',
-    'notification_invalid_credentials' => 'লগইনের তথ্য সঠিক নয়',
+    'notification_invalid_credentials' => 'ইমেইল, মোবাইল নম্বর বা পাসওয়ার্ড মেলেনি। আবার চেষ্টা করুন।',
     'notification_password_not_match_confirm_password' => 'পাসওয়ার্ড ও নিশ্চিতকরণ মেলেনি',
     'notification_success_admin_profile_created_successfully' => 'সফল! অ্যাডমিন প্রোফাইল তৈরি হয়েছে',
     'notification_business_setup_saved_successfully_you_can_now_log_in' => 'ব্যবসার সেটআপ সংরক্ষিত হয়েছে! এখন লগইন করতে পারেন।',

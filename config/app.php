@@ -78,6 +78,12 @@ return [
     |
     */
 
+    /*
+    | Support phone shown on the sign-in page ("Forgot your password? Call support").
+    | Set SUPPORT_PHONE in .env; an empty value hides the line.
+    */
+    'support_phone' => env('SUPPORT_PHONE', '01678-909091'),
+
     'locale' => env('APP_LOCALE', 'en'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),

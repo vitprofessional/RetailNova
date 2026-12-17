@@ -1121,7 +1121,7 @@ return [
     'notification_provided_service_not_found' => 'Provided service not found',
     'notification_provided_service_deleted_successfully' => 'Provided service deleted successfully',
     'notification_deletion_failed' => 'Deletion failed',
-    'notification_invalid_credentials' => 'Invalid credentials',
+    'notification_invalid_credentials' => "Email, mobile number or password didn't match. Please try again.",
     'notification_password_not_match_confirm_password' => 'Password not match confirm password',
     'notification_success_admin_profile_created_successfully' => 'Success! Admin profile created successfully',
     'notification_business_setup_saved_successfully_you_can_now_log_in' => 'Business setup saved successfully! You can now log in.',

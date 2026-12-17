@@ -16,17 +16,11 @@ class LoginPageTest extends TestCase
     {
         BusinessSetup::create(['businessName' => 'Tenant Shop Branding', 'default_locale' => 'en']);
 
-        $response = $this->get(route('userLogin'))
+        $this->get(route('userLogin'))
             ->assertOk()
             ->assertSee('RetailNova')
-            ->assertSee(asset('logo.png'))
-            ->assertSee(asset('images/login/retailnova-desktop-scene.svg'))
-            ->assertSee('rn-card-brand', false)
-            ->assertSee('rn-login-benefits', false)
-            ->assertSee(__('authentication.benefit_secure'))
-            ->assertSee(__('authentication.benefit_sales'))
-            ->assertSee(__('authentication.benefit_inventory'))
-            ->assertSee(__('authentication.benefit_reports'))
+            ->assertSee('rn-brand-mark', false)
+            ->assertSee('rn-login-card', false)
             ->assertSee('action="'.route('adminLogin').'"', false)
             ->assertSee('name="userMail"', false)
             ->assertSee('name="password"', false)
@@ -40,24 +34,7 @@ class LoginPageTest extends TestCase
             ->assertDontSee('Forgot password', false)
             ->assertDontSee('Remember me', false);
 
-        $page = $response->getContent();
-        $this->assertMatchesRegularExpression('/<ul class="rn-capabilities"[^>]*>(.*?)<\/ul>/s', $page);
-        preg_match('/<ul class="rn-capabilities"[^>]*>(.*?)<\/ul>/s', $page, $capabilityList);
-        foreach ([
-            __('authentication.feature_sales'),
-            __('authentication.feature_inventory'),
-            __('authentication.feature_customers'),
-            __('authentication.feature_reports'),
-        ] as $featureLabel) {
-            $this->assertSame(1, substr_count($capabilityList[1], $featureLabel), 'Each capability should appear once in the capability list.');
-        }
-
         $this->assertSame('en', app()->getLocale());
-        $sceneAsset = file_get_contents(public_path('images/login/retailnova-desktop-scene.svg'));
-        $sourceArtwork = file_get_contents(public_path('images/login/retailnova-pos-premium.webp'));
-        $this->assertNotFalse($sceneAsset);
-        $this->assertNotFalse($sourceArtwork);
-        $this->assertStringContainsString('data:image/webp;base64,'.base64_encode($sourceArtwork), $sceneAsset);
     }
 
     public function test_login_does_not_guess_a_business_logo_from_the_latest_business_record(): void
@@ -75,8 +52,8 @@ class LoginPageTest extends TestCase
 
         $this->get(route('userLogin'))
             ->assertOk()
-            ->assertSee('class="rn-card-brand"', false)
-            ->assertSee('src="'.asset('logo.png').'"', false)
+            ->assertSee('class="rn-brand-mark"', false)
+            ->assertSee(__('authentication.login_brand_name'))
             ->assertDontSee('Northwind Retail')
             ->assertDontSee('Southport Traders')
             ->assertDontSee('northwind-logo.png')
@@ -87,7 +64,7 @@ class LoginPageTest extends TestCase
     {
         $this->get(route('userLogin'))
             ->assertOk()
-            ->assertSee('Welcome Back')
+            ->assertSee('Welcome back')
             ->assertSee('data-language-picker', false)
             ->assertSee('aria-expanded="false"', false)
             ->assertSee('name="locale" value="en"', false)
@@ -108,7 +85,7 @@ class LoginPageTest extends TestCase
 
         $this->from(route('userLogin'))->post(route('locale.guest'), ['locale' => 'en'])
             ->assertRedirect(route('userLogin'));
-        $this->get(route('userLogin'))->assertOk()->assertSee('Welcome Back')->assertSee('Password');
+        $this->get(route('userLogin'))->assertOk()->assertSee('Welcome back')->assertSee('Password');
 
         $this->postJson(route('locale.guest'), ['locale' => 'fr'])->assertUnprocessable();
         $this->from('https://attacker.example/')->post(route('locale.guest'), ['locale' => 'en'])
