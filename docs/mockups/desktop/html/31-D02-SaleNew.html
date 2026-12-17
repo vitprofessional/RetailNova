@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>রিটেইল নোভা — নতুন বিক্রি</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+.app{width:1440px;height:900px;display:flex;background:#F4F6F5;font-family:'Hind Siliguri',sans-serif;color:#17201F;font-size:15px;overflow:hidden;position:relative}
+.dn{font-family:'Anek Bangla','Hind Siliguri',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.side{width:240px;flex:none;background:#0E3B3A;color:#C9DBD9;display:flex;flex-direction:column;padding:18px 14px 14px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 6px 16px}
+.mark{width:40px;height:40px;border-radius:11px;background:#F2B33D;color:#0E3B3A;display:flex;align-items:center;justify-content:center;font-family:'Anek Bangla',sans-serif;font-weight:800;font-size:22px;position:relative;overflow:hidden}
+.mark:after{content:"";position:absolute;left:7px;top:6px;bottom:6px;border-left:2px solid #B8322A;box-shadow:3px 0 0 #B8322A}
+.bname{font-family:'Anek Bangla',sans-serif;font-weight:700;font-size:20px;color:#fff;line-height:1}
+.bsub{font-size:12.5px;color:#8FB3B0}
+.shop{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:12px;font-size:14px;color:#fff}
+.shop small{display:block;color:#8FB3B0;font-size:12px}
+.cta{height:46px;border-radius:12px;background:#F2B33D;color:#0E3B3A;font-weight:700;font-size:16px;display:flex;align-items:center;gap:9px;padding:0 14px;margin-bottom:14px}
+.cta .k,.k{font-family:system-ui,sans-serif;font-size:11.5px;font-weight:700;padding:2px 6px;border-radius:5px;margin-left:auto}
+.cta .k{background:rgba(14,59,58,.14)}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1;overflow:hidden}
+.ni{display:flex;align-items:center;gap:11px;height:40px;padding:0 12px;border-radius:10px;font-size:15px;font-weight:500;color:#C9DBD9;position:relative}
+.ni .cv{margin-left:auto;opacity:.6}
+.ni.on{background:#155A57;color:#fff;font-weight:600}
+.ni.on:before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:#F2B33D}
+.sub{display:flex;flex-direction:column;margin:2px 0 6px 23px;border-left:1px solid rgba(201,219,217,.18)}
+.sub a{padding:7px 0 7px 18px;font-size:14px;color:#9FC0BD}
+.sub a.on{color:#fff;font-weight:600}
+.grp{font-size:12px;color:#6F9693;padding:12px 12px 4px}
+.me{display:flex;align-items:center;gap:10px;padding:10px 8px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14px;color:#fff}
+.me small{display:block;font-size:12px;color:#8FB3B0}
+.av{width:36px;height:36px;border-radius:50%;background:#155A57;color:#F2B33D;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:64px;flex:none;display:flex;align-items:center;gap:14px;padding:0 28px;background:#fff;border-bottom:1px solid #E3E8E7}
+.crumb{font-size:13px;color:#66807D}
+.ptitle{font-family:'Anek Bangla',sans-serif;font-weight:700;font-size:22px;line-height:1.1}
+.find{margin-left:auto;width:420px;height:40px;border-radius:10px;border:1px solid #D5DEDC;background:#F8FAF9;display:flex;align-items:center;gap:9px;padding:0 8px 0 12px;color:#66807D;font-size:14.5px}
+.find span{flex:1}
+.find span.k,.find span.pill{flex:none}
+.k.l{background:#fff;border:1px solid #D5DEDC;color:#3B4C4A;margin-left:0}
+.tb{width:40px;height:40px;border-radius:10px;border:1px solid #E3E8E7;display:flex;align-items:center;justify-content:center;color:#3B4C4A;position:relative;background:#fff}
+.tb i{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:#B8322A;border:2px solid #fff}
+.date{font-size:14px;color:#3B4C4A;padding:0 4px}
+.body{flex:1;min-height:0;padding:22px 28px;display:grid;gap:18px}
+.pan{background:#fff;border:1px solid #E3E8E7;border-radius:14px;overflow:hidden;min-height:0}
+.ph{display:flex;align-items:center;gap:10px;padding:14px 18px 10px}
+.ph h3{margin:0;font-family:'Anek Bangla',sans-serif;font-weight:700;font-size:18px}
+.ph .more{margin-left:auto;font-size:14px;font-weight:600;color:#14736F}
+.mut{color:#66807D}
+.khata{position:relative;padding-left:22px}
+.khata:before{content:"";position:absolute;left:10px;top:0;bottom:0;border-left:1.5px solid #D9837C;box-shadow:4px 0 0 #D9837C}
+.lrow{display:flex;align-items:baseline;gap:10px;padding:9px 18px 9px 14px;border-bottom:1px solid #EEF2F1;font-size:15px}
+.lrow .a{margin-left:auto;font-weight:700}
+.red{color:#B8322A}.grn{color:#15803D}.amb{color:#A16207}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;font-weight:600;color:#66807D;text-align:left;padding:9px 14px;border-bottom:1px solid #E3E8E7;background:#FAFBFB;white-space:nowrap}
+td{padding:9px 14px;border-bottom:1px solid #EEF2F1;font-size:14.5px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.r{text-align:right}
+.pav{width:32px;height:32px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.cell{display:flex;align-items:center;gap:10px}
+.cell small{display:block;font-size:12.5px;color:#66807D;line-height:1.2}
+.pill{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:6px;white-space:nowrap}
+.p-ok{background:#E6F4EE;color:#15803D}.p-low{background:#FDF3DC;color:#8A5A00}.p-out{background:#F9E3E1;color:#B8322A}.p-due{background:#F9E3E1;color:#B8322A}.p-paid{background:#E6F2F1;color:#14736F}
+.btn{height:38px;border-radius:10px;background:#14736F;color:#fff;font-weight:600;font-size:14.5px;display:inline-flex;align-items:center;gap:7px;padding:0 14px;white-space:nowrap}
+.btn.g{background:#F2B33D;color:#0E3B3A;font-weight:700}
+.btn.o{background:#fff;color:#2C3D3B;border:1px solid #D5DEDC}
+.chip{height:34px;border-radius:9px;border:1px solid #D5DEDC;background:#fff;padding:0 12px;font-size:14px;font-weight:600;color:#2C3D3B;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.on{background:#0E3B3A;border-color:#0E3B3A;color:#fff}
+.seg{display:inline-flex;border:1px solid #D5DEDC;border-radius:10px;overflow:hidden}
+.seg a{white-space:nowrap;padding:7px 14px;font-size:14px;font-weight:600;color:#3B4C4A;border-right:1px solid #D5DEDC}
+.seg a:last-child{border-right:0}
+.seg a.on{background:#0E3B3A;color:#fff}
+
+.tn{height:64px;flex:none;background:#0E3B3A;display:flex;align-items:center;gap:6px;padding:0 24px;color:#C9DBD9;position:relative;z-index:6}
+.tn .brandx{display:flex;align-items:center;gap:10px;margin-right:22px}
+.tn .brandx b{font-family:'Anek Bangla',sans-serif;font-size:20px;color:#fff;font-weight:700}
+.tn .mark{width:36px;height:36px;font-size:20px;border-radius:10px}
+.tl{height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 13px;border-radius:10px;font-size:15px;font-weight:500;color:#C9DBD9;white-space:nowrap;position:relative}
+.tl:hover{background:rgba(255,255,255,.06)}
+.tl.on{color:#fff;font-weight:600}
+.tl.on:after{content:"";position:absolute;left:13px;right:13px;bottom:-12px;height:3px;border-radius:3px 3px 0 0;background:#F2B33D}
+.tl.open{background:#155A57;color:#fff}
+.tn .find2{margin-left:auto;width:250px;height:40px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;font-size:14px;color:#9FC0BD}
+.tn .find2 span{flex:1}
+.tn .k2{font-family:system-ui,sans-serif;font-size:11.5px;font-weight:700;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.12);color:#C9DBD9}
+.tn .gold{height:40px;border-radius:10px;background:#F2B33D;color:#0E3B3A;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:7px;padding:0 14px;margin-left:10px;white-space:nowrap}
+.tn .ib2{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#C9DBD9;position:relative}
+.tn .ib2 i{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:#E5534B;border:2px solid #0E3B3A}
+.wrap{flex:1;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:18px 32px 20px;display:flex;flex-direction:column;gap:16px}
+.hello{display:flex;align-items:flex-end;gap:16px}
+.hello h1{margin:0;font-family:'Anek Bangla',sans-serif;font-weight:700;font-size:30px;line-height:1.1}
+.act{display:flex;flex-direction:column;gap:10px;padding:14px 16px}
+.act h4{margin:0;display:flex;align-items:center;gap:9px;font-family:'Anek Bangla',sans-serif;font-weight:700;font-size:17px}
+.act h4 .sq{width:30px;height:30px;border-radius:9px;background:#E6F2F1;color:#14736F;display:flex;align-items:center;justify-content:center}
+.act .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.act .g a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;font-size:14.5px;font-weight:500;background:#F7F9F8;color:#17201F;white-space:nowrap}
+.act .g a span{color:#14736F;display:flex}
+.act .g a.p{background:#14736F;color:#fff;font-weight:600}
+.act .g a.p span{color:#F2B33D}
+.mega{position:absolute;left:0;right:0;top:64px;background:#fff;border-bottom:1px solid #E3E8E7;box-shadow:0 24px 48px rgba(14,59,58,.18);z-index:5;display:flex;justify-content:center}
+.mega .in{width:100%;max-width:1360px;padding:24px 32px 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 330px;gap:28px}
+.mcol h5{margin:0 0 10px;font-size:13px;font-weight:600;color:#66807D}
+.mi{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px}
+.mi:hover,.mi.hl{background:#F2F6F5}
+.mi .ic{width:40px;height:40px;border-radius:11px;background:#E6F2F1;color:#14736F;display:flex;align-items:center;justify-content:center;flex:none}
+.mi b{display:block;font-weight:600;font-size:15px}
+.mi small{display:block;font-size:13px;color:#66807D;line-height:1.3}
+.mi .kk{margin-left:auto;font-family:system-ui,sans-serif;font-size:11.5px;font-weight:700;color:#66807D;border:1px solid #D5DEDC;border-radius:5px;padding:1px 6px}
+.dim{position:absolute;inset:64px 0 0 0;background:rgba(14,59,58,.28);z-index:4}
+
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.tile{position:relative;background:#fff;border:1px solid #E3E8E7;border-radius:20px;padding:20px 18px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:196px}
+.tile .ti{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center}
+.tile b{font-family:'Anek Bangla',sans-serif;font-weight:700;font-size:21px;line-height:1.15}
+.tile small{font-size:13.5px;color:#66807D;margin-top:-6px}
+.tile .bdg{position:absolute;top:16px;right:16px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.tile.big{grid-column:span 2;grid-row:span 2;background:#F2B33D;border-color:#F2B33D;color:#0E3B3A;justify-content:space-between;padding:28px}
+.tile.big .ti{width:96px;height:96px;border-radius:26px;background:#0E3B3A;color:#F2B33D}
+.tile.big b{font-size:40px}
+.tile.big small{color:#3D4A2A;font-size:16px;margin-top:0}
+.stat{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E3E8E7;border-radius:18px;padding:20px 20px}
+.stat .si{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:none}
+.stat .sl{font-size:14px;color:#66807D}
+.stat .sv{font-family:'Anek Bangla',sans-serif;font-weight:800;font-size:28px;line-height:1.1}
+.rc{background:#fff;border:1px solid #E3E8E7;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;position:relative}
+.pc{background:#fff;border:1px solid #E3E8E7;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pc .img{height:92px;display:flex;align-items:center;justify-content:center;position:relative}
+.pc .img .big{font-family:'Anek Bangla',sans-serif;font-weight:800;font-size:46px;opacity:.9}
+.pc .st{position:absolute;top:10px;left:10px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fff}
+.pc .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pc .nm{font-weight:600;font-size:15.5px;line-height:1.25;height:39px;overflow:hidden}
+.pc .pr{font-family:'Anek Bangla',sans-serif;font-weight:800;font-size:24px;color:#0E3B3A}
+.pc .ac{display:flex;gap:8px;margin-top:8px}
+.pc .ac a{height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14.5px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:5px;width:92px;padding:7px 4px;border-radius:14px;font-size:13.5px;font-weight:600;color:#3B4C4A;text-align:center}
+.cat .ci{width:48px;height:48px;border-radius:14px;background:#fff;border:1px solid #E3E8E7;display:flex;align-items:center;justify-content:center;color:#14736F}
+.cat.on{background:#0E3B3A;color:#fff}
+.cat.on .ci{background:#F2B33D;border-color:#F2B33D;color:#0E3B3A}
+.cc{background:#fff;border:1px solid #E3E8E7;border-radius:18px;padding:15px 16px;display:flex;flex-direction:column;gap:10px}
+.cc .hd{display:flex;align-items:center;gap:12px}
+.cc .ava{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Anek Bangla',sans-serif;font-weight:800;font-size:24px;flex:none}
+.cc .amt{font-family:'Anek Bangla',sans-serif;font-weight:800;font-size:28px;line-height:1}
+.cc .ac{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px}
+.cc .ac a{height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14.5px}
+
+.hb{height:58px;flex:none;background:#0E3B3A;display:flex;align-items:center;gap:14px;padding:0 28px;color:#C9DBD9}
+.hb .brandx{display:flex;align-items:center;gap:10px;width:250px}
+.hb .brandx b{font-family:'Anek Bangla',sans-serif;font-size:20px;color:#fff;font-weight:700}
+.hb .mark{width:34px;height:34px;font-size:19px;border-radius:10px}
+.hb .q{flex:1;max-width:560px;margin:0 auto;height:38px;border-radius:10px;background:rgba(255,255,255,.09);display:flex;align-items:center;gap:9px;padding:0 8px 0 12px;font-size:14.5px;color:#9FC0BD}
+.hb .q span{flex:1}
+.hb .q span.k2{flex:none}
+.hb .k2{font-family:system-ui,sans-serif;font-size:11.5px;font-weight:700;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.12);color:#C9DBD9}
+.hb .br{display:flex;align-items:center;gap:8px;font-size:14px;color:#fff;padding:0 10px;height:38px;border-radius:10px;background:rgba(255,255,255,.06)}
+.hb .ib2{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#C9DBD9;position:relative}
+.hb .ib2 i{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#E5534B;border:2px solid #0E3B3A}
+.hb .gold{height:38px;border-radius:10px;background:#F2B33D;color:#0E3B3A;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:7px;padding:0 14px;white-space:nowrap}
+.rb{height:78px;flex:none;background:#fff;border-bottom:1px solid #E3E8E7;display:flex;align-items:stretch;justify-content:center;gap:2px;padding:0 28px}
+.rb a{width:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:14px;font-weight:500;color:#3B4C4A;position:relative;border-radius:12px;margin:7px 0}
+.rb a .ri2{width:40px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#3B4C4A}
+.rb a:hover{background:#F4F6F5}
+.rb a.on{color:#0E3B3A;font-weight:700}
+.rb a.on .ri2{background:#0E3B3A;color:#F2B33D}
+.rb a.on:after{content:"";position:absolute;left:30px;right:30px;bottom:-7px;height:3px;border-radius:3px 3px 0 0;background:#F2B33D}
+.rb a .nb{position:absolute;top:4px;left:58px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#B8322A;color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.rb .sep{width:1px;background:#E3E8E7;margin:18px 10px}
+.att{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:600;background:#fff;border:1px solid #E3E8E7;white-space:nowrap}
+.att .dt{width:8px;height:8px;border-radius:50%}
+.kp{background:#fff;border:1px solid #E3E8E7;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
+.kp .l{display:flex;align-items:center;gap:8px;font-size:14px;color:#66807D}
+.kp .l span{color:#14736F;display:flex}
+.kp .v{font-family:'Anek Bangla',sans-serif;font-weight:800;font-size:30px;line-height:1.1;color:#0E3B3A}
+.kp .d{font-size:13px;color:#66807D}
+.kp svg.sp{position:absolute;right:18px;top:18px}
+.qt{background:#fff;border:1px solid #E3E8E7;border-radius:16px;padding:16px;min-height:150px;display:flex;align-items:center;gap:14px;position:relative}
+.qt .qi{width:52px;height:52px;border-radius:14px;background:#E6F2F1;color:#14736F;display:flex;align-items:center;justify-content:center;flex:none}
+.qt b{display:block;font-family:'Anek Bangla',sans-serif;font-weight:700;font-size:18.5px;line-height:1.15}
+.qt small{display:block;font-size:13.5px;color:#66807D}
+.qt .ar{margin-left:auto;color:#A6B8B6;display:flex}
+.qt .kq{position:absolute;top:10px;right:12px}
+.hero{background:#0E3B3A;border-radius:18px;padding:24px;color:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:14px;top:0;bottom:0;border-left:1.5px solid rgba(242,179,61,.55);box-shadow:4px 0 0 rgba(242,179,61,.55)}
+.hero .hi{width:72px;height:72px;border-radius:20px;background:#F2B33D;color:#0E3B3A;display:flex;align-items:center;justify-content:center}
+.hero b{font-family:'Anek Bangla',sans-serif;font-weight:800;font-size:38px;line-height:1.1}
+.hero .mini{display:flex;gap:8px;margin-top:auto}
+.hero .mini a{flex:1;height:44px;border-radius:11px;background:rgba(255,255,255,.08);color:#E7F0EF;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:600}
+
+.tabs{height:46px;flex:none;background:#F4F6F5;border-bottom:1px solid #E3E8E7;display:flex;align-items:stretch;justify-content:center;gap:4px;padding:0 28px}
+.tabs a{display:flex;align-items:center;padding:0 16px;font-size:14.5px;font-weight:500;color:#3B4C4A;position:relative;white-space:nowrap}
+.tabs a.on{color:#14736F;font-weight:700}
+.tabs a.on:after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;border-radius:2px 2px 0 0;background:#14736F}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:14px;font-weight:600;color:#2C3D3B}
+.fld label i{font-style:normal;color:#B8322A}
+.inp{height:46px;border-radius:11px;border:1px solid #D5DEDC;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:15px;color:#17201F}
+.inp.ph{color:#8AA19E}
+.inp svg{color:#66807D;flex:none}
+.hint{font-size:12.5px;color:#66807D}
+.sec{background:#fff;border:1px solid #E3E8E7;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.sec h3{margin:0;font-family:'Anek Bangla',sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
+.sec h3 .sq{width:32px;height:32px;border-radius:9px;background:#E6F2F1;color:#14736F;display:flex;align-items:center;justify-content:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.sbar{height:68px;flex:none;background:#fff;border-top:1px solid #E3E8E7;display:flex;align-items:center;gap:12px;padding:0 max(32px,calc((100% - 1296px)/2))}
+.sale{background:#fff;border:1px solid #E3E8E7;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.sale .hd{display:flex;align-items:center;gap:10px}
+.sale .amt{font-family:'Anek Bangla',sans-serif;font-weight:800;font-size:24px;color:#0E3B3A;line-height:1}
+.sale .meta{display:flex;gap:6px;flex-wrap:wrap}
+.sale .meta span{font-size:12.5px;color:#3B4C4A;background:#F4F6F5;border-radius:6px;padding:2px 8px}
+.sale .ft{display:flex;align-items:center;gap:6px;border-top:1px solid #EEF2F1;padding-top:10px;margin-top:2px}
+.sale .ft a{height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:600;color:#2C3D3B;border:1px solid #D5DEDC;padding:0 10px}
+.dayh{display:flex;align-items:center;gap:10px;font-size:14px;color:#66807D;margin:2px 0 -4px}
+.dayh b{font-family:'Anek Bangla',sans-serif;font-size:16px;color:#17201F}
+.dayh:after{content:"";flex:1;height:1px;background:#E3E8E7}
+.sum{display:flex;background:#fff;border:1px solid #E3E8E7;border-radius:16px;overflow:hidden}
+.sum > div{flex:1;padding:14px 18px;border-left:1px solid #EEF2F1}
+.sum > div:first-child{border-left:0}
+.sum .l{font-size:13.5px;color:#66807D}
+.sum .v{font-family:'Anek Bangla',sans-serif;font-weight:800;font-size:24px;color:#0E3B3A}
+.lg{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F1}
+.lg:last-child{border-bottom:0}
+.lg .dot{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+</style>
+</helmet>
+<div class="app">
+<div class="main"><header class="hb"><a href="DeskIconHome.dc.html" class="brandx"><span class="mark">র</span><b>রিটেইল নোভা</b></a><a href="#" class="q"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>প্রোডাক্ট, কাস্টমার, চালান বা যেকোনো পাতা খুঁজুন</span><span class="k2">Ctrl K</span></a><a href="#" class="br"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 4.5 4h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>মিরপুর-১০ শাখা<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="#" class="ib2" aria-label="নোটিফিকেশন"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></a><a href="#" class="gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>নতুন বিক্রি<span class="k2" style="background:rgba(14,59,58,.14);color:#0E3B3A">F2</span></a><span class="av" style="width:34px;height:34px">আ</span></header><nav class="rb" aria-label="প্রধান মেনু"><a href="D01-Dashboard.dc.html" class=""><span class="ri2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg></span>হোম</a><a href="D02-SaleNew.dc.html" class="on"><span class="ri2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/></svg></span>বিক্রি</a><a href="D04-PurchaseNew.dc.html" class=""><span class="ri2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>কেনা</a><a href="DeskIconProducts.dc.html" class=""><span class="ri2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></span>প্রোডাক্ট ও স্টক<span class="nb dn">৯</span></a><a href="D06-CustomerList.dc.html" class=""><span class="ri2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span>কাস্টমার</a><a href="D09-SupplierList.dc.html" class=""><span class="ri2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h14v12H1z"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg></span>সাপ্লায়ার</a><a href="#" class=""><span class="ri2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><path d="M16 14h.01"/></svg></span>খরচ</a><a href="#" class=""><span class="ri2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>ক্যাশবক্স</a><a href="#" class=""><span class="ri2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg></span>রিপোর্ট</a><span class="sep"></span><a href="#"><span class="ri2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>সেটিংস</a></nav><nav class="tabs" aria-label="উপ-মেনু"><a href="D02-SaleNew.dc.html" class="on">নতুন বিক্রি</a><a href="D03-SaleList.dc.html" class="">বিক্রির তালিকা</a><a href="#" class="">বিক্রি ফেরত</a><a href="#" class="">কোটেশন</a><a href="#" class="">সার্ভিস</a></nav><div class="wrap" style="flex-direction:row;gap:18px;padding-top:16px"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px"><div style="display:flex;gap:10px"><div class="find" style="margin:0;flex:1;width:auto;height:48px;background:#fff"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>প্রোডাক্টের নাম লিখুন বা বারকোড স্ক্যান করুন</span><span class="k l">F1</span></div><a class="btn o" style="height:48px" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/></svg>স্ক্যানার</a></div><div style="display:flex;gap:8px"><a href="#" class="chip on" style="height:38px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>সব</a><a href="#" class="chip" style="height:38px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>মোবাইল</a><a href="#" class="chip" style="height:38px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>টুলস</a><a href="#" class="chip" style="height:38px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>ইলেকট্রিক</a><a href="#" class="chip" style="height:38px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M10 10v4"/></svg>ব্যাটারি</a><a href="#" class="chip" style="height:38px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg>ওষুধ</a><a href="#" class="chip" style="height:38px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg>অ্যাক্সেসরিজ</a></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px"><a href="#" style="background:#fff;border:2px solid #14736F;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;"><div style="height:74px;background:#F2F6F5;color:#14736F;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><div style="padding:9px 12px 11px"><div style="font-weight:600;font-size:14px;line-height:1.25;height:35px;overflow:hidden">Xiaomi Redmi Note 12 4G</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="dn" style="font-weight:800;font-size:18px;color:#0E3B3A">৳২২,০০০</span><span style="margin-left:auto;font-size:12px" class="mut">স্টক ২</span></div></div><span class="dn" style="position:absolute;top:8px;right:8px;min-width:26px;height:26px;border-radius:13px;background:#14736F;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">২</span></a><a href="#" style="background:#fff;border:1px solid #E3E8E7;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;"><div style="height:74px;background:#F2F6F5;color:#14736F;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div style="padding:9px 12px 11px"><div style="font-weight:600;font-size:14px;line-height:1.25;height:35px;overflow:hidden">60W Soldering Iron</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="dn" style="font-weight:800;font-size:18px;color:#0E3B3A">৳২,৫০০</span><span style="margin-left:auto;font-size:12px" class="mut">স্টক ১৪</span></div></div></a><a href="#" style="background:#fff;border:1px solid #E3E8E7;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;"><div style="height:74px;background:#F2F6F5;color:#14736F;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div style="padding:9px 12px 11px"><div style="font-weight:600;font-size:14px;line-height:1.25;height:35px;overflow:hidden">স্ক্রু ড্রাইভার সেট</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="dn" style="font-weight:800;font-size:18px;color:#0E3B3A">৳১,২৫০</span><span style="margin-left:auto;font-size:12px" class="mut">স্টক ৩</span></div></div></a><a href="#" style="background:#fff;border:2px solid #14736F;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;"><div style="height:74px;background:#F2F6F5;color:#14736F;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg></div><div style="padding:9px 12px 11px"><div style="font-weight:600;font-size:14px;line-height:1.25;height:35px;overflow:hidden">Ωmega Adapter</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="dn" style="font-weight:800;font-size:18px;color:#0E3B3A">৳২,০০০</span><span style="margin-left:auto;font-size:12px" class="mut">স্টক ২৫</span></div></div><span class="dn" style="position:absolute;top:8px;right:8px;min-width:26px;height:26px;border-radius:13px;background:#14736F;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">১</span></a><a href="#" style="background:#fff;border:1px solid #E3E8E7;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;"><div style="height:74px;background:#F2F6F5;color:#14736F;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg></div><div style="padding:9px 12px 11px"><div style="font-weight:600;font-size:14px;line-height:1.25;height:35px;overflow:hidden">ORS Powder Pack</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="dn" style="font-weight:800;font-size:18px;color:#0E3B3A">৳১০</span><span style="margin-left:auto;font-size:12px" class="mut">স্টক ১৫০</span></div></div></a><a href="#" style="background:#fff;border:1px solid #E3E8E7;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;"><div style="height:74px;background:#F2F6F5;color:#14736F;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1-2-2V5h6v2a2 2 0 0 1-2 2"/><path d="M3 5V3M7 5V3"/><path d="M19 15V9a4 4 0 0 0-8 0v6a4 4 0 0 1-8 0V9"/><path d="M21 21v-2h-4v2"/><path d="M19 19v-4"/></svg></div><div style="padding:9px 12px 11px"><div style="font-weight:600;font-size:14px;line-height:1.25;height:35px;overflow:hidden">USB-C Cable 1m</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="dn" style="font-weight:800;font-size:18px;color:#0E3B3A">৳৩৫০</span><span style="margin-left:auto;font-size:12px" class="mut">স্টক ৪০</span></div></div></a><a href="#" style="background:#fff;border:1px solid #E3E8E7;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;"><div style="height:74px;background:#F2F6F5;color:#14736F;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div><div style="padding:9px 12px 11px"><div style="font-weight:600;font-size:14px;line-height:1.25;height:35px;overflow:hidden">LED Bulb 12W</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="dn" style="font-weight:800;font-size:18px;color:#0E3B3A">৳২২০</span><span style="margin-left:auto;font-size:12px" class="mut">স্টক ৮৫</span></div></div></a><a href="#" style="background:#fff;border:1px solid #E3E8E7;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;"><div style="height:74px;background:#F2F6F5;color:#14736F;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg></div><div style="padding:9px 12px 11px"><div style="font-weight:600;font-size:14px;line-height:1.25;height:35px;overflow:hidden">Azithro 500mg</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="dn" style="font-weight:800;font-size:18px;color:#0E3B3A">৳৪১০</span><span style="margin-left:auto;font-size:12px" class="mut">স্টক ৬০</span></div></div></a><a href="#" style="background:#fff;border:1px solid #E3E8E7;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;"><div style="height:74px;background:#F2F6F5;color:#14736F;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div><div style="padding:9px 12px 11px"><div style="font-weight:600;font-size:14px;line-height:1.25;height:35px;overflow:hidden">Samsung 25W Charger</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="dn" style="font-weight:800;font-size:18px;color:#0E3B3A">৳১,৮৫০</span><span style="margin-left:auto;font-size:12px" class="mut">স্টক ১১</span></div></div></a><a href="#" style="background:#fff;border:1px solid #E3E8E7;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;opacity:.5"><div style="height:74px;background:#F2F6F5;color:#14736F;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M10 10v4"/></svg></div><div style="padding:9px 12px 11px"><div style="font-weight:600;font-size:14px;line-height:1.25;height:35px;overflow:hidden">১২ ভোল্ট ব্যাটারি</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="dn" style="font-weight:800;font-size:18px;color:#0E3B3A">৳৮,৫০০</span><span style="margin-left:auto;font-size:12px" class="red">শেষ</span></div></div></a><a href="#" style="background:#fff;border:1px solid #E3E8E7;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;"><div style="height:74px;background:#F2F6F5;color:#14736F;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg></div><div style="padding:9px 12px 11px"><div style="font-weight:600;font-size:14px;line-height:1.25;height:35px;overflow:hidden">Power Strip 4 Port</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="dn" style="font-weight:800;font-size:18px;color:#0E3B3A">৳৬৫০</span><span style="margin-left:auto;font-size:12px" class="mut">স্টক ১২</span></div></div></a><a href="#" style="background:#fff;border:1px solid #E3E8E7;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;"><div style="height:74px;background:#F2F6F5;color:#14736F;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div style="padding:9px 12px 11px"><div style="font-weight:600;font-size:14px;line-height:1.25;height:35px;overflow:hidden">Hammer 500g</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="dn" style="font-weight:800;font-size:18px;color:#0E3B3A">৳৪৮০</span><span style="margin-left:auto;font-size:12px" class="mut">স্টক ৯</span></div></div></a></div></div><aside style="width:430px;flex:none;background:#fff;border:1px solid #E3E8E7;border-radius:18px;display:flex;flex-direction:column;overflow:hidden"><div style="padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #EEF2F1"><div style="flex:1"><div class="dn" style="font-weight:700;font-size:18px">চলতি বিক্রি</div><div class="mut" style="font-size:12.5px">SAL20261029000024</div></div><a class="btn o" style="height:36px" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>হোল্ড</a></div><div style="padding:12px 16px;border-bottom:1px solid #EEF2F1"><div class="inp" style="height:44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span style="flex:1;font-weight:600">জামাল এন্টারপ্রাইজ</span><span class="pill p-due dn">আগের বাকি ৳৮,০০০</span></div></div><div style="display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #EEF2F1"><div style="flex:1;min-width:0;line-height:1.25"><b style="font-weight:600">Xiaomi Redmi Note 12 4G</b><small class="mut" style="display:block;font-size:12.5px">২ × ৳২২,০০০ · IMEI ২টি দেওয়া হয়েছে</small></div><span style="display:inline-flex;align-items:center;border:1px solid #D5DEDC;border-radius:9px;height:34px"><span style="width:30px;text-align:center">−</span><b class="dn" style="width:24px;text-align:center">২</b><span style="width:30px;text-align:center">+</span></span><span class="dn" style="width:86px;text-align:right;font-weight:700">৳৪৪,০০০</span><span style="color:#A6B8B6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div><div style="display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #EEF2F1"><div style="flex:1;min-width:0;line-height:1.25"><b style="font-weight:600">Ωmega Adapter</b><small class="mut" style="display:block;font-size:12.5px">১ × ৳২,০০০</small></div><span style="display:inline-flex;align-items:center;border:1px solid #D5DEDC;border-radius:9px;height:34px"><span style="width:30px;text-align:center">−</span><b class="dn" style="width:24px;text-align:center">১</b><span style="width:30px;text-align:center">+</span></span><span class="dn" style="width:86px;text-align:right;font-weight:700">৳২,০০০</span><span style="color:#A6B8B6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div><div style="flex:1"></div><div style="padding:10px 16px;border-top:1px solid #EEF2F1;display:grid;gap:6px;font-size:14.5px"><div style="display:flex"><span class="mut">উপমোট (৩টি প্রোডাক্ট)</span><span class="dn" style="margin-left:auto">৳৪৬,০০০</span></div><div style="display:flex"><span class="mut">ছাড়</span><span class="dn" style="margin-left:auto">− ৳৫০০</span></div><div style="display:flex;align-items:baseline;border-top:1.5px solid #0E3B3A;padding-top:8px;margin-top:2px"><span class="dn" style="font-size:18px;font-weight:700">সর্বমোট</span><span class="dn" style="margin-left:auto;font-size:30px;font-weight:800;color:#0E3B3A">৳৪৫,৫০০</span></div></div><div style="padding:4px 16px 16px;display:grid;gap:10px"><div class="seg" style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center"><a class="on" href="#">ক্যাশ</a><a href="#">বিকাশ</a><a href="#">নগদ</a><a href="#">বাকি</a></div><div style="display:flex;align-items:center;gap:10px"><span class="mut" style="font-size:14px">কাস্টমার দিলেন</span><span class="inp dn" style="margin-left:auto;height:40px;width:150px;justify-content:flex-end;font-weight:700;font-size:17px">৳৪০,০০০</span></div><div style="display:flex;font-size:14px"><span class="mut">বাকি থাকবে</span><span class="dn red" style="margin-left:auto;font-weight:700">৳৫,৫০০ · মোট বাকি ৳১৩,৫০০</span></div><a href="#" class="btn g" style="height:52px;font-size:18px;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>টাকা নিন ও চালান দিন<span class="k" style="margin-left:6px;background:rgba(14,59,58,.14)">F9</span></a></div></aside></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
