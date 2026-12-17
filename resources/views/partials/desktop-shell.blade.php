@@ -35,9 +35,22 @@
             @if(\Illuminate\Support\Facades\Route::has('newsale'))
                 <a class="rn-d-new-sale" href="{{ route('newsale') }}"><i class="ri-add-line" aria-hidden="true"></i>{{ __('desktop.new_sale') }} <kbd data-latin-ok>F2</kbd></a>
             @endif
-            @if(\Illuminate\Support\Facades\Route::has('admin.profile.show'))
-                <a class="rn-d-profile" href="{{ route('admin.profile.show') }}" aria-label="{{ __('navigation.my_profile') }}" title="{{ $rnDesktopActor?->fullName ?? __('navigation.my_profile') }}">{{ $rnDesktopInitials ?: 'র' }}</a>
-            @endif
+            <details class="rn-d-profile-menu" data-rn-profile-menu>
+                <summary class="rn-d-profile" aria-label="{{ __('navigation.my_profile') }}" title="{{ $rnDesktopActor?->fullName ?? __('navigation.my_profile') }}">{{ $rnDesktopInitials ?: 'র' }}</summary>
+                <div class="rn-d-profile-panel">
+                    <div class="rn-d-profile-head">
+                        <span class="rn-d-profile-avatar" aria-hidden="true">{{ $rnDesktopInitials ?: 'র' }}</span>
+                        <span class="rn-d-profile-who">
+                            <strong>{{ $rnDesktopActor?->fullName }}</strong>
+                            @if($rnDesktopActor?->mail)<small data-latin-ok>{{ $rnDesktopActor->mail }}</small>@endif
+                        </span>
+                    </div>
+                    @if(\Illuminate\Support\Facades\Route::has('admin.profile.show'))
+                        <a class="rn-d-profile-link" href="{{ route('admin.profile.show') }}"><i class="ri-user-3-line" aria-hidden="true"></i>{{ __('navigation.my_profile') }}</a>
+                    @endif
+                    <a class="rn-d-profile-link rn-d-profile-signout" href="{{ route('logout') }}" data-rn-signout><i class="ri-logout-box-r-line" aria-hidden="true"></i>{{ __('navigation.sign_out') }}</a>
+                </div>
+            </details>
         </div>
     </div>
     <nav class="rn-d-main-nav" aria-label="{{ __('desktop.main_navigation') }}" data-desktop-main-nav>

@@ -174,3 +174,20 @@
   .rn-d-sales-tools table{color:var(--rn-text)}.rn-d-sales-tools .rn-sales-history-filters{grid-template-columns:minmax(200px,1.55fr) minmax(140px,1fr) minmax(140px,1fr) minmax(225px,1.55fr) auto}
   @media(max-width:1279px){.rn-d-sales-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rn-d-sales-summary article{padding-inline:12px}.rn-d-sales-segment button{padding-inline:7px}.rn-d-sales-filter-left{gap:5px}.rn-d-sales-search{width:min(300px,25%);flex-basis:300px}}
 }
+/* Profile menu (avatar in the top bar): My profile + Sign out. */
+.rn-d-profile-menu{position:relative;flex:none}
+.rn-d-profile-menu>summary{list-style:none;cursor:pointer}
+.rn-d-profile-menu>summary::-webkit-details-marker{display:none}
+.rn-d-profile-menu>summary:focus-visible{outline:2px solid var(--rn-gold);outline-offset:2px}
+.rn-d-profile-menu[open]>summary{border-color:var(--rn-gold)}
+.rn-d-profile-panel{position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:260px;padding:8px;border:1px solid var(--rn-line);border-radius:14px;background:#fff;color:var(--rn-text,#17201F);box-shadow:0 18px 40px rgb(14 59 58 / 18%)}
+.rn-d-profile-head{display:flex;align-items:center;gap:10px;padding:8px 8px 12px;margin-bottom:6px;border-bottom:1px solid var(--rn-line)}
+.rn-d-profile-avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--rn-teal);color:#fff;font-family:"Anek Bangla",sans-serif;font-size:17px;font-weight:700}
+.rn-d-profile-who{display:flex;flex-direction:column;min-width:0}
+.rn-d-profile-who strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--rn-ink);font-size:15px}
+.rn-d-profile-who small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--rn-secondary,#66807D);font-size:12.5px}
+.rn-d-profile-link{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 10px;border-radius:9px;color:var(--rn-ink);text-decoration:none;font-size:14.5px;font-weight:600}
+.rn-d-profile-link i{font-size:18px;color:var(--rn-teal)}
+.rn-d-profile-link:hover,.rn-d-profile-link:focus-visible{background:var(--rn-paper);color:var(--rn-ink);text-decoration:none;outline:none}
+.rn-d-profile-signout{margin-top:4px;border-top:1px solid var(--rn-line);border-radius:0 0 9px 9px}
+.rn-d-profile-signout i{color:var(--rn-khata-red)}

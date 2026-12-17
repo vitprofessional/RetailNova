@@ -75,3 +75,19 @@
     }
   });
 })();
+
+// Profile menu: close on outside click or Esc. Kept separate from quick search, which returns early on pages without it.
+(function () {
+  'use strict';
+  var menu = document.querySelector('[data-rn-profile-menu]');
+  if (!menu) return;
+  document.addEventListener('pointerdown', function (event) {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+})();
