@@ -192,7 +192,6 @@
                     </select>
                 </label>
                 <button type="submit" class="sr-only">{{ __('customers.search_button') }}</button>
-                <button type="button" id="delete-selected-customers" class="btn btn-sm btn-danger"><i class="ri-delete-bin-line" aria-hidden="true"></i>{{ __('customers.delete_selected') }}</button>
             </div>
         </form>
         <div class="table-responsive rounded">
