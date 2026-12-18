@@ -82,4 +82,5 @@ return [
     'total_spent' => 'মোট খরচ',
     'last_purchase' => 'শেষ কেনা',
     'no_customer_data_found_for_the_selected_period' => 'নির্বাচিত সময়ে কাস্টমারের তথ্য পাওয়া যায়নি।',
+    'suppliers_title' => 'সাপ্লায়ার',
 ];

@@ -25,18 +25,128 @@ class coustomerSupplier extends Controller
     use \App\Http\Controllers\Concerns\AuthorizesFullDelete;
 
     // add coustomer
-    public function addCustomer(){
+    public function addCustomer(Request $request){
         $workflow=app(\App\Services\PurchaseWorkflow::class);
         $data = $workflow->scoped(Customer::query())->orderBy('id','DESC')->get();
         $trashed = $workflow->scoped(Customer::onlyTrashed())->orderBy('id','DESC')->get();
         $openingTotal = $workflow->scoped(Customer::query())->sum('openingBalance');
         $businesses = \App\Models\BusinessSetup::when(!$workflow->platform(),fn($q)=>$q->whereKey(auth('admin')->user()->businessId))->orderBy('id','asc')->get();
+        $directory = app(\App\Support\MobileView::class)->isMobile() ? null : $this->customerDirectory($request);
+
         return view('customer&supplier.addCustomer',[
             'listItem'=>$data,
             'trashedList' => $trashed,
             'openingTotal' => $openingTotal,
             'businesses' => $businesses,
+            'directory' => $directory,
         ]);
+    }
+
+    /**
+     * Desktop customer directory: what each customer owes, their last and total
+     * purchases, filters (with due / overdue / settled), sorting and the summary tiles.
+     */
+    private function customerDirectory(Request $request): array
+    {
+        $workflow = app(\App\Services\PurchaseWorkflow::class);
+        $dues = \App\Services\CustomerDues::class;
+        $due = $dues::dueSql();
+        $oldest = $dues::oldestUnpaidAtSql();
+        $since = $dues::overdueSince();
+        $filters = [
+            'q' => trim((string) $request->query('q', '')),
+            'status' => in_array($request->query('status'), ['with_due', 'overdue', 'settled'], true) ? $request->query('status') : 'all',
+            'sort' => in_array($request->query('sort'), ['due', 'name', 'recent', 'purchases'], true) ? $request->query('sort') : 'due',
+        ];
+
+        $base = fn () => $workflow->scoped(Customer::query());
+        $search = function ($query) use ($filters) {
+            if ($filters['q'] !== '') {
+                $term = '%'.addcslashes($filters['q'], '%_\\').'%';
+                $query->where(fn ($q) => $q->where('customers.name', 'like', $term)->orWhere('customers.mobile', 'like', $term)
+                    ->orWhere('customers.mail', 'like', $term)->orWhere('customers.area', 'like', $term)->orWhere('customers.city', 'like', $term));
+            }
+            return $query;
+        };
+        $status = function ($query, string $status) use ($due, $oldest, $since) {
+            return match ($status) {
+                'with_due' => $query->whereRaw($due.' > 0.004'),
+                'overdue' => $query->whereRaw($due.' > 0.004')->whereRaw($oldest.' < ?', [$since]),
+                'settled' => $query->whereRaw($due.' <= 0.004'),
+                default => $query,
+            };
+        };
+
+        $rows = $status($search($base()), $filters['status'])
+            ->select('customers.*')
+            ->selectRaw($due.' AS amount_due')
+            ->selectRaw($dues::totalPurchasesSql().' AS total_purchases')
+            ->selectRaw($dues::lastSaleAtSql().' AS last_sale_at')
+            ->selectRaw($dues::lastSaleAmountSql().' AS last_sale_amount')
+            ->selectRaw($oldest.' AS oldest_unpaid_at');
+        match ($filters['sort']) {
+            'name' => $rows->orderBy('customers.name'),
+            'recent' => $rows->orderByRaw($dues::lastSaleAtSql().' IS NULL')->orderByDesc('last_sale_at'),
+            'purchases' => $rows->orderByDesc('total_purchases'),
+            default => $rows->orderByDesc('amount_due')->orderByDesc('customers.id'),
+        };
+        $rows = $rows->paginate(20)->withQueryString();
+
+        $counts = [];
+        foreach (['all', 'with_due', 'overdue', 'settled'] as $key) {
+            $counts[$key] = $status($search($base()), $key)->count();
+        }
+        $totals = $base()->toBase()->selectRaw(
+            'COALESCE(SUM(CASE WHEN '.$due.' > 0 THEN '.$due.' ELSE 0 END), 0) AS receivable, '
+            .'COALESCE(SUM(CASE WHEN '.$due.' > 0.004 THEN 1 ELSE 0 END), 0) AS owing, '
+            .'COALESCE(SUM(CASE WHEN '.$due.' > 0.004 AND '.$oldest.' < ? THEN '.$due.' ELSE 0 END), 0) AS overdue_amount, '
+            .'COALESCE(SUM(CASE WHEN '.$due.' > 0.004 AND '.$oldest.' < ? THEN 1 ELSE 0 END), 0) AS overdue_people, '
+            .'COUNT(*) AS people', [$since, $since]
+        )->first();
+        $monthStart = \Illuminate\Support\Carbon::now()->startOfMonth();
+        $collected = \Illuminate\Support\Facades\Schema::hasTable('customer_payments')
+            ? (float) $workflow->scoped(\App\Models\CustomerPayment::query())->where('paid_at', '>=', $monthStart->toDateString())->sum('amount')
+            : 0.0;
+
+        return [
+            'rows' => $rows,
+            'filters' => $filters,
+            'counts' => $counts,
+            'summary' => [
+                'people' => (int) ($totals->people ?? 0),
+                'receivable' => (float) ($totals->receivable ?? 0),
+                'owing' => (int) ($totals->owing ?? 0),
+                'overdue_amount' => (float) ($totals->overdue_amount ?? 0),
+                'overdue_people' => (int) ($totals->overdue_people ?? 0),
+                'collected_month' => $collected,
+                'new_month' => $base()->where('customers.created_at', '>=', $monthStart)->count(),
+            ],
+            'overdueDays' => $dues::OVERDUE_DAYS,
+        ];
+    }
+
+    /** "Receive payment": money a customer pays against what they owe. */
+    public function receiveCustomerPayment(Request $request, int $id)
+    {
+        $customer = app(\App\Services\PurchaseWorkflow::class)->scoped(Customer::query())->findOrFail($id);
+        $data = $request->validate([
+            'amount' => ['required', 'numeric', 'min:0.01', 'max:999999999'],
+            'payment_method' => ['required', Rule::in(\App\Models\CustomerPayment::METHODS)],
+            'paid_at' => ['nullable', 'date', 'before_or_equal:today'],
+            'note' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $payment = app(\App\Services\CustomerDues::class)->receive(
+            $customer, (float) $data['amount'], $data['payment_method'], $data['paid_at'] ?? null, $data['note'] ?? null, auth('admin')->user()
+        );
+
+        Alert::success(__('customers.payment_received'), __('customers.payment_received_text', [
+            'amount' => \App\Support\Currency::format((float) $payment->amount), 'name' => $customer->name,
+        ]));
+
+        return redirect()->to($request->input('return_to') && str_starts_with((string) $request->input('return_to'), url('/'))
+            ? (string) $request->input('return_to')
+            : route('contact.ledger', ['type' => 'customer', 'id' => $customer->id]));
     }
 
     //save custmer
@@ -509,20 +619,76 @@ class coustomerSupplier extends Controller
                 ->where('businessId', $businessId)
                 ->where('customerId', $contact->id)
                 ->orderByDesc('date')->orderByDesc('id')->get();
+            $hasPayments = \Illuminate\Support\Facades\Schema::hasTable('customer_payments');
+            $allocated = $hasPayments && $sales->isNotEmpty()
+                ? \App\Models\CustomerPaymentAllocation::query()->whereIn('sale_product_id', $sales->pluck('id'))
+                    ->selectRaw('sale_product_id, SUM(amount) AS amount')->groupBy('sale_product_id')->pluck('amount', 'sale_product_id')
+                : collect();
             foreach ($sales as $sale) {
                 $total = (float) ($sale->grandTotal ?? $sale->totalSale ?? 0);
                 $paid = (float) ($sale->paidAmount ?? 0);
+                // Money received later is listed as its own payment row, so the sale row keeps what was paid at the counter.
+                $paidAtSale = max(0, round($paid - (float) ($allocated[$sale->id] ?? 0), 2));
                 $transactions->push([
+                    'kind' => 'sale',
                     'date' => $sale->date ?? $sale->created_at,
+                    'sort_at' => $sale->created_at,
                     'reference' => $sale->invoice ?: __('common.invoice').' #'.$sale->id,
                     'url' => route('invoiceGenerate', ['id' => $sale->id]),
                     'description' => __('mobile.ledger_sale'),
                     'total' => $total,
-                    'paid' => $paid,
+                    'paid' => $paidAtSale,
                     'due' => max(0, $total - $paid),
+                    'payment_method' => $sale->payment_method,
                     'tone' => 'warning',
                 ]);
             }
+            $payments = $hasPayments
+                ? \App\Models\CustomerPayment::withoutGlobalScope('business')->where('businessId', $businessId)
+                    ->where('customer_id', $contact->id)->with('receiver')->orderByDesc('paid_at')->orderByDesc('id')->get()
+                : collect();
+            foreach ($payments as $payment) {
+                $transactions->push([
+                    'kind' => 'payment',
+                    'date' => $payment->paid_at,
+                    'sort_at' => $payment->created_at,
+                    'reference' => __('customers.method_'.$payment->payment_method),
+                    'url' => null,
+                    'description' => __('customers.payment_received_row'),
+                    'total' => 0.0,
+                    'paid' => (float) $payment->amount,
+                    'due' => 0.0,
+                    'payment_method' => $payment->payment_method,
+                    'receiver' => $payment->receiver?->fullName,
+                    'note' => $payment->note,
+                    'tone' => 'success',
+                ]);
+            }
+            $transactions = $transactions->sortByDesc(fn ($row) => [
+                $row['date'] ? \Illuminate\Support\Carbon::parse($row['date'])->toDateString() : '0000-00-00',
+                $row['sort_at'] ? \Illuminate\Support\Carbon::parse($row['sort_at'])->timestamp : 0,
+            ])->values();
+
+            $now = \Illuminate\Support\Carbon::now();
+            $ageing = ['current' => 0.0, 'late' => 0.0, 'old' => 0.0];
+            foreach ($sales as $sale) {
+                $owing = round((float) $sale->grandTotal - (float) $sale->paidAmount, 2);
+                if ($owing <= 0.004) {
+                    continue;
+                }
+                $age = $sale->created_at ? $sale->created_at->diffInDays($now) : 0;
+                $ageing[$age > 60 ? 'old' : ($age > 30 ? 'late' : 'current')] += $owing;
+            }
+            $saleIds = $sales->pluck('id')->map(fn ($id) => (string) $id)->all();
+            $profile = [
+                'invoices' => $sales->count(),
+                'payments' => $payments->count(),
+                'last_payment' => $payments->first(),
+                'ageing' => $ageing,
+                'returns' => $saleIds ? (float) SaleReturn::query()->whereIn('saleId', $saleIds)->sum('totalReturnAmount') : 0.0,
+                'returns_count' => $saleIds ? SaleReturn::query()->whereIn('saleId', $saleIds)->count() : 0,
+                'oldest_unpaid' => $sales->filter(fn ($sale) => (float) $sale->grandTotal - (float) $sale->paidAmount > 0.004)->sortBy('created_at')->first(),
+            ];
         } else {
             $invoices = PurchaseInvoice::withoutGlobalScopes()
                 ->where('businessId', $businessId)
@@ -569,7 +735,9 @@ class coustomerSupplier extends Controller
             'due' => $transactions->sum('due'),
         ];
 
-        return view('customer&supplier.ledger', compact('contact', 'type', 'transactions', 'summary', 'businessId'));
+        $profile = $profile ?? null;
+
+        return view('customer&supplier.ledger', compact('contact', 'type', 'transactions', 'summary', 'businessId', 'profile'));
     }
 
     

@@ -107,3 +107,54 @@
     }
   });
 })();
+
+// Show/hide a panel (e.g. the "Add customer" form) from a button with data-rn-toggle-panel="<id>".
+(function () {
+  'use strict';
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-rn-toggle-panel]');
+    if (!button) return;
+    var panel = document.getElementById(button.getAttribute('data-rn-toggle-panel'));
+    if (!panel) return;
+    var open = panel.hidden;
+    panel.hidden = !open;
+    document.querySelectorAll('[data-rn-toggle-panel="' + panel.id + '"][aria-expanded]').forEach(function (control) {
+      control.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    if (open) {
+      var field = panel.querySelector('input:not([type=hidden]):not([type=file]), select, textarea');
+      panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (field) field.focus({ preventScroll: true });
+    }
+  });
+})();
+
+// "Receive payment" dialog for customers (list rows and the customer profile).
+(function () {
+  'use strict';
+  var dialog = document.getElementById('rn-receive-payment');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  var form = dialog.querySelector('[data-rn-receive-payment-form]');
+  var amount = dialog.querySelector('input[name="amount"]');
+  var due = 0;
+  document.addEventListener('click', function (event) {
+    var opener = event.target.closest('[data-rn-receive-payment]');
+    if (opener) {
+      event.preventDefault();
+      form.action = opener.getAttribute('data-url');
+      due = parseFloat(opener.getAttribute('data-due') || '0') || 0;
+      dialog.querySelector('[data-rn-payment-name]').textContent = opener.getAttribute('data-name') || '';
+      dialog.querySelector('[data-rn-payment-due]').textContent = opener.getAttribute('data-due-label') || '';
+      amount.max = due > 0 ? String(due) : '';
+      amount.value = '';
+      dialog.showModal();
+      amount.focus();
+      return;
+    }
+    if (event.target.closest('[data-rn-payment-full]')) { amount.value = due > 0 ? String(due) : ''; amount.focus(); return; }
+    if (event.target.closest('[data-rn-dialog-close]')) { dialog.close(); return; }
+    if (event.target === dialog) dialog.close();
+  });
+  var reopen = document.querySelector('[data-rn-receive-payment][data-open-on-load]');
+  if (reopen) reopen.click();
+})();
