@@ -33,8 +33,8 @@ body.rn-app .rn-new-sale-shell form{margin:0}
 .rn-pos-mode button{display:flex;align-items:center;gap:6px;padding:0 12px;border:0;border-radius:9px;background:none;color:#5B6B69;font-size:13.5px;font-weight:600}
 .rn-pos-mode button[aria-pressed=true]{background:var(--rn-ink);color:#fff}
 .rn-pos-catalog .rn-m-product-picker{gap:12px;margin:0;min-height:0;flex:1;display:flex;flex-direction:column}
-.rn-pos-catalog .rn-m-product-picker__search{max-width:none!important;height:54px;margin-right:262px;border:2px solid var(--rn-teal);border-radius:12px;background:#fff;box-shadow:0 0 0 4px rgb(20 115 111 / 10%)}
-.rn-pos.is-grid .rn-pos-catalog .rn-m-product-picker__search{margin-right:172px}
+.rn-pos-catalog .rn-m-product-picker__search{max-width:none!important;height:54px;margin-right:276px;border:2px solid var(--rn-teal);border-radius:12px;background:#fff;box-shadow:0 0 0 4px rgb(20 115 111 / 10%)}
+.rn-pos.is-grid .rn-pos-catalog .rn-m-product-picker__search{margin-right:184px}
 .rn-pos-catalog .rn-m-product-picker__search i{left:16px;font-size:20px}
 .rn-pos-catalog .rn-m-product-picker__search input{height:100%;padding-left:46px;border:0!important;box-shadow:none!important;font-size:15.5px;background:transparent}
 .rn-pos-catalog .rn-m-product-picker__grid{flex:1;min-height:0;max-height:none!important;overflow:auto!important;align-content:start;grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
@@ -294,3 +294,13 @@ body.rn-app:has(.rn-pos) .iq-footer{display:none}
   .rn-pos-total strong{order:2;margin:0 0 0 auto;font-size:26px}
   .rn-pos-total-meta{order:3;width:100%}
 }
+
+/* Top bar: search, quantity and layout switch line up as one toolbar */
+body.rn-app .rn-pos-catalog .rn-m-product-picker{margin:0!important}
+.rn-pos-catalog-bar{align-items:stretch}
+.rn-pos-qtyx,.rn-pos-mode{height:54px;border:1.5px solid #DDE3E2;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgb(14 59 58 / 6%)}
+.rn-pos-mode{padding:5px;gap:4px;align-items:stretch}
+.rn-pos-mode button{border-radius:8px;padding:0 14px}
+.rn-pos-mode button:not([aria-pressed=true]):hover{background:var(--rn-paper);color:var(--rn-ink)}
+.rn-pos-customer{min-height:54px;align-self:start}
+@media (max-height:860px){.rn-pos-qtyx,.rn-pos-mode{height:46px}.rn-pos-mode{padding:4px}}
