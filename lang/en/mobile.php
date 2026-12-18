@@ -254,4 +254,5 @@ return [
     'expense_method_card' => 'Card',
     'expense_method_cheque' => 'Cheque',
     'expense_method_mobile' => 'Mobile payment',
+    'picker_added' => ':name added · :count in cart',
 ];

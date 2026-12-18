@@ -80,7 +80,7 @@
       else { const add = document.createElement('span'); add.className = 'rn-m-picker-card__add'; add.setAttribute('aria-hidden', 'true'); add.textContent = '+'; button.append(add); }
       button.addEventListener('click', () => {
         if (unavailablePurchase) { window.RNToast?.error(label('NoPrice')); return; }
-        if (unavailableSale) { window.RNToast?.error(item.sale_price === null ? label('NoPrice') : label('OutOfStock')); return; }
+        if (unavailableSale) { window.RNToast?.error(`${item.name}: ${item.sale_price === null ? label('NoPrice') : label('OutOfStock')}`); return; }
         if (root.dataset.mode === 'purchase-return') {
           const template = root.dataset.returnUrlTemplate;
           if (template) { window.location.assign(template.replace('__ID__', String(item.item_id))); return; }
@@ -88,7 +88,7 @@
         const id = String(item.product_id);
         const current = Number(selectedCounts[id] || 0);
         if (['sale', 'damage'].includes(root.dataset.mode) && current >= Number(item.stock || 0)) {
-          window.RNToast?.error(label('OutOfStock'));
+          window.RNToast?.error(`${item.name}: ${label('OutOfStock')}`);
           return;
         }
         selectedCounts[id] = current + 1;
@@ -105,7 +105,7 @@
         root.dispatchEvent(new CustomEvent('rn:product-picker:selected', { bubbles: true, detail: { ...item, mode: root.dataset.mode, quantity: 1, buy_price: item.buy_price, sale_price: item.sale_price } }));
         const totalCount = Object.values(selectedCounts).reduce((sum, count) => sum + Number(count || 0), 0);
         const shortName = String(item.name || '').trim().slice(0, 32);
-        window.RNToast?.success(`${shortName} যোগ হয়েছে · মোট ${localized('__COUNT__', totalCount)}টি`, { duration: 1500 });
+        const addedTemplate = root.dataset.labelAdded || ':name যোগ হয়েছে · মোট :countটি';
       });
       return button;
     };

@@ -254,4 +254,5 @@ return [
     'expense_method_card' => 'কার্ড',
     'expense_method_cheque' => 'চেক',
     'expense_method_mobile' => 'মোবাইল পেমেন্ট',
+    'picker_added' => ':name যোগ হয়েছে · মোট :countটি',
 ];

@@ -13,7 +13,7 @@
     data-label-all-category="{{ __('mobile.all_categories') }}" data-label-all-brand="{{ __('mobile.all_brands') }}"
     data-label-stock="{{ __('mobile.in_stock', ['count' => '__COUNT__']) }}"
     data-label-no-price="{{ __('mobile.no_sale_price_buy_first') }}" data-label-out-of-stock="{{ __('mobile.out_of_stock') }}" data-label-empty="{{ __('mobile.no_products') }}"
-    data-label-more="{{ __('mobile.load_more') }}" data-label-loading="{{ __('common.loading') }}" data-label-error="{{ __('mobile.product_picker_error') }}">
+    data-label-added="{{ __('mobile.picker_added') }}" data-label-more="{{ __('mobile.load_more') }}" data-label-loading="{{ __('common.loading') }}" data-label-error="{{ __('mobile.product_picker_error') }}">
     <label class="sr-only" for="{{ $searchId }}">{{ $label }}</label>
     <div class="rn-m-product-picker__search"><i class="ri-search-line" aria-hidden="true"></i>
         <input id="{{ $searchId }}" type="search" autocomplete="off" placeholder="{{ $label }}" data-picker-search>
