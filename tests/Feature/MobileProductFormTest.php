@@ -83,7 +83,7 @@ class MobileProductFormTest extends TestCase
     {
         $this->actingAs($this->actor, 'admin')->withCookie('rn_view', 'desktop')
             ->get(route('addProduct'))
-            ->assertOk()->assertSee('rn-product-form-grid')->assertDontSee('rn-m-product-form-page');
+            ->assertOk()->assertSee('id="rn-product-form"', false)->assertSee('rn-d-form-grid')->assertDontSee('rn-m-product-form-page');
     }
 
     public function test_purchase_product_modal_reuses_full_width_mobile_quick_create_fields(): void

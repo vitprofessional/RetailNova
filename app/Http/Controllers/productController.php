@@ -83,11 +83,11 @@ class productController extends Controller
             }
             $msg = $req->profileId ? __('common.product_updated') : __('mobile.product_added', ['name' => $data->name]);
             Alert::success(__('common.notification_success'), $msg);
-            $successRoute = ! $req->profileId && app(\App\Support\MobileView::class)->isMobile()
-                ? 'productlist'
-                : 'addProduct';
-
-            return redirect()->route($successRoute);
+            if (app(\App\Support\MobileView::class)->isMobile()) {
+                return redirect()->route($req->profileId ? 'addProduct' : 'productlist');
+            }
+            // Desktop: "Save & add another" opens a fresh form; "Save product" goes to the catalogue.
+            return redirect()->route(! $req->profileId && $req->input('after_save') === 'another' ? 'addProduct' : 'productlist');
         }
         if ($newImage) {
             app(\App\Support\BusinessUploads::class)->delete($newImage);
@@ -104,8 +104,16 @@ class productController extends Controller
         $brand = Brand::orderBy('id','DESC')->get();
         $data = $workflow->scoped(Product::withoutGlobalScopes())->findOrFail($id);
         $businesses = \App\Models\BusinessSetup::when(!$workflow->platform(),fn($q)=>$q->whereKey($data->businessId))->orderBy('id')->get();
+        $lastPurchase = $workflow->scoped(PurchaseProduct::query())->where('productName', $data->id)->orderByDesc('id')
+            ->first(['buyPrice', 'salePriceExVat', 'salePriceInVat']);
+        $productFacts = [
+            'stock' => (float) $data->total_stock,
+            'buy' => $lastPurchase?->buyPrice !== null ? (float) $lastPurchase->buyPrice : null,
+            'sell' => ($lastPurchase?->salePriceInVat ?? $lastPurchase?->salePriceExVat) !== null ? (float) ($lastPurchase->salePriceInVat ?? $lastPurchase->salePriceExVat) : null,
+        ];
         return view('product.newProduct',['profile'=>$data,'brandList'=>$brand,'categoryList'=>$category,
-            'productUnitList'=>$productUnit,'businesses'=>$businesses,'businessSelectionAllowed'=>$workflow->platform()]);
+            'productUnitList'=>$productUnit,'businesses'=>$businesses,'businessSelectionAllowed'=>$workflow->platform(),
+            'productFacts'=>$productFacts]);
     }
 
     //delete product
