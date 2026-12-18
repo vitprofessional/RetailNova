@@ -45,8 +45,35 @@ class DesktopNavigation
             ['id'=>'settings','key'=>'desktop.nav_settings','icon'=>'ri-settings-3-line','primary'=>'addBusinessSetupPage','items'=>$settings],
         ];
 
-        return array_map(function (array $row) use ($service) {
-            $row['items'] = collect($row['items'])->unique('route')->values()->all();
+        // Pages that belong to a tab without being in the menu themselves (edit, view, print pages).
+        $alsoActive = [
+            'newsale' => ['invoiceGenerate', 'editSaleItems', 'sale.edit', 'sale.invoice.*'],
+            'saleList' => ['viewSale', 'editSale'],
+            'returnSaleList' => ['returnSale', 'saleReturnDetails'],
+            'purchaseList' => ['purchaseView', 'editPurchase', 'purchase.invoice.*', 'purchase-invoices.*'],
+            'returnPurchaseList' => ['returnPurchase', 'returnPurchase.*'],
+            'addCategory' => ['addBrand', 'addProductUnit', 'editCategory', 'editBrand', 'editProductUnit'],
+            'damageProductList' => ['damageProduct', 'damageProductView'],
+            'productlist' => ['editProduct'],
+            'addCustomer' => ['editCustomer'],
+            'addSupplier' => ['editSupplier'],
+            'expense.list' => ['expense.edit'],
+            'reports.business' => ['reports.index'],
+        ];
+        $contactType = request()->routeIs('contact.ledger') ? (string) request()->route('type') : null;
+        if ($contactType === 'customer') {
+            $alsoActive['addCustomer'][] = 'contact.ledger';
+        } elseif ($contactType === 'supplier') {
+            $alsoActive['addSupplier'][] = 'contact.ledger';
+        }
+
+        return array_map(function (array $row) use ($service, $alsoActive) {
+            $row['items'] = collect($row['items'])->unique('route')->map(function (array $item) use ($alsoActive) {
+                if (isset($alsoActive[$item['route']])) {
+                    $item['active'] = array_values(array_unique(array_merge($item['active'] ?? [$item['route']], $alsoActive[$item['route']])));
+                }
+                return $item;
+            })->values()->all();
             $row['primary_item'] = collect($row['items'])->firstWhere('route', $row['primary'])
                 ?? ($row['items'][0] ?? null);
             $row['active'] = collect($row['items'])->contains(fn ($item) => request()->routeIs(...$item['active']));
