@@ -324,8 +324,9 @@ class saleController extends Controller
                 $serialPolicy->sync($sale, (int)$invItem->purchaseId, $newQty, $selected, [],
                     'serialIdByItem.'.(int)$invItem->id, true, (bool)$invItem->isBackorder);
 
-                // Recompute totals
-                $invItem->totalSale     = (float)$invItem->salePrice * (int)$invItem->qty;
+                // Recompute totals; a line discount keeps its share of the line when the quantity changes
+                $invItem->discountAmount = min($invItem->discountForQuantity((int)$invItem->qty), (float)$invItem->salePrice * (int)$invItem->qty);
+                $invItem->totalSale     = round((float)$invItem->salePrice * (int)$invItem->qty - (float)$invItem->discountAmount, 2);
                 $invItem->totalPurchase = (float)$invItem->buyPrice * (int)$invItem->qty;
                 $invItem->profitTotal   = (float)$invItem->totalSale - (float)$invItem->totalPurchase;
                 $invItem->profitMargin  = $invItem->totalSale > 0 ? round(($invItem->profitTotal / $invItem->totalSale) * 100, 2) : 0;
@@ -435,6 +436,7 @@ class saleController extends Controller
                 'product_units.name as unit',
                 'invoice_items.id as invoiceId',
                 'invoice_items.salePrice',
+                'invoice_items.discountAmount',
                 'invoice_items.buyPrice',
                 'invoice_items.qty',
                 'invoice_items.warranty_days',
@@ -483,6 +485,7 @@ class saleController extends Controller
                 'invoice_items.id as invoiceId',
                 'invoice_items.saleId as saleId',
                 'invoice_items.salePrice',
+                'invoice_items.discountAmount',
                 'invoice_items.buyPrice',
                 'invoice_items.qty',
                 'invoice_items.totalSale',
@@ -699,7 +702,8 @@ class saleController extends Controller
                 if((int)$invoiceItem->qty < (int)$row['qty']){
                     throw new \Exception('Return quantity exceeds available sold quantity for purchase #'.$row['purchaseId']);
                 }
-                $computedReturnAmount += ((float)$invoiceItem->salePrice * (int)$row['qty']);
+                // Refund what the customer paid per unit, after any line discount.
+                $computedReturnAmount += round($invoiceItem->netUnitPrice() * (int)$row['qty'], 2);
             }
 
             $currentDue = max(0, (float)($sale->curDue ?? 0));

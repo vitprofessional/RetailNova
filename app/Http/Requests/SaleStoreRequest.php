@@ -55,6 +55,8 @@ class SaleStoreRequest extends FormRequest
             // digits plus two decimal places.
             'totalSaleAmount' => ['required','numeric','decimal:0,2','min:0','max:9999999999.99'],
             'discountAmount'  => ['nullable','numeric','decimal:0,2','min:0','max:9999999999.99'],
+            'itemDiscount'    => ['nullable','array'],
+            'itemDiscount.*'  => ['nullable','numeric','decimal:0,2','min:0','max:9999999999.99'],
             'additionalChargeName'   => ['nullable','string','max:190'],
             'additionalChargeAmount' => ['nullable','numeric','decimal:0,2','min:0','max:9999999999.99'],
             'grandTotal'      => ['required','numeric','decimal:0,2','min:0','max:9999999999.99'],

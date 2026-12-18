@@ -191,4 +191,5 @@ return [
     'sale_customer_balance_failed' => 'Products are ready, but the previous balance could not be verified. Saving is blocked. Clear the customer selection, then select it again to retry.',
     'purchase_serials_saved_for_row' => ':count serial(s) saved for item :row.',
     'purchase_item_error' => 'Item :row:product: ',
+    'item_discount' => 'Discount',
 ];

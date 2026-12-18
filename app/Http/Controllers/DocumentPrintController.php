@@ -80,11 +80,15 @@ class DocumentPrintController extends Controller
 
         $serials = ProductSerial::query()->where('saleId', $sale->id)->orderBy('id')->get()->groupBy('purchaseId');
         $items = $sale->items->map(function (InvoiceItem $line) use ($serials) {
-            return $this->line(
+            $row = $this->line(
                 $line->purchase?->product?->name ?? __('invoices.item').' #'.$line->purchaseId,
                 $line->qty, $line->salePrice, $line->totalSale ?? ((float) $line->qty * (float) $line->salePrice),
                 $serials->get($line->purchaseId, collect())->pluck('serialNumber')->values()->all(),
             );
+            if ((float) ($line->discountAmount ?? 0) > 0) {
+                $row['detail'] .= ' · '.__('invoices.line_discount').' −'.LocalizedNumber::money($line->discountAmount);
+            }
+            return $row;
         })->all();
         $total = (float) ($sale->grandTotal ?? $sale->totalSale ?? 0);
         $paid = (float) ($sale->paidAmount ?? 0);

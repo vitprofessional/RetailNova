@@ -439,7 +439,8 @@
             <td data-label="${window.RNTranslate('quantity')}"><div class="rn-sale-quantity"><button type="button" data-sale-qty="-1" aria-label="${window.RNTranslate('sale_decrease_quantity')}" class="btn btn-outline-secondary">−</button><input type="number" class="form-control qty" min="1" step="1" value="1" inputmode="numeric" aria-label="${window.RNTranslate('quantity')}"><button type="button" data-sale-qty="1" aria-label="${window.RNTranslate('sale_increase_quantity')}" class="btn btn-outline-secondary">+</button></div><div class="small text-danger stock-note" hidden></div></td>
             <td data-label="${window.RNTranslate('sale_price')}"><input type="number" class="form-control salePrice" min="0" max="9999999999.99" step="0.01" inputmode="decimal" aria-label="${window.RNTranslate('sale_price')}" title="${window.RNTranslate('sale_price_editable')}"></td>
             <td data-label="${window.RNTranslate('line_total')}"><strong class="rn-sale-line-total">0.00</strong></td>
-            <td data-label="${window.RNTranslate('remove')}"><button type="button" class="btn btn-sm btn-outline-danger remove-product-row" aria-label="${window.RNTranslate('remove')}">${window.RNTranslate('remove')}</button></td>`;
+            <td data-label="${window.RNTranslate('remove')}"><button type="button" class="btn btn-sm btn-outline-danger remove-product-row" aria-label="${window.RNTranslate('remove')}">${window.RNTranslate('remove')}</button></td>
+            <td data-label="${window.RNTranslate('item_discount')}"><input type="number" class="form-control itemDiscount" name="itemDiscount[${productId}]" min="0" max="9999999999.99" step="0.01" inputmode="decimal" placeholder="0" aria-label="${window.RNTranslate('item_discount')}"></td>`;
         var name = product.productName || product.name || (byId('productName') && byId('productName').selectedOptions[0] || {}).textContent || '';
         row.querySelector('.rn-sale-product-name').textContent = String(name).trim();
         row.dataset.productImage = (byId('productName') && byId('productName').selectedOptions[0] && byId('productName').selectedOptions[0].dataset.image) || product.image || '';
@@ -451,6 +452,7 @@
             else this.dataset.lastValidQty=this.value;
         });
         row.querySelector('.salePrice').addEventListener('input', function(){ updateProductGroupSalePrice(String(productId), this.value); });
+        row.querySelector('.itemDiscount').addEventListener('input', function(){ recalcTotals(); toggleSaveButton(); });
         row.querySelector('.warrantyDays').addEventListener('input', function(){
             document.querySelectorAll('#saleAllocationRows tr[data-product-group="'+productId+'"] .warrantyDays').forEach(function(input){ input.value = row.querySelector('.warrantyDays').value; });
         });
@@ -1146,10 +1148,17 @@
                 if(productId){ productTotals[productId]=(productTotals[productId]||0)+lineTotal; }
             });
             // Keep the visible product-centric rows on the exact same allocation basis as Subtotal.
+            // A line discount comes off that product's amount (never more than the amount itself).
             document.querySelectorAll('#productDetails tr[data-product-summary]').forEach(function(row){
                 var productId=row.getAttribute('data-product-group'), line=row.querySelector('.rn-sale-line-total');
-                if(line) line.textContent=Number((productTotals[productId]||0).toFixed(2)).toFixed(2);
+                var gross=productTotals[productId]||0, discountInput=row.querySelector('.itemDiscount');
+                var lineDiscount=Math.max(0, num(discountInput && discountInput.value));
+                if(lineDiscount>gross){ lineDiscount=gross; if(discountInput) discountInput.value=String(Number(gross.toFixed(2))); }
+                row.classList.toggle('has-line-discount', lineDiscount>0);
+                base-=lineDiscount;
+                if(line) line.textContent=Number((gross-lineDiscount).toFixed(2)).toFixed(2);
             });
+            base=Math.max(0, base);
             var discount = num(byId('discountAmount') && byId('discountAmount').value);
             var addCharge = num(byId('additionalChargeAmount') && byId('additionalChargeAmount').value);
             var grand = Math.max(0, base - discount + addCharge);

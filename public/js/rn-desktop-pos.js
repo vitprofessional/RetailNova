@@ -353,6 +353,7 @@
         name: rowName(row),
         quantity: rowQty(row) || 1,
         sale_price: (row.querySelector('.salePrice') || {}).value || '',
+        discount: (row.querySelector('.itemDiscount') || {}).value || '',
         warranty: (row.querySelector('.warrantyDays') || {}).value || ''
       };
     });
@@ -402,6 +403,8 @@
           if (price && line.sale_price !== '' && line.sale_price !== undefined && price.value !== line.sale_price) { price.value = line.sale_price; fire(price); }
           var warranty = row.querySelector('.warrantyDays');
           if (warranty && line.warranty) { warranty.value = line.warranty; fire(warranty); }
+          var lineDiscount = row.querySelector('.itemDiscount');
+          if (lineDiscount && number(line.discount) > 0) { lineDiscount.value = line.discount; fire(lineDiscount); }
         }).catch(function () { failed++; });
       });
     });
@@ -507,6 +510,11 @@
     pos.querySelector('[data-rn-pos-lines]').textContent = digits(count);
     pos.querySelector('[data-rn-pos-qty]').textContent = digits(Math.round(qtySum * 100) / 100);
     pos.querySelector('[data-rn-pos-pay-amount]').textContent = count ? money(grand.value) : '';
+    var saved = list.reduce(function (sum, r) { return sum + number((r.querySelector('.itemDiscount') || {}).value); }, 0);
+    pos.querySelector('[data-rn-pos-item-discount-row]').hidden = saved <= 0;
+    pos.querySelector('[data-rn-pos-item-discounts]').textContent = '−' + money(saved, true);
+    pos.querySelector('[data-rn-pos-saved-wrap]').hidden = saved <= 0;
+    pos.querySelector('[data-rn-pos-saved]').textContent = money(saved);
     if (clearButton) clearButton.hidden = count === 0;
     quickNotes();
     syncPayment();
@@ -549,7 +557,7 @@
     F1: function () { if (search) { search.focus(); search.select(); } },
     F2: function () { var row = currentRow(); var q = row && row.querySelector('.qty'); if (q) { q.focus(); q.select(); } },
     F3: function () { if (customer) { customer.focus(); try { customer.showPicker && customer.showPicker(); } catch (_) {} } },
-    F4: function () { var d = el('discountAmount'); d.focus(); d.select(); },
+    F4: function () { var row = currentRow(); var d = (row && row.querySelector('.itemDiscount')) || el('discountAmount'); d.focus(); d.select(); },
     F6: function () { holdBill(false); },
     F7: openRecall,
     F8: clearCart,

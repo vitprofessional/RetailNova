@@ -399,6 +399,9 @@
                     <div class="item-row">
                         <div>
                             <div class="item-name">{{ $item->productName }}</div>
+                            @if((float) ($item->discountAmount ?? 0) > 0)
+                                <div class="item-code">{{ __('invoices.line_discount') }}: −@money($item->discountAmount)</div>
+                            @endif
                             @if(!empty($item->productCode))
                                 <div class="item-code">{{ __('common.code') }}: {{ $item->productCode }}</div>
                             @endif

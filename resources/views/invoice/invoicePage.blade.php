@@ -80,7 +80,7 @@
         'quantity' => $quantity,
         'rate' => $rate,
         'amount' => \App\Support\LocalizedNumber::money($item->totalSale ?? (($item->salePrice ?? 0) * ($item->qty ?? 0))),
-        'detail' => $quantity.' × '.$rate,
+        'detail' => $quantity.' × '.$rate.((float) ($item->discountAmount ?? 0) > 0 ? ' · '.__('invoices.line_discount').' −'.\App\Support\LocalizedNumber::money($item->discountAmount) : ''),
         'serials' => $lineSerials->pluck('serialNumber')->values()->all(),
       ];
     })->values()->all(),
@@ -117,7 +117,7 @@
       'party_meta' => $customer?->mobile,
       'items' => $items->map(function ($item) use ($serialsByPurchase) {
         $lineSerials = ($serialsByPurchase ?? [])[$item->purchaseId] ?? collect();
-        return ['title' => $item->productName, 'detail' => \App\Support\LocalizedNumber::count($item->qty ?? 0).' × '.\App\Support\LocalizedNumber::money($item->salePrice ?? 0).($lineSerials->isNotEmpty() ? ' · '.__('common.s_n').': '.$lineSerials->pluck('serialNumber')->join(', ') : ''), 'amount' => \App\Support\LocalizedNumber::money($item->totalSale ?? (($item->salePrice ?? 0) * ($item->qty ?? 0)))];
+        return ['title' => $item->productName, 'detail' => \App\Support\LocalizedNumber::count($item->qty ?? 0).' × '.\App\Support\LocalizedNumber::money($item->salePrice ?? 0).((float) ($item->discountAmount ?? 0) > 0 ? ' · '.__('invoices.line_discount').' −'.\App\Support\LocalizedNumber::money($item->discountAmount) : '').($lineSerials->isNotEmpty() ? ' · '.__('common.s_n').': '.$lineSerials->pluck('serialNumber')->join(', ') : ''), 'amount' => \App\Support\LocalizedNumber::money($item->totalSale ?? (($item->salePrice ?? 0) * ($item->qty ?? 0)))];
       }),
       'empty_label' => __('invoices.no_items_found'),
       'totals' => array_filter([
@@ -268,6 +268,9 @@
                 @endphp
                 @if($serials->count() > 0)
                   <div class="serial-info">{{ __('common.s_n') }}: {{ $serials->pluck('serialNumber')->join(', ') }}</div>
+                @endif
+                @if((float) ($item->discountAmount ?? 0) > 0)
+                  <div class="serial-info">{{ __('invoices.line_discount') }}: −@money($item->discountAmount)</div>
                 @endif
               </td>
               <td data-label="{{ __('invoices.qty') }}" class="text-center">{{ $item->qty }}</td>
@@ -528,6 +531,9 @@
               <td>
                 <div class="thermal-item-name">{{ $item->productName }}</div>
                 <div class="thermal-item-rate">{{ __('invoices.rate') }}: @money($item->salePrice ?? 0)</div>
+                @if((float) ($item->discountAmount ?? 0) > 0)
+                  <div class="thermal-item-code">{{ __('invoices.line_discount') }}: −@money($item->discountAmount)</div>
+                @endif
                 @if(!empty($item->warranty_days))
                   <div class="thermal-item-warranty">{{ __('invoices.warranty_days') }}: {{ $item->warranty_days }}</div>
                 @endif

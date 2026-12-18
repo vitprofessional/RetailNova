@@ -73,7 +73,7 @@
             <button type="button" class="rn-pos-clear" data-rn-pos-clear hidden><i class="ri-delete-bin-6-line" aria-hidden="true"></i>{{ __('sales.pos_clear') }}</button>
         </div>
         <div class="rn-pos-colhead" aria-hidden="true">
-            <span>#</span><span>{{ __('sales.pos_col_item') }}</span><span>{{ __('sales.pos_col_qty') }}</span><span>{{ __('sales.pos_col_price') }}</span><span>{{ __('sales.pos_col_amount') }}</span><span></span>
+            <span>#</span><span>{{ __('sales.pos_col_item') }}</span><span>{{ __('sales.pos_col_qty') }}</span><span>{{ __('sales.pos_col_price') }}</span><span>{{ __('sales.pos_col_discount') }}</span><span>{{ __('sales.pos_col_amount') }}</span><span></span>
         </div>
         <div class="rn-pos-scroll" data-rn-pos-scroll>
             <div id="saleEmptyState" class="rn-pos-empty"><i class="ri-barcode-box-line" aria-hidden="true"></i><strong>{{ __('sales.pos_empty_title') }}</strong><span>{{ __('sales.pos_empty_context') }}</span></div>
@@ -111,12 +111,13 @@
         <div class="rn-pos-total">
             <span class="rn-pos-total-label">{{ __('sales.pos_total_payable') }}</span>
             <strong data-rn-pos-total>0</strong>
-            <span class="rn-pos-total-meta"><span>{{ __('sales.pos_items_short') }} <b data-rn-pos-total-lines>0</b></span><span>{{ __('sales.pos_qty_short') }} <b data-rn-pos-total-qty>0</b></span></span>
+            <span class="rn-pos-total-meta"><span>{{ __('sales.pos_items_short') }} <b data-rn-pos-total-lines>0</b></span><span>{{ __('sales.pos_qty_short') }} <b data-rn-pos-total-qty>0</b></span><span data-rn-pos-saved-wrap hidden>{{ __('sales.pos_you_saved') }} <b data-rn-pos-saved>0</b></span></span>
             <input type="number" class="sr-only" id="grandTotal" name="grandTotal" value="0" step="0.01" min="0" readonly tabindex="-1" aria-hidden="true">
         </div>
 
         <div class="rn-pos-checkout-body" data-rn-pos-checkout-body>
         <dl class="rn-pos-sums">
+            <div data-rn-pos-item-discount-row hidden><dt>{{ __('sales.pos_item_discounts') }}</dt><dd class="rn-pos-saved" data-rn-pos-item-discounts>0</dd></div>
             <div><dt>{{ __('sales.pos_subtotal') }}</dt><dd><span data-rn-pos-subtotal>0</span><input type="number" class="sr-only" id="totalSaleAmount" name="totalSaleAmount" value="0" step="0.01" min="0" readonly tabindex="-1" aria-hidden="true"></dd></div>
             <div><dt><label for="discountAmount">{{ __('sales.pos_bill_discount') }}</label></dt><dd><input type="number" class="form-control rn-pos-sum-input" id="discountAmount" name="discountAmount" value="0" step="0.01" min="0" inputmode="decimal"></dd></div>
             <div><dt><label for="additionalChargeAmount">{{ __('sales.pos_extra_charge_short') }}</label></dt><dd><input type="number" class="form-control rn-pos-sum-input" id="additionalChargeAmount" name="additionalChargeAmount" value="0" step="0.01" min="0" inputmode="decimal"></dd></div>

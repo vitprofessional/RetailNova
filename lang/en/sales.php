@@ -467,4 +467,11 @@ return [
     'pos_save_hint' => 'Save without printing',
     'pos_held_title' => 'Held bills',
     'pos_held_help' => 'Bills put on hold at this counter. Choose one to bring it back.',
+    'item_discount_unknown_product' => 'A discount was given for an item that is not in this sale.',
+    'item_discount_exceeds_line' => 'An item discount cannot be more than that item\'s amount.',
+    'item_discount' => 'Item discount',
+    'pos_col_discount' => 'Discount',
+    'pos_item_discounts' => 'Item discounts',
+    'pos_you_saved' => 'Saved',
+    'pos_warranty' => 'Warranty',
 ];

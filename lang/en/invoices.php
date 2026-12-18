@@ -57,4 +57,5 @@ return [
 • Warranty doesn\'t cover any physical damage, burn, water damage to the product or warranty sticker removed.
 • Payment is due within 15 days from the date of invoice.
 • Goods once sold cannot be returned or exchanged.',
+    'line_discount' => 'Discount',
 ];

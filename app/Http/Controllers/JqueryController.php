@@ -841,6 +841,40 @@ class JqueryController extends Controller
                     }
                 }
 
+                // Per-product line discounts, spread over that product's batch rows in proportion to each row.
+                $grossByProduct = [];
+                $rowGross = [];
+                foreach ($items as $index => $quantity) {
+                    $productId = (int)$purchasesByRow[$index]->productName;
+                    $rowGross[$index] = $this->saleMoneyCents($salePrices[$index] ?? 0) * (int)$quantity;
+                    $grossByProduct[$productId] = ($grossByProduct[$productId] ?? 0) + $rowGross[$index];
+                }
+                $rowDiscount = [];
+                $itemDiscountTotalCents = 0;
+                foreach ((array)$requ->input('itemDiscount', []) as $productKey => $amount) {
+                    $productId = (int)$productKey;
+                    if ($amount === null || trim((string)$amount) === '') { continue; }
+                    $wanted = $this->saleMoneyCents($amount);
+                    if ($wanted <= 0) { continue; }
+                    if (!isset($grossByProduct[$productId])) {
+                        throw \Illuminate\Validation\ValidationException::withMessages(["itemDiscount.$productKey" => __('sales.item_discount_unknown_product')]);
+                    }
+                    if ($wanted > $grossByProduct[$productId]) {
+                        throw \Illuminate\Validation\ValidationException::withMessages(["itemDiscount.$productKey" => __('sales.item_discount_exceeds_line')]);
+                    }
+                    $rowsOfProduct = array_keys(array_filter($purchasesByRow, fn ($p) => (int)$p->productName === $productId));
+                    $left = $wanted;
+                    foreach ($rowsOfProduct as $i => $index) {
+                        $share = $i === count($rowsOfProduct) - 1 ? $left
+                            : intdiv($wanted * $rowGross[$index], max(1, $grossByProduct[$productId]));
+                        $share = min($share, $rowGross[$index], $left);
+                        $rowDiscount[$index] = $share;
+                        $left -= $share;
+                    }
+                    $itemDiscountTotalCents += $wanted;
+                }
+                $subtotalCents -= $itemDiscountTotalCents;
+
                 $discountCents = $this->saleMoneyCents($requ->input('discountAmount', 0));
                 $chargeCents = $this->saleMoneyCents($requ->input('additionalChargeAmount', 0));
                 $paidCents = $this->saleMoneyCents($requ->input('paidAmount', 0));
@@ -935,9 +969,11 @@ class JqueryController extends Controller
                                 "purchaseData.$index" => __('sales.amount_exceeds_supported_limit'),
                             ]);
                         }
-                        $totalSale      = $this->formatSaleMoney($unitSaleCents * (int)$item);
+                        $lineDiscountCents = (int)($rowDiscount[$index] ?? 0);
+                        $invoice->discountAmount = $this->formatSaleMoney($lineDiscountCents);
+                        $totalSale      = $this->formatSaleMoney($unitSaleCents * (int)$item - $lineDiscountCents);
                         $totalPurchase  = $this->formatSaleMoney($unitCostCents * (int)$item);
-                        $profitCents    = ($unitSaleCents - $unitCostCents) * (int)$item;
+                        $profitCents    = ($unitSaleCents - $unitCostCents) * (int)$item - $lineDiscountCents;
                         if (abs($profitCents) > $maxStoredCents) {
                             throw \Illuminate\Validation\ValidationException::withMessages([
                                 "salePrice.$index" => __('sales.amount_exceeds_supported_limit'),

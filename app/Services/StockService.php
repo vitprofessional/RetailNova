@@ -83,12 +83,14 @@ class StockService
             }
 
             $newQty = $oldQty - $qty;
+            $remainingDiscount = $invoiceItem->discountForQuantity($newQty);
             $invoiceItem->qty = $newQty;
 
-            // Recalculate totals based on new quantity
+            // Recalculate totals based on new quantity; the line discount keeps its share
             $salePrice = (float)($invoiceItem->salePrice ?? 0);
             $buyPrice = (float)($invoiceItem->buyPrice ?? 0);
-            $invoiceItem->totalSale = $newQty * $salePrice;
+            $invoiceItem->discountAmount = $remainingDiscount;
+            $invoiceItem->totalSale = round($newQty * $salePrice - $remainingDiscount, 2);
             $invoiceItem->totalPurchase = $newQty * $buyPrice;
             $invoiceItem->profitTotal = $invoiceItem->totalSale - $invoiceItem->totalPurchase;
             $invoiceItem->profitMargin = $invoiceItem->totalSale > 0

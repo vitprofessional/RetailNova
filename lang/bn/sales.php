@@ -467,4 +467,11 @@ return [
     'pos_save_hint' => 'প্রিন্ট ছাড়া সেভ',
     'pos_held_title' => 'হোল্ডের বিল',
     'pos_held_help' => 'এই কাউন্টারে হোল্ডে রাখা বিল। ফিরিয়ে আনতে একটিতে ক্লিক করুন।',
+    'item_discount_unknown_product' => 'এই বিক্রিতে নেই এমন আইটেমে ছাড় দেওয়া হয়েছে।',
+    'item_discount_exceeds_line' => 'আইটেমের ছাড় সেই আইটেমের মোট টাকার বেশি হতে পারে না।',
+    'item_discount' => 'আইটেমের ছাড়',
+    'pos_col_discount' => 'ছাড়',
+    'pos_item_discounts' => 'আইটেমের ছাড়',
+    'pos_you_saved' => 'ছাড়',
+    'pos_warranty' => 'ওয়ারেন্টি',
 ];

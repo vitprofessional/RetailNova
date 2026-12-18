@@ -102,6 +102,14 @@ body.rn-app .rn-pos-customer-main select.form-control:focus{background-color:var
 .rn-pos #newSaleItemsTable tr>td:nth-child(6){grid-area:price}
 .rn-pos #newSaleItemsTable tr>td:nth-child(7){grid-area:total;text-align:right!important}
 .rn-pos #newSaleItemsTable tr>td:nth-child(8){grid-area:remove;text-align:right!important}
+.rn-pos #newSaleItemsTable tr>td:nth-child(9){grid-area:disc}
+body.rn-app .rn-pos #newSaleItemsTable input.itemDiscount{width:100%!important;max-width:90px;height:32px!important;min-height:0!important;padding:0 8px!important;border:1px dashed #CBD5D3!important;border-radius:8px;font-size:13.5px!important;text-align:right;color:#1E7A4C;font-weight:600}
+body.rn-app .rn-pos #newSaleItemsTable input.itemDiscount:focus{border-style:solid!important;border-color:var(--rn-teal)!important}
+body.rn-app .rn-pos #newSaleItemsTable tr.has-line-discount input.itemDiscount{border-style:solid!important;border-color:#9FD3BD!important;background:#F0FAF5}
+.rn-pos.is-scan #newSaleItemsTable tr>td:nth-child(9){display:flex;justify-content:flex-end}
+.rn-pos.is-grid #newSaleItemsTable tr>td:nth-child(9){display:flex!important;align-items:center;justify-content:flex-end;gap:6px}
+.rn-pos.is-grid #newSaleItemsTable tr>td:nth-child(9)::after{content:attr(data-label);order:-1;color:#64748B;font-size:11.5px}
+.rn-pos-saved{color:#1E7A4C!important;font-weight:700}
 .rn-pos #newSaleItemsTable tr[data-serial-available="0"]:not(.serial-mismatch)>td:nth-child(3){display:none!important}
 .rn-pos .rn-sale-product-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--rn-ink);font-size:14px;font-weight:600}
 .rn-pos .rn-pos-line-meta{display:block;color:#7D8E8C;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -127,9 +135,9 @@ body.rn-app .rn-pos button.remove-product-row:hover::before{color:var(--rn-khata
 
 /* Scan: real table columns, line numbers */
 .rn-pos.is-scan .rn-pos-colhead{display:grid;grid-template-columns:var(--pos-cols);gap:0 14px;padding:8px 14px;border-bottom:1px solid var(--rn-line);background:#F7F9F9;color:#64748B;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.rn-pos.is-scan .rn-pos-colhead span:nth-child(4),.rn-pos.is-scan .rn-pos-colhead span:nth-child(5){text-align:right}
-.rn-pos.is-scan{--pos-cols:28px minmax(0,1fr) 112px 110px 110px 28px}
-.rn-pos.is-scan #newSaleItemsTable tr.rn-sale-product-row{grid-template-columns:var(--pos-cols);grid-template-areas:"num name qty price total remove" "num name serial serial warranty warranty";gap:3px 14px;padding:8px 14px!important}
+.rn-pos.is-scan .rn-pos-colhead span:nth-child(4),.rn-pos.is-scan .rn-pos-colhead span:nth-child(5),.rn-pos.is-scan .rn-pos-colhead span:nth-child(6){text-align:right}
+.rn-pos.is-scan{--pos-cols:26px minmax(0,1fr) 112px 100px 84px 104px 28px}
+.rn-pos.is-scan #newSaleItemsTable tr.rn-sale-product-row{grid-template-columns:var(--pos-cols);grid-template-areas:"num name qty price disc total remove" "num name serial serial warranty warranty warranty";gap:3px 14px;padding:8px 14px!important}
 .rn-pos.is-scan #newSaleItemsTable tr.rn-sale-product-row::before{content:counter(posline);grid-area:num;align-self:start;padding-top:2px;color:#94A3B8;font-size:13px;font-weight:600}
 .rn-pos.is-scan #newSaleItemsTable tr.is-current::before{color:#7A5200}
 .rn-pos.is-scan #newSaleItemsTable tr>td:nth-child(1){align-self:start}
@@ -139,7 +147,7 @@ body.rn-app .rn-pos button.remove-product-row:hover::before{color:var(--rn-khata
 body.rn-app .rn-pos.is-scan #newSaleItemsTable input.salePrice{margin-left:auto;display:block}
 
 /* Grid: compact cards in the side cart */
-.rn-pos.is-grid #newSaleItemsTable tr.rn-sale-product-row{grid-template-columns:96px auto minmax(0,1fr) 26px;grid-template-areas:"name name total remove" "price qty warranty warranty" "stock serial serial serial";gap:5px 10px;padding:9px 14px!important}
+.rn-pos.is-grid #newSaleItemsTable tr.rn-sale-product-row{grid-template-columns:92px auto minmax(0,1fr) 26px;grid-template-areas:"name name total remove" "price qty disc disc" "serial serial warranty warranty";gap:5px 10px;padding:9px 14px!important}
 .rn-pos.is-grid #newSaleItemsTable tr>td:nth-child(4){justify-content:flex-end}
 .rn-pos.is-grid #newSaleItemsTable tr>td:nth-child(2){display:none!important}
 .rn-pos.is-grid .rn-pos-lines-foot{display:none}
@@ -162,9 +170,10 @@ body.rn-app .rn-pos.is-scan #newSaleItemsTable input.salePrice{margin-left:auto;
 .rn-pos-total{position:relative;display:flex;flex-direction:column;padding:14px 18px;border-radius:14px;background:var(--rn-ink);color:#DCEBE9}
 .rn-pos-total-label{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .rn-pos-total strong{margin:2px 0 4px;color:#fff;font-size:42px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
-.rn-pos-total-meta{display:flex;gap:16px;font-size:13px}.rn-pos-total-meta b{color:var(--rn-gold)}
+.rn-pos-total-meta{display:flex;gap:16px;font-size:13px}.rn-pos-total-meta b{color:var(--rn-gold)}.rn-pos-total-meta [hidden]{display:none}
 .rn-pos.is-grid .rn-pos-total strong{font-size:34px}
 .rn-pos-sums{margin:0;padding:6px 14px;border:1px solid var(--rn-line);border-radius:12px;background:#fff}
+.rn-pos-sums>div[hidden]{display:none}
 .rn-pos-sums>div{display:flex;align-items:center;justify-content:space-between;min-height:32px}
 .rn-pos-sums dt{margin:0;color:#5B6B69;font-size:13.5px;font-weight:500}.rn-pos-sums dt label{margin:0;font-weight:500}
 .rn-pos-sums dd{margin:0}
@@ -233,7 +242,7 @@ body.rn-app .rn-pos-actions .btn:disabled{opacity:.5}
 @media (max-width:1279px){
   .rn-pos.is-scan{grid-template-columns:minmax(0,1fr) 370px}
   .rn-pos.is-grid{grid-template-columns:minmax(0,1fr) 340px 320px}
-  .rn-pos.is-scan{--pos-cols:24px minmax(0,1fr) 108px 96px 96px 26px}
+  .rn-pos.is-scan{--pos-cols:22px minmax(0,1fr) 106px 90px 76px 96px 26px}
   .rn-pos-total strong{font-size:34px}
   .rn-pos-fkeys{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
