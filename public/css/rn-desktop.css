@@ -275,17 +275,17 @@
   body.rn-app .content-page .card-header:is(.bg-success,.bg-danger) *{color:inherit!important}
 
   /* buttons */
-  body.rn-app .content-page .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:10px!important;font-size:14px;font-weight:600;line-height:1.2;box-shadow:none!important}
-  body.rn-app .content-page .btn.btn-sm{min-height:34px;padding:5px 12px;font-size:13px;border-radius:9px!important}
-  body.rn-app .content-page .btn.btn-lg{min-height:48px;padding:10px 22px;font-size:15px}
-  body.rn-app .content-page :is(.btn-primary,.btn-success){border:1px solid var(--rn-teal)!important;background:var(--rn-teal)!important;color:#fff!important}
-  body.rn-app .content-page :is(.btn-primary,.btn-success):hover{border-color:var(--rn-ink)!important;background:var(--rn-ink)!important}
-  body.rn-app .content-page :is(.btn-secondary,.btn-light,.btn-outline-secondary,.btn-outline-primary,.btn-info,.btn-outline-info){border:1px solid var(--b-line)!important;background:#fff!important;color:var(--rn-ink)!important}
-  body.rn-app .content-page :is(.btn-secondary,.btn-light,.btn-outline-secondary,.btn-outline-primary,.btn-info,.btn-outline-info):hover{border-color:#C9D3D1!important;background:var(--b-soft)!important}
-  body.rn-app .content-page :is(.btn-danger,.btn-outline-danger){border:1px solid #F2C9C4!important;background:#fff!important;color:var(--rn-khata-red)!important}
-  body.rn-app .content-page :is(.btn-danger,.btn-outline-danger):hover{background:#FDECEA!important}
-  body.rn-app .content-page .btn-warning{border:1px solid var(--rn-gold)!important;background:var(--rn-gold)!important;color:var(--rn-ink)!important}
-  body.rn-app .content-page .btn:focus-visible{outline:3px solid rgb(20 115 111 / 30%);outline-offset:2px}
+  body.rn-app :is(.content-page,.rn-d-dialog) .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:10px!important;font-size:14px;font-weight:600;line-height:1.2;box-shadow:none!important}
+  body.rn-app :is(.content-page,.rn-d-dialog) .btn.btn-sm{min-height:34px;padding:5px 12px;font-size:13px;border-radius:9px!important}
+  body.rn-app :is(.content-page,.rn-d-dialog) .btn.btn-lg{min-height:48px;padding:10px 22px;font-size:15px}
+  body.rn-app :is(.content-page,.rn-d-dialog) :is(.btn-primary,.btn-success){border:1px solid var(--rn-teal)!important;background:var(--rn-teal)!important;color:#fff!important}
+  body.rn-app :is(.content-page,.rn-d-dialog) :is(.btn-primary,.btn-success):hover{border-color:var(--rn-ink)!important;background:var(--rn-ink)!important}
+  body.rn-app :is(.content-page,.rn-d-dialog) :is(.btn-secondary,.btn-light,.btn-outline-secondary,.btn-outline-primary,.btn-info,.btn-outline-info){border:1px solid var(--b-line)!important;background:#fff!important;color:var(--rn-ink)!important}
+  body.rn-app :is(.content-page,.rn-d-dialog) :is(.btn-secondary,.btn-light,.btn-outline-secondary,.btn-outline-primary,.btn-info,.btn-outline-info):hover{border-color:#C9D3D1!important;background:var(--b-soft)!important}
+  body.rn-app :is(.content-page,.rn-d-dialog) :is(.btn-danger,.btn-outline-danger){border:1px solid #F2C9C4!important;background:#fff!important;color:var(--rn-khata-red)!important}
+  body.rn-app :is(.content-page,.rn-d-dialog) :is(.btn-danger,.btn-outline-danger):hover{background:#FDECEA!important}
+  body.rn-app :is(.content-page,.rn-d-dialog) .btn-warning{border:1px solid var(--rn-gold)!important;background:var(--rn-gold)!important;color:var(--rn-ink)!important}
+  body.rn-app :is(.content-page,.rn-d-dialog) .btn:focus-visible{outline:3px solid rgb(20 115 111 / 30%);outline-offset:2px}
 
   /* form fields */
   body.rn-app .content-page label{margin-bottom:6px;color:#334155;font-size:13.5px;font-weight:600}
@@ -745,3 +745,9 @@
   body.rn-app .swal2-container{z-index:13000!important}
 }
 
+@media all{
+  body.rn-app .rn-d-dialog input[type=number]{-moz-appearance:textfield}
+  body.rn-app .rn-d-dialog input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  body.rn-app .rn-d-dialog [data-rn-payment-full]{white-space:nowrap}
+}
+@media all{ body.rn-app .rn-d-dialog{--b-line:#DDE3E2;--b-soft:#F4F6F5} }

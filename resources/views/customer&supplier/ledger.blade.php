@@ -67,7 +67,7 @@
     $ageing = $profile['ageing'] ?? null;
     $ageMax = $ageing ? max(1, array_sum($ageing)) : 1;
     $initial = \App\Support\AvatarInitial::fromName($contact->name) ?? '?';
-    $oldestUnpaid = $isCustomer && $due > 0.004 ? ($profile['oldest_unpaid'] ?? null) : null;
+    $oldestUnpaid = $due > 0.004 ? ($profile['oldest_unpaid'] ?? null) : null;
     $dueAge = $oldestUnpaid && $oldestUnpaid->created_at ? (int) \Illuminate\Support\Carbon::parse($oldestUnpaid->created_at)->diffInDays(now()) : null;
 @endphp
 <div class="rn-d-contact" data-contact-ledger="{{ $type }}">
@@ -84,11 +84,19 @@
                 @if($contact->mobile)<li><i class="ri-phone-line" aria-hidden="true"></i><a href="tel:{{ preg_replace('/[^0-9+]/', '', (string) $contact->mobile) }}">{{ $contact->mobile }}</a></li>@endif
                 @if($contact->mail)<li><i class="ri-mail-line" aria-hidden="true"></i>{{ $contact->mail }}</li>@endif
                 @if($address !== '')<li><i class="ri-map-pin-line" aria-hidden="true"></i>{{ $address }}</li>@endif
-                @if($contact->created_at)<li>{{ __('customers.customer_since', ['date' => \App\Support\LocalizedNumber::digits($contact->created_at->locale(app()->getLocale())->translatedFormat('M Y'))]) }}</li>@endif
+                @if($contact->created_at)<li>{{ __($isCustomer ? 'customers.customer_since' : 'suppliers.supplier_since', ['date' => \App\Support\LocalizedNumber::digits($contact->created_at->locale(app()->getLocale())->translatedFormat('M Y'))]) }}</li>@endif
             </ul>
         </div>
         <div class="rn-d-contact-actions">
             <a class="btn btn-secondary" href="{{ $editRoute }}"><i class="ri-pencil-line" aria-hidden="true"></i>{{ __('customers.edit') }}</a>
+            @unless($isCustomer)
+                @if(\Illuminate\Support\Facades\Route::has('addPurchase'))<a class="btn btn-secondary" href="{{ route('addPurchase') }}"><i class="ri-shopping-bag-3-line" aria-hidden="true"></i>{{ __('suppliers.new_purchase') }}</a>@endif
+                @if($due > 0.004)
+                    <button type="button" class="btn btn-warning" data-rn-receive-payment data-url="{{ route('suppliers.payment.store', ['id' => $contact->id]) }}" data-name="{{ $contact->name }}" data-due="{{ round($due, 2) }}" data-due-label="{{ $money($due) }}" @if($errors->has('amount')) data-open-on-load @endif><i class="ri-hand-coin-line" aria-hidden="true"></i>{{ __('suppliers.pay_supplier') }}</button>
+                @else
+                    <button type="button" class="btn btn-warning" disabled title="{{ __('suppliers.payment_nothing_due') }}"><i class="ri-hand-coin-line" aria-hidden="true"></i>{{ __('suppliers.pay_supplier') }}</button>
+                @endif
+            @endunless
             @if($isCustomer)
                 @if(\Illuminate\Support\Facades\Route::has('newsale'))<a class="btn btn-secondary" href="{{ route('newsale') }}"><i class="ri-shopping-cart-2-line" aria-hidden="true"></i>{{ __('customers.new_sale') }}</a>@endif
                 @if($due > 0.004)
@@ -101,7 +109,7 @@
     </section>
 
     <section class="rn-d-contact-tiles">
-        <article class="rn-d-tile rn-tone-red"><span class="rn-d-tile-icon"><i class="ri-hand-coin-line" aria-hidden="true"></i></span><div><span>{{ __('customers.due_now') }}</span><strong>{{ $money($due) }}</strong><small>@if($isCustomer && ($profile['oldest_unpaid'] ?? null)){{ __('customers.due_since', ['date' => $date($profile['oldest_unpaid']->created_at)]) }}@else{{ __('customers.nothing_owed') }}@endif</small></div></article>
+        <article class="rn-d-tile rn-tone-red"><span class="rn-d-tile-icon"><i class="ri-hand-coin-line" aria-hidden="true"></i></span><div><span>{{ $isCustomer ? __('customers.due_now') : __('suppliers.you_owe') }}</span><strong>{{ $money($due) }}</strong><small>@if($oldestUnpaid){{ __('customers.due_since', ['date' => $date($oldestUnpaid->created_at)]) }}@else{{ __('customers.nothing_owed') }}@endif</small></div></article>
         <article class="rn-d-tile rn-tone-teal"><span class="rn-d-tile-icon"><i class="ri-shopping-cart-2-line" aria-hidden="true"></i></span><div><span>{{ __('mobile.ledger_total_'.$type) }}</span><strong>{{ $money($summary['total']) }}</strong><small>{{ __('customers.invoice_count', ['count' => \App\Support\LocalizedNumber::count($profile['invoices'] ?? $transactions->count())]) }}</small></div></article>
         <article class="rn-d-tile rn-tone-blue"><span class="rn-d-tile-icon"><i class="ri-money-dollar-box-line" aria-hidden="true"></i></span><div><span>{{ __('mobile.ledger_paid') }}</span><strong>{{ $money($summary['paid']) }}</strong><small>@if($profile['last_payment'] ?? null){{ __('customers.last_paid', ['date' => $date($profile['last_payment']->paid_at), 'amount' => $money($profile['last_payment']->amount)]) }}@else{{ __('customers.no_later_payments') }}@endif</small></div></article>
         @if($isCustomer)
@@ -115,13 +123,13 @@
                 <nav class="rn-d-seg" aria-label="{{ __('mobile.ledger_transactions') }}">
                     <a href="{{ request()->fullUrlWithQuery(['tab' => null]) }}" @class(['is-active' => $tab === 'ledger'])>{{ __('customers.tab_ledger') }}</a>
                     <a href="{{ request()->fullUrlWithQuery(['tab' => 'invoices']) }}" @class(['is-active' => $tab === 'invoices'])>{{ __('customers.tab_invoices') }} <b>{{ \App\Support\LocalizedNumber::count($profile['invoices'] ?? $transactions->count()) }}</b></a>
-                    @if($isCustomer)<a href="{{ request()->fullUrlWithQuery(['tab' => 'payments']) }}" @class(['is-active' => $tab === 'payments'])>{{ __('customers.tab_payments') }} <b>{{ \App\Support\LocalizedNumber::count($profile['payments'] ?? 0) }}</b></a>@endif
+                    <a href="{{ request()->fullUrlWithQuery(['tab' => 'payments']) }}" @class(['is-active' => $tab === 'payments'])>{{ __('customers.tab_payments') }} <b>{{ \App\Support\LocalizedNumber::count($profile['payments'] ?? 0) }}</b></a>
                 </nav>
                 <a class="btn btn-secondary btn-sm" href="{{ route('documents.print', ['type' => $isCustomer ? 'customer-ledger' : 'supplier-ledger', 'id' => $contact->id, 'size' => 'a4', 'autoprint' => 1]) }}" target="_blank" rel="noopener"><i class="ri-printer-line" aria-hidden="true"></i>{{ __('customers.print_statement') }}</a>
             </div>
             <div class="table-responsive">
                 <table class="table">
-                    <thead><tr><th>{{ __('common.date') }}</th><th>{{ __('common.description') }}</th><th class="text-right">{{ $isCustomer ? __('customers.col_sale') : __('mobile.ledger_total_'.$type) }}</th><th class="text-right">{{ __('customers.col_paid') }}</th><th class="text-right">{{ __('customers.col_balance') }}</th></tr></thead>
+                    <thead><tr><th>{{ __('common.date') }}</th><th>{{ __('common.description') }}</th><th class="text-right">{{ $isCustomer ? __('customers.col_sale') : __('suppliers.col_purchase') }}</th><th class="text-right">{{ __('customers.col_paid') }}</th><th class="text-right">{{ __('customers.col_balance') }}</th></tr></thead>
                     <tbody>
                     @forelse($visible as $index => $row)
                         @php $isPayment = ($row['kind'] ?? 'sale') === 'payment'; @endphp
@@ -157,15 +165,15 @@
             @endif
             <section class="card rn-d-side-card">
                 <h2>{{ __('customers.quick_actions') }}</h2>
-                @if($contact->mobile)<a class="rn-d-side-action" href="tel:{{ preg_replace('/[^0-9+]/', '', (string) $contact->mobile) }}"><i class="ri-phone-line" aria-hidden="true"></i>{{ __('customers.call') }}</a>@endif
+                @if($contact->mobile)<a class="rn-d-side-action" href="tel:{{ preg_replace('/[^0-9+]/', '', (string) $contact->mobile) }}"><i class="ri-phone-line" aria-hidden="true"></i>{{ $isCustomer ? __('customers.call') : __('suppliers.call') }}</a>@endif
                 <a class="rn-d-side-action" href="{{ route('documents.print', ['type' => $isCustomer ? 'customer-ledger' : 'supplier-ledger', 'id' => $contact->id, 'size' => 'a4', 'autoprint' => 1]) }}" target="_blank" rel="noopener"><i class="ri-printer-line" aria-hidden="true"></i>{{ __('customers.print_statement') }}</a>
                 <a class="rn-d-side-action" href="{{ $editRoute }}"><i class="ri-pencil-line" aria-hidden="true"></i>{{ __('customers.edit_details') }}</a>
             </section>
         </aside>
     </div>
 </div>
-@if($isCustomer && $due > 0.004)
-    @include('customer&supplier.partials.receive-payment-dialog')
+@if($due > 0.004)
+    @include('customer&supplier.partials.receive-payment-dialog', ['mode' => $isCustomer ? 'customer' : 'supplier'])
 @endif
 @endmobile
 @endsection

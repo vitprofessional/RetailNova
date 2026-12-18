@@ -382,7 +382,7 @@ class coustomerSupplier extends Controller
     }
 
     // add supplier
-    public function addSupplier(){
+    public function addSupplier(Request $request){
         $workflow=app(\App\Services\PurchaseWorkflow::class);
         // Only the business scope is swapped for $workflow->scoped(); deleted suppliers stay out of the list.
         $data = $workflow->scoped(Supplier::withoutGlobalScope('business'))->orderBy('id','DESC')->get();
@@ -394,7 +394,105 @@ class coustomerSupplier extends Controller
             'trashedList' => $trashed,
             'openingTotal' => $openingTotal,
             'businesses' => $businesses,
+            'directory' => app(\App\Support\MobileView::class)->isMobile() ? null : $this->supplierDirectory($request),
         ]);
+    }
+
+    /** Desktop supplier list: what each supplier is owed, with filters, sorting and page totals. */
+    private function supplierDirectory(Request $request): array
+    {
+        $workflow = app(\App\Services\PurchaseWorkflow::class);
+        $dues = \App\Services\SupplierDues::class;
+        $due = $dues::dueSql();
+        $oldest = $dues::oldestUnpaidAtSql();
+        $since = $dues::overdueSince();
+        $filters = [
+            'q' => trim((string) $request->query('q', '')),
+            'status' => in_array($request->query('status'), ['with_due', 'overdue', 'settled'], true) ? $request->query('status') : 'all',
+            'sort' => in_array($request->query('sort'), ['due', 'name', 'recent', 'purchases'], true) ? $request->query('sort') : 'due',
+        ];
+        $base = fn () => $workflow->scoped(Supplier::query());
+        $search = function ($query) use ($filters) {
+            if ($filters['q'] !== '') {
+                $term = '%'.addcslashes($filters['q'], '%_\\').'%';
+                $query->where(fn ($q) => $q->where('suppliers.name', 'like', $term)->orWhere('suppliers.mobile', 'like', $term)
+                    ->orWhere('suppliers.mail', 'like', $term)->orWhere('suppliers.area', 'like', $term)->orWhere('suppliers.city', 'like', $term));
+            }
+            return $query;
+        };
+        $status = fn ($query, string $key) => match ($key) {
+            'with_due' => $query->whereRaw($due.' > 0.004'),
+            'overdue' => $query->whereRaw($due.' > 0.004')->whereRaw($oldest.' < ?', [$since]),
+            'settled' => $query->whereRaw($due.' <= 0.004'),
+            default => $query,
+        };
+        $rows = $status($search($base()), $filters['status'])
+            ->select('suppliers.*')
+            ->selectRaw($due.' AS amount_due')
+            ->selectRaw($dues::totalPurchasesSql().' AS total_purchases')
+            ->selectRaw($dues::lastPurchaseAtSql().' AS last_purchase_at')
+            ->selectRaw($dues::lastPurchaseAmountSql().' AS last_purchase_amount')
+            ->selectRaw($oldest.' AS oldest_unpaid_at');
+        match ($filters['sort']) {
+            'name' => $rows->orderBy('suppliers.name'),
+            'recent' => $rows->orderByRaw($dues::lastPurchaseAtSql().' IS NULL')->orderByDesc('last_purchase_at'),
+            'purchases' => $rows->orderByDesc('total_purchases'),
+            default => $rows->orderByDesc('amount_due')->orderByDesc('suppliers.id'),
+        };
+        $rows = $rows->paginate(20)->withQueryString();
+        $counts = [];
+        foreach (['all', 'with_due', 'overdue', 'settled'] as $key) {
+            $counts[$key] = $status($search($base()), $key)->count();
+        }
+        $totals = $base()->toBase()->selectRaw(
+            'COALESCE(SUM(CASE WHEN '.$due.' > 0 THEN '.$due.' ELSE 0 END), 0) AS payable, '
+            .'COALESCE(SUM(CASE WHEN '.$due.' > 0.004 THEN 1 ELSE 0 END), 0) AS owed, '
+            .'COALESCE(SUM(CASE WHEN '.$due.' > 0.004 AND '.$oldest.' < ? THEN '.$due.' ELSE 0 END), 0) AS overdue_amount, '
+            .'COALESCE(SUM(CASE WHEN '.$due.' > 0.004 AND '.$oldest.' < ? THEN 1 ELSE 0 END), 0) AS overdue_people, '
+            .'COUNT(*) AS people', [$since, $since]
+        )->first();
+        $monthStart = \Illuminate\Support\Carbon::now()->startOfMonth();
+        $paidMonth = \Illuminate\Support\Facades\Schema::hasTable('supplier_payments')
+            ? (float) $workflow->scoped(\App\Models\SupplierPayment::query())->where('paid_at', '>=', $monthStart->toDateString())->sum('amount')
+            : 0.0;
+
+        return [
+            'rows' => $rows,
+            'filters' => $filters,
+            'counts' => $counts,
+            'summary' => [
+                'people' => (int) ($totals->people ?? 0),
+                'payable' => (float) ($totals->payable ?? 0),
+                'owed' => (int) ($totals->owed ?? 0),
+                'overdue_amount' => (float) ($totals->overdue_amount ?? 0),
+                'overdue_people' => (int) ($totals->overdue_people ?? 0),
+                'paid_month' => $paidMonth,
+                'new_month' => $base()->where('suppliers.created_at', '>=', $monthStart)->count(),
+            ],
+            'overdueDays' => $dues::OVERDUE_DAYS,
+        ];
+    }
+
+    /** "Pay supplier": money paid against what the business owes a supplier. */
+    public function paySupplier(Request $request, int $id)
+    {
+        $supplier = app(\App\Services\PurchaseWorkflow::class)->scoped(Supplier::query())->findOrFail($id);
+        $data = $request->validate([
+            'amount' => ['required', 'numeric', 'min:0.01', 'max:999999999'],
+            'payment_method' => ['required', Rule::in(\App\Models\SupplierPayment::METHODS)],
+            'paid_at' => ['nullable', 'date', 'before_or_equal:today'],
+            'note' => ['nullable', 'string', 'max:500'],
+        ]);
+        $payment = app(\App\Services\SupplierDues::class)->pay(
+            $supplier, (float) $data['amount'], $data['payment_method'], $data['paid_at'] ?? null, $data['note'] ?? null, auth('admin')->user()
+        );
+        Alert::success(__('suppliers.payment_made'), __('suppliers.payment_made_text', [
+            'amount' => \App\Support\Currency::format((float) $payment->amount), 'name' => $supplier->name,
+        ]));
+        $back = (string) $request->input('return_to', '');
+        return $back !== '' && str_starts_with($back, url('/'))
+            ? redirect()->to($back)
+            : redirect()->route('contact.ledger', ['type' => 'supplier', 'id' => $supplier->id]);
     }
 
     //save supplier
@@ -694,14 +792,22 @@ class coustomerSupplier extends Controller
                 ->where('businessId', $businessId)
                 ->where('supplier_id', $contact->id)
                 ->orderByDesc('purchase_date')->orderByDesc('id')->get();
+            $hasSupplierPayments = \Illuminate\Support\Facades\Schema::hasTable('supplier_payments');
+            $paidLaterByInvoice = $hasSupplierPayments && $invoices->isNotEmpty()
+                ? \App\Models\SupplierPaymentAllocation::query()->whereIn('purchase_invoice_id', $invoices->pluck('id'))
+                    ->selectRaw('purchase_invoice_id, SUM(amount) AS amount')->groupBy('purchase_invoice_id')->pluck('amount', 'purchase_invoice_id')
+                : collect();
             foreach ($invoices as $invoice) {
                 $transactions->push([
+                    'kind' => 'purchase',
                     'date' => $invoice->purchase_date ?? $invoice->created_at,
+                    'sort_at' => $invoice->created_at,
                     'reference' => $invoice->invoice ?: __('purchases.invoice').' #'.$invoice->id,
                     'url' => route('purchase.invoice.show', ['id' => $invoice->id]),
                     'description' => __('mobile.ledger_purchase'),
                     'total' => (float) $invoice->grand_total,
-                    'paid' => (float) $invoice->paid_amount,
+                    // Money paid later is its own payment row; the purchase keeps what was paid at the time.
+                    'paid' => max(0, round((float) $invoice->paid_amount - (float) ($paidLaterByInvoice[$invoice->id] ?? 0), 2)),
                     'due' => (float) $invoice->due_amount,
                     'tone' => 'warning',
                 ]);
@@ -715,18 +821,62 @@ class coustomerSupplier extends Controller
                 ->orderByDesc('purchase_date')->orderByDesc('id')->get();
             foreach ($legacyLines as $line) {
                 $total = (float) ($line->grandTotal ?? $line->totalAmount ?? 0);
+                $paidLater = $hasSupplierPayments ? (float) \App\Models\SupplierPaymentAllocation::query()->where('purchase_product_id', $line->id)->sum('amount') : 0.0;
                 $transactions->push([
+                    'kind' => 'purchase',
+                    'sort_at' => $line->created_at,
+                    'paid_later' => $paidLater,
                     'date' => $line->purchase_date ?? $line->created_at,
                     'reference' => $line->invoice ?: __('purchases.invoice').' #'.$line->id,
                     'url' => route('purchaseView', ['id' => $line->id]),
                     'description' => $line->product?->name ?: __('mobile.ledger_purchase'),
                     'total' => $total,
-                    'paid' => (float) ($line->paidAmount ?? 0),
+                    'paid' => max(0, round((float) ($line->paidAmount ?? 0) - $paidLater, 2)),
                     'due' => (float) ($line->dueAmount ?? max(0, $total - (float) ($line->paidAmount ?? 0))),
                     'tone' => 'warning',
                 ]);
             }
-            $transactions = $transactions->sortByDesc(fn ($row) => $row['date'] ? \Illuminate\Support\Carbon::parse($row['date'])->timestamp : 0)->values();
+            $supplierPayments = $hasSupplierPayments
+                ? \App\Models\SupplierPayment::withoutGlobalScope('business')->where('businessId', $businessId)
+                    ->where('supplier_id', $contact->id)->with('payer')->orderByDesc('paid_at')->orderByDesc('id')->get()
+                : collect();
+            foreach ($supplierPayments as $payment) {
+                $transactions->push([
+                    'kind' => 'payment',
+                    'date' => $payment->paid_at,
+                    'sort_at' => $payment->created_at,
+                    'reference' => __('customers.method_'.$payment->payment_method),
+                    'url' => null,
+                    'description' => __('suppliers.payment_made_row'),
+                    'total' => 0.0,
+                    'paid' => (float) $payment->amount,
+                    'due' => 0.0,
+                    'payment_method' => $payment->payment_method,
+                    'receiver' => $payment->payer?->fullName,
+                    'note' => $payment->note,
+                    'tone' => 'success',
+                ]);
+            }
+            $transactions = $transactions->sortByDesc(fn ($row) => [
+                $row['date'] ? \Illuminate\Support\Carbon::parse($row['date'])->toDateString() : '0000-00-00',
+                !empty($row['sort_at']) ? \Illuminate\Support\Carbon::parse($row['sort_at'])->timestamp : 0,
+            ])->values();
+
+            $now = \Illuminate\Support\Carbon::now();
+            $ageing = ['current' => 0.0, 'late' => 0.0, 'old' => 0.0];
+            $unpaid = app(\App\Services\SupplierDues::class)->unpaid($contact);
+            foreach ($unpaid as $unit) {
+                $age = $unit['at'] ? \Illuminate\Support\Carbon::parse($unit['at'])->diffInDays($now) : 0;
+                $ageing[$age > 60 ? 'old' : ($age > 30 ? 'late' : 'current')] += $unit['due'];
+            }
+            $oldestUnit = $unpaid->first();
+            $profile = [
+                'invoices' => $invoices->count() + $legacyLines->count(),
+                'payments' => $supplierPayments->count(),
+                'last_payment' => $supplierPayments->first(),
+                'ageing' => $ageing,
+                'oldest_unpaid' => $oldestUnit ? (object) ['created_at' => $oldestUnit['at']] : null,
+            ];
         }
 
         $summary = [

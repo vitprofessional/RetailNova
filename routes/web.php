@@ -216,6 +216,9 @@ Route::middleware([\App\Http\Middleware\SuperAdmin::class, 'auth:admin', \App\Ht
         'saveCustomer'
     ])->name('saveCustomer');
 
+    // money paid later to a supplier against what the business owes
+    Route::post('/supplier/{id}/payment', [coustomerSupplier::class, 'paySupplier'])
+        ->whereNumber('id')->name('suppliers.payment.store');
     // money a customer pays later against what they owe
     Route::post('/customer/{id}/payment', [coustomerSupplier::class, 'receiveCustomerPayment'])
         ->whereNumber('id')->name('customers.payment.store');
