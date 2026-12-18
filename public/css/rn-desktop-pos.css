@@ -253,8 +253,11 @@ body.rn-app .rn-pos-actions .btn:disabled{opacity:.5}
   .rn-pos.is-grid .rn-pos-catalog{height:520px}
 }
 
-/* Warranty is shown on the line being worked on, or when it has a value */
-.rn-pos #newSaleItemsTable tr.rn-sale-product-row:not(.is-current):not(.has-warranty)>td:nth-child(4){display:none!important}
+/* Warranty appears only when the line has one, or when the cashier asks for it (+ Warranty) */
+.rn-pos #newSaleItemsTable tr.rn-sale-product-row:not(.has-warranty):not(.show-warranty)>td:nth-child(4){display:none!important}
+.rn-pos-add-warranty{display:none;margin-top:2px;padding:0;border:0;background:none;color:var(--rn-teal);font-size:12px;font-weight:600}
+.rn-pos-add-warranty:hover{text-decoration:underline}
+.rn-pos #newSaleItemsTable tr.is-current:not(.has-warranty):not(.show-warranty) .rn-pos-add-warranty{display:inline-block}
 .rn-pos.is-grid #newSaleItemsTable tr>td:nth-child(4)::after{content:none}
 .rn-pos.is-grid .rn-pos-actions{grid-template-columns:1fr 1fr}
 .rn-pos.is-grid .rn-pos-actions .rn-pos-pay-btn{grid-column:1/-1;order:-1}

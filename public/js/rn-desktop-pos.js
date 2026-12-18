@@ -128,6 +128,12 @@
     if (!cell) return;
     var meta = cell.querySelector('.rn-pos-line-meta');
     if (!meta) { meta = document.createElement('small'); meta.className = 'rn-pos-line-meta'; cell.appendChild(meta); }
+    if (!cell.querySelector('.rn-pos-add-warranty') && row.querySelector('.warrantyDays')) {
+      var add = document.createElement('button');
+      add.type = 'button'; add.className = 'rn-pos-add-warranty'; add.textContent = '+ ' + t('Warranty');
+      add.addEventListener('click', function () { row.classList.add('show-warranty'); var w = row.querySelector('.warrantyDays'); if (w) { w.focus(); } });
+      cell.appendChild(add);
+    }
     var w = row.querySelector('.warrantyDays');
     row.classList.toggle('has-warranty', !!(w && w.value));
     var stock = (row.querySelector('.rn-product-stock') || {}).textContent;

@@ -22,7 +22,7 @@
      data-i18n-restored="{{ __('sales.pos_restored') }}" data-i18n-restore-failed="{{ __('sales.pos_restore_failed') }}"
      data-i18n-held="{{ __('sales.pos_held') }}" data-i18n-hold-empty="{{ __('sales.pos_hold_empty') }}" data-i18n-recalled="{{ __('sales.pos_recalled') }}"
      data-i18n-no-held="{{ __('sales.pos_no_held') }}" data-i18n-held-items="{{ __('sales.pos_held_items') }}" data-i18n-delete-held="{{ __('sales.pos_delete_held') }}"
-     data-i18n-stock="{{ __('sales.pos_stock_left') }}" data-i18n-walk-in="{{ __('sales.use_walk_in_customer') }}">
+     data-i18n-stock="{{ __('sales.pos_stock_left') }}" data-i18n-warranty="{{ __('sales.pos_warranty') }}" data-i18n-walk-in="{{ __('sales.use_walk_in_customer') }}">
 
     @if($errors->any())
         <div class="alert alert-danger rn-pos-alert" role="alert">@foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach</div>
