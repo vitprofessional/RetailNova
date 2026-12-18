@@ -9,9 +9,7 @@
   // Desktop catalog cards can deep-link a product into the normal sale flow.
   // The product is selected only after the signed-in customer's authorized
   // catalog has populated the existing select control.
-  let requestedProduct = window.matchMedia('(min-width: 1024px)').matches
-    ? new URLSearchParams(window.location.search).get('addProduct')
-    : null;
+  let requestedProduct = new URLSearchParams(window.location.search).get('addProduct');
   const customerForRequestedProduct = document.getElementById('customerName');
   const consumeRequestedProduct = () => {
     if (!requestedProduct || product.disabled || customerForRequestedProduct?.dataset.customerReady !== '1') return;
