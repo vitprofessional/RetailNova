@@ -10,6 +10,19 @@
   var endpoint = form.action;
   var labels = {empty: document.documentElement.lang === 'bn' ? 'কোনো ফল পাওয়া যায়নি' : 'No results found'};
 
+  var shell = document.querySelector('[data-desktop-shell]');
+  var toggle = document.querySelector('[data-rn-search-toggle]');
+  function openSearch() {
+    if (shell) shell.classList.add('is-search-open');
+    input.focus(); input.select();
+  }
+  function closeSearch() {
+    close();
+    if (shell) shell.classList.remove('is-search-open');
+  }
+  if (toggle) toggle.addEventListener('click', function () {
+    if (shell && shell.classList.contains('is-search-open')) closeSearch(); else openSearch();
+  });
   function close() {
     results.hidden = true;
     input.setAttribute('aria-expanded', 'false');
@@ -58,16 +71,19 @@
     if (event.key === 'ArrowDown' && !results.hidden) { event.preventDefault(); select(active + 1); }
     else if (event.key === 'ArrowUp' && !results.hidden) { event.preventDefault(); select(active < 0 ? items.length - 1 : active - 1); }
     else if (event.key === 'Enter' && !results.hidden && items[active]) { event.preventDefault(); items[active].click(); }
-    else if (event.key === 'Escape') close();
+    else if (event.key === 'Escape') { closeSearch(); if (toggle) toggle.focus(); }
   });
-  document.addEventListener('click', function (event) { if (!form.contains(event.target)) close(); });
+  document.addEventListener('click', function (event) {
+    if (form.contains(event.target) || (toggle && toggle.contains(event.target))) return;
+    if (input.value.trim() === '') closeSearch(); else close();
+  });
   document.addEventListener('keydown', function (event) {
     var target = event.target;
     var typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault(); input.focus(); input.select();
+      event.preventDefault(); openSearch();
     } else if (!typing && !event.ctrlKey && !event.metaKey && !event.altKey && event.key === 'F2') {
-      var sale = document.querySelector('.rn-d-new-sale'); if (sale) { event.preventDefault(); window.location.assign(sale.href); }
+      var sale = document.querySelector('[data-desktop-hotkey="F2"]'); if (sale) { event.preventDefault(); window.location.assign(sale.href); }
     } else if (!typing && !event.ctrlKey && !event.metaKey && !event.altKey && event.key === 'F3') {
       var purchase = document.querySelector('[data-desktop-hotkey="F3"]'); if (purchase) { event.preventDefault(); window.location.assign(purchase.href); }
     } else if (!typing && !event.ctrlKey && !event.metaKey && !event.altKey && event.key === 'F4') {
