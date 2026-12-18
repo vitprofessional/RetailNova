@@ -102,4 +102,10 @@ return [
     'product_more_tools' => 'আরও কাজ',
     'product_stock_label' => 'স্টক',
     'product_stock_suffix' => 'টি',
+    'home_invoice_count' => 'আজ :countটি চালান',
+    'home_cash_account_note' => 'ক্যাশ হিসাবের ব্যালান্স',
+    'home_collect_due_short' => 'টাকা আদায়',
+    'home_reports' => 'রিপোর্ট',
+    'home_reports_note' => 'বিক্রি, স্টক আর লাভ',
+    'home_sales_this_week' => 'এই সপ্তাহের বিক্রি',
 ];

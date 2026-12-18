@@ -102,4 +102,10 @@ return [
     'product_more_tools' => 'More tools',
     'product_stock_label' => 'Stock',
     'product_stock_suffix' => '',
+    'home_invoice_count' => ':count invoices today',
+    'home_cash_account_note' => 'Balance of the cash account',
+    'home_collect_due_short' => 'Collect money',
+    'home_reports' => 'Reports',
+    'home_reports_note' => 'Sales, stock and profit',
+    'home_sales_this_week' => 'Sales this week',
 ];

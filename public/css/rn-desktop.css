@@ -35,58 +35,9 @@
   body.rn-app .content-page .btn-primary{border-color:var(--rn-teal)!important;background:var(--rn-teal)!important;color:#fff!important;box-shadow:none!important}
   body.rn-app .content-page .btn-outline-primary{border-color:var(--rn-teal)!important;color:var(--rn-teal)!important}
   body.rn-app .content-page .btn-outline-primary:hover{background:var(--rn-teal-tint)!important;color:var(--rn-ink)!important}
-  .rn-d-home{width:100%;margin:0;padding:0 0 1px;color:var(--rn-text);font-family:"Hind Siliguri",sans-serif}
-  .rn-d-home-header{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:54px;margin:0 0 14px}
-  .rn-d-home-greeting{min-width:0}
-  .rn-d-home-greeting h1{margin:0;color:var(--rn-ink);font:800 28px/1.2 "Anek Bangla","Hind Siliguri",sans-serif;white-space:nowrap}
-  .rn-d-home-greeting p{margin:3px 0 0;color:var(--rn-secondary);font-size:13px;line-height:1.25}
-  .rn-d-attention{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:none}
-  .rn-d-attention>strong{color:var(--rn-ink);font-size:14px;white-space:nowrap}
-  .rn-d-attention-chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 10px;border:1px solid var(--rn-line);border-radius:999px;background:#fff;color:var(--rn-text);text-decoration:none;font-size:12.5px;font-weight:600;white-space:nowrap}
-  .rn-d-attention-chip:hover{border-color:var(--rn-teal);background:var(--rn-teal-tint)}
-  .rn-d-attention-chip>i{width:8px;height:8px;border-radius:50%;background:var(--rn-teal);flex:none}
-  .rn-d-attention-chip.rn-tone-gold>i{background:var(--rn-gold)}.rn-d-attention-chip.rn-tone-red>i{background:var(--rn-khata-red)}
-  .rn-d-home-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 14px}
-  .rn-d-home-kpi{position:relative;display:flex;min-width:0;height:118px;flex-direction:column;padding:12px 15px;border:1px solid var(--rn-line);border-radius:16px;background:#fff}
-  .rn-d-home-kpi-heading{display:flex;min-width:0;align-items:center;gap:9px;color:var(--rn-secondary);font-size:13px;font-weight:600;white-space:nowrap}
-  .rn-d-home-kpi-icon{display:grid;width:34px;height:34px;place-items:center;border-radius:10px;background:var(--rn-teal-tint);color:var(--rn-teal);font-size:18px;flex:none}
-  .rn-d-home-kpi.rn-tone-gold .rn-d-home-kpi-icon{background:#fbf3df;color:#8a5a00}.rn-d-home-kpi.rn-tone-red .rn-d-home-kpi-icon{background:#f9e8e7;color:var(--rn-khata-red)}.rn-d-home-kpi.rn-tone-green .rn-d-home-kpi-icon{background:#e6f4ee;color:#15803d}
-  .rn-d-home-kpi>svg{position:absolute;top:14px;right:14px;width:28%;height:28px;overflow:visible}
-  .rn-d-home-kpi>svg polyline{fill:none;stroke:var(--rn-teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .rn-d-home-kpi.rn-tone-gold>svg polyline{stroke:var(--rn-gold)}.rn-d-home-kpi.rn-tone-red>svg polyline{stroke:var(--rn-khata-red)}.rn-d-home-kpi.rn-tone-green>svg polyline{stroke:#15803d}
-  .rn-d-home-kpi>strong{display:block;margin-top:4px;color:var(--rn-ink);font:800 30px/1.05 "Anek Bangla","Hind Siliguri",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .rn-d-home-kpi.rn-tone-red>strong{color:var(--rn-khata-red)}
-  .rn-d-home-kpi-note{display:block;margin-top:4px;color:var(--rn-secondary);font-size:12px;line-height:1.2;white-space:nowrap}
-  .rn-d-home-kpi-note .is-positive{color:var(--rn-teal);font-weight:700}.rn-d-home-kpi-note .is-negative{color:var(--rn-khata-red);font-weight:700}
-  .rn-d-home-workbench{display:grid;grid-template-columns:minmax(0,1.42fr) repeat(3,minmax(0,1fr));grid-template-rows:150px 150px;gap:14px;margin:0 0 15px}
-  .rn-d-home-sale{position:relative;display:flex;grid-column:1;grid-row:1/span 2;min-width:0;flex-direction:column;justify-content:space-between;overflow:hidden;padding:22px 24px 18px 29px;border-radius:16px;background:var(--rn-ink);color:#fff}
-  .rn-d-home-sale:before,.rn-d-home-sale:after{position:absolute;top:0;bottom:0;left:9px;border-left:2px solid var(--rn-gold);opacity:.78;content:""}.rn-d-home-sale:after{left:14px}
-  .rn-d-home-sale-hitarea{position:absolute;inset:0;z-index:0}
-  .rn-d-home-hotkey{position:absolute;top:14px;right:15px;z-index:1;padding:3px 8px;border-radius:7px;background:var(--rn-gold);color:var(--rn-ink);font:700 12px "Hind Siliguri",sans-serif}
-  .rn-d-home-sale-mark{display:grid;width:72px;height:72px;place-items:center;border-radius:14px;background:var(--rn-gold);color:var(--rn-ink);font-size:36px}
-  .rn-d-home-sale-copy{position:relative;z-index:1;margin-top:8px}.rn-d-home-sale-copy>span{color:#c6d9d7;font-size:13px}.rn-d-home-sale-copy h2{margin:0;color:#fff;font:800 40px/1.1 "Anek Bangla","Hind Siliguri",sans-serif}.rn-d-home-sale-copy p{margin:4px 0 0;color:#e2eeed;font-size:14px;white-space:nowrap}
-  .rn-d-home-sale-links{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:11px;border-top:1px solid rgb(255 255 255 / 16%)}
-  .rn-d-home-sale-links a{display:inline-flex;align-items:center;gap:6px;padding:5px 0;color:#e2eeed;text-decoration:none;font-size:12.5px;white-space:nowrap}.rn-d-home-sale-links a:hover{color:var(--rn-gold)}.rn-d-home-sale-links b{display:grid;min-width:20px;height:20px;place-items:center;border-radius:50%;background:rgb(255 255 255 / 14%);font-size:11px}
-  .rn-d-home-action{position:relative;display:flex;min-width:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:13px;padding:14px 19px;border:1px solid var(--rn-line);border-radius:16px;background:#fff;color:var(--rn-text);text-decoration:none;transition:background .15s,border-color .15s}
-  .rn-d-home-action:hover{border-color:var(--rn-teal);background:var(--rn-teal-tint);color:var(--rn-text)}
-  .rn-d-home-action-icon{display:grid;width:52px;height:52px;place-items:center;border-radius:13px;background:var(--rn-teal-tint);color:var(--rn-teal);font-size:26px}
-  .rn-d-home-action-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:2px}.rn-d-home-action-copy strong{overflow:hidden;color:var(--rn-ink);font:700 20px/1.1 "Anek Bangla","Hind Siliguri",sans-serif;text-overflow:ellipsis;white-space:nowrap}.rn-d-home-action-copy small{overflow:hidden;color:var(--rn-secondary);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
-  .rn-d-home-action>kbd{position:absolute;top:12px;right:13px;padding:2px 6px;border:1px solid var(--rn-line);border-radius:5px;background:var(--rn-paper);color:var(--rn-secondary);font:600 10px "Hind Siliguri",sans-serif}
-  .rn-d-home-action-arrow{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rn-teal);font-size:20px}
-  .rn-d-home-recent{margin:0;padding:0}.rn-d-home-recent>header{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}.rn-d-home-recent>header h2{margin:0;color:var(--rn-ink);font:700 20px/1.1 "Anek Bangla","Hind Siliguri",sans-serif}.rn-d-home-recent>header>a{color:var(--rn-teal);text-decoration:none;font-size:13px;font-weight:600}
-  .rn-d-home-receipts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-  .rn-d-receipt{display:flex;min-width:0;min-height:124px;flex-direction:column;gap:5px;padding:10px 12px;border:1px solid var(--rn-line);border-radius:14px;background:#fff;color:inherit;text-decoration:none}
-  .rn-d-receipt:hover{border-color:var(--rn-teal);background:var(--rn-teal-tint)}
-  .rn-d-receipt-head{display:flex;min-width:0;align-items:center;gap:8px}.rn-d-receipt-icon{display:grid;width:30px;height:30px;flex:none;place-items:center;border-radius:50%;background:var(--rn-teal-tint);color:var(--rn-ink);font-size:14px;font-weight:700}.rn-d-receipt-head>strong{overflow:hidden;color:var(--rn-ink);font-size:13px;text-overflow:ellipsis;white-space:nowrap}
-  .rn-d-receipt-amount{overflow:hidden;color:var(--rn-ink);font:800 22px/1.1 "Anek Bangla","Hind Siliguri",sans-serif;font-variant-numeric:tabular-nums;text-overflow:ellipsis;white-space:nowrap}
-  .rn-d-receipt-meta{overflow:hidden;color:var(--rn-secondary);font-size:11.5px;text-overflow:ellipsis;white-space:nowrap}
-  .rn-d-receipt em{align-self:flex-start;padding:2px 8px;border-radius:999px;background:var(--rn-teal-tint);color:var(--rn-teal);font-size:11.5px;font-style:normal;font-weight:700;white-space:nowrap}.rn-d-receipt em.is-due{background:#f9e8e7;color:var(--rn-khata-red)}
-  .rn-d-receipt-invoice{display:none}
-  .rn-d-home-empty{grid-column:1/-1;margin:12px 0;color:var(--rn-secondary);text-align:center}
-  @media (max-width:1279px){.rn-d-home-header{align-items:flex-start;flex-direction:column;gap:8px}.rn-d-attention{width:100%;justify-content:flex-start;flex-wrap:wrap}.rn-d-home-greeting h1{font-size:25px}.rn-d-home-kpi{padding-inline:11px}.rn-d-home-kpi>strong{font-size:26px}.rn-d-home-kpi-note{font-size:11px}.rn-d-home-workbench{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:10px}.rn-d-home-sale{padding-inline:21px}.rn-d-home-action{padding:12px 14px;gap:9px}.rn-d-home-action-icon{width:44px;height:44px;flex:none}.rn-d-home-action-copy strong{font-size:17px}.rn-d-home-action-copy small{font-size:11px}.rn-d-home-receipts{gap:8px}.rn-d-receipt{padding-inline:9px}.rn-d-receipt-amount{font-size:19px}}  @media (max-width:1279px){.rn-d-main-nav>.rn-d-nav-item{flex-basis:110px;min-width:110px}.rn-d-main-nav{justify-content:flex-start}.rn-d-section-nav{justify-content:flex-start}}
 }
 
-@media (min-width:1024px){
+@media all{
   .rn-d-products{width:100%;max-width:1360px;margin:0 auto;padding:8px 32px 28px;color:var(--rn-text)}
   .rn-d-products-head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 20px}
   .rn-d-products-head h1{margin:0;color:var(--rn-ink);font:700 27px/1.2 "Anek Bangla","Hind Siliguri",sans-serif}
@@ -238,6 +189,56 @@
     .rn-d-main-nav>.rn-d-nav-item{padding:0 8px;font-size:13px}
   }
 
+  /* ---------- dashboard ---------- */
+  .rn-d-home{width:100%;padding:12px 0 28px;color:var(--rn-text)}
+  .rn-d-home-header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 22px}
+  .rn-d-home-greeting h1{margin:0;color:var(--rn-ink);font-size:26px;font-weight:700;line-height:1.2}
+  .rn-d-home-greeting p{margin:4px 0 0;color:#64748B;font-size:14px}
+  .rn-d-home-new-sale{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;background:var(--rn-gold);color:var(--rn-ink);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+  .rn-d-home-new-sale:hover{background:#E9A623;color:var(--rn-ink);text-decoration:none}
+  .rn-d-home-new-sale i{font-size:19px}
+  .rn-d-home-new-sale kbd{padding:0 5px;border:1px solid rgb(14 59 58 / 30%);border-radius:4px;background:transparent!important;box-shadow:none;color:var(--rn-ink);font-size:11px;font-weight:600}
+
+  .rn-d-home-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 16px}
+  .rn-d-home-kpi{display:flex;min-width:0;flex-direction:column;padding:22px;border-radius:18px;background:#D6F0EC;color:#0E5B57}
+  .rn-d-home-kpi.rn-tone-gold{background:#FFF0CC;color:#7A5200}
+  .rn-d-home-kpi.rn-tone-red{background:#FDE2DF;color:#8E241E}
+  .rn-d-home-kpi.rn-tone-blue{background:#E3EEFF;color:#1E3F7A}
+  .rn-d-home-kpi-icon{display:grid;width:46px;height:46px;place-items:center;border-radius:14px;background:rgb(255 255 255 / 65%);font-size:23px}
+  .rn-d-home-kpi-label{margin-top:16px;font-size:13.5px;font-weight:600;opacity:.85}
+  .rn-d-home-kpi>strong{display:block;overflow:hidden;margin-top:2px;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.02em;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rn-d-home-kpi>small{margin-top:3px;overflow:hidden;font-size:12.5px;opacity:.78;text-overflow:ellipsis;white-space:nowrap}
+
+  .rn-d-home-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:stretch}
+  .rn-d-home-actions h2,.rn-d-home-week h2{margin:0;color:var(--rn-ink);font-size:15px;font-weight:600}
+  .rn-d-home-action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+  .rn-d-home-action{display:flex;min-width:0;flex-direction:column;align-items:center;gap:8px;padding:26px 14px;border:1px solid transparent;border-radius:16px;background:#fff;color:var(--rn-ink);text-align:center;text-decoration:none;transition:border-color .15s,transform .15s}
+  .rn-d-home-action:hover{border-color:var(--rn-line);color:var(--rn-ink);text-decoration:none;transform:translateY(-1px)}
+  .rn-d-home-action:focus-visible{outline:2px solid var(--rn-teal);outline-offset:2px}
+  .rn-d-home-action-icon{display:grid;width:54px;height:54px;place-items:center;border-radius:16px;background:#E6F2F1;color:#14736F;font-size:25px}
+  .rn-d-home-action.rn-tone-gold .rn-d-home-action-icon{background:#FFF0CC;color:#9A6A0B}
+  .rn-d-home-action.rn-tone-red .rn-d-home-action-icon{background:#FDE2DF;color:#B8322A}
+  .rn-d-home-action.rn-tone-blue .rn-d-home-action-icon{background:#E3EEFF;color:#2E5AAC}
+  .rn-d-home-action.rn-tone-purple .rn-d-home-action-icon{background:#F1EAFE;color:#5B3AA8}
+  .rn-d-home-action.rn-tone-green .rn-d-home-action-icon{background:#E7F4EC;color:#1E7A4C}
+  .rn-d-home-action strong{margin-top:4px;font-size:14.5px;font-weight:600}
+  .rn-d-home-action small{max-width:100%;overflow:hidden;margin-top:-4px;color:#64748B;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+
+  .rn-d-home-week{display:flex;flex-direction:column;padding:20px 24px;border-radius:16px;background:#fff}
+  .rn-d-home-week>header{display:flex;align-items:center;justify-content:space-between}
+  .rn-d-home-week>header>span{color:#64748B;font-size:13px;font-variant-numeric:tabular-nums}
+  .rn-d-home-bars{display:flex;flex:1;min-height:260px;align-items:stretch;justify-content:space-between;gap:14px;margin-top:16px}
+  .rn-d-home-bar{position:relative;display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}
+  .rn-d-home-bar-fill{display:block;width:100%;max-width:46px;min-height:4px;border-radius:9px;background:#BFE3DE}
+  .rn-d-home-bar.is-today .rn-d-home-bar-fill{background:var(--rn-gold)}
+  .rn-d-home-bar-label{flex:none;color:#7A8C8A;font-size:12px}
+  .rn-d-home-bar-value{flex:none;color:#7A8C8A;font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0;transition:opacity .15s}
+  .rn-d-home-bar:hover .rn-d-home-bar-value,.rn-d-home-bar.is-today .rn-d-home-bar-value{opacity:1}
+  .rn-d-home-bar.is-today .rn-d-home-bar-value{color:var(--rn-ink);font-weight:600}
+  @media (max-width:1279px){
+    .rn-d-home-lower{grid-template-columns:1fr}
+    .rn-d-home-kpi>strong{font-size:26px}
+  }
 }
 
 /* ---------- Corporate B: shared skin for every desktop page ---------- */

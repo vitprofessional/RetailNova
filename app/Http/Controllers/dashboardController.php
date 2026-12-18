@@ -30,6 +30,7 @@ class dashboardController extends Controller
 
         return view('dashboard', [
             'adminUser' => $admin,
+            'dashboardBusinessName' => (string) ($currencySetup?->businessName ?? ''),
             'dashboardCurrencySymbol' => $currencySetup?->currencySymbol
                 ?: (!$admin?->businessId ? \App\Support\Currency::symbol() : ''),
             'dashboardCurrencyPosition' => $currencySetup?->currencyPosition === 'right' ? 'right' : 'left',

@@ -82,10 +82,10 @@ class DesktopDashboardTodayTest extends TestCase
         $this->actingAs($actor, 'admin')->get(route('dashboard'))
             ->assertOk()
             ->assertSee('data-desktop-home', false)
-            ->assertSee(__('desktop.home_attention'))
             ->assertSee(__('desktop.home_quick_actions'))
-            ->assertSee(__('desktop.home_recent_sales'))
-            ->assertSee('rn-d-home-receipts', false)
+            ->assertSee(__('desktop.home_sales_this_week'))
+            ->assertSee('rn-d-home-bars', false)
+            ->assertSee('North Store')
             ->assertDontSee('data-desktop-section-nav', false)
             ->assertDontSee('rn-financial-chart', false);
         $this->assertSame(6, substr_count($this->get(route('dashboard'))->getContent(), 'data-desktop-quick-action'));
