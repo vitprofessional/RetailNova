@@ -308,7 +308,7 @@
                     var initial = window.RNAvatar?.initial(productName);
                     if (window.RNAvatar) image.classList.add(window.RNAvatar.toneClass(productName));
                     if (initial) image.textContent = initial;
-                    else { image.classList.add('is-product-icon'); image.innerHTML = '<i class="ri-box-3-line" aria-hidden="true"></i>'; }
+                    else { image.classList.add('is-product-icon'); image.innerHTML = '<i class="ri-archive-line" aria-hidden="true"></i>'; }
                 }
                 item.appendChild(image);
                 var body = document.createElement('div');

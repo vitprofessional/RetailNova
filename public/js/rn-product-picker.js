@@ -53,7 +53,7 @@
         const initial = window.RNAvatar?.initial(item.name);
         if (window.RNAvatar) fallback.classList.add(window.RNAvatar.toneClass(item.name));
         if (initial) fallback.textContent = initial;
-        else { const icon = document.createElement('i'); icon.className = 'ri-box-3-line'; icon.setAttribute('aria-hidden', 'true'); fallback.append(icon); }
+        else { const icon = document.createElement('i'); icon.className = 'ri-archive-line'; icon.setAttribute('aria-hidden', 'true'); fallback.append(icon); }
         button.append(fallback);
       }
       const badge = document.createElement('span');
