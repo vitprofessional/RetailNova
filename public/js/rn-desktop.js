@@ -80,6 +80,8 @@
   document.addEventListener('keydown', function (event) {
     var target = event.target;
     var typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+    // The sale screen uses the function keys for its own work (quantity, customer, discount, hold…).
+    if (/^F[0-9]{1,2}$/.test(event.key) && document.querySelector('[data-rn-desktop-pos]')) return;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault(); openSearch();
     } else if (!typing && !event.ctrlKey && !event.metaKey && !event.altKey && event.key === 'F2') {
@@ -218,3 +220,11 @@
     show(kind, title, message);
   };
 
+  // A finished sale or purchase ends the remembered cart, so the next one starts empty.
+  try {
+    if (/\/generate\/invoice\/|\/purchase\/invoices\//.test(location.pathname) && /\/new\/sale|\/add\/purchase/.test(document.referrer || '')) {
+      Object.keys(localStorage).filter(function (key) { return key.indexOf('rn-cart-sale-') === 0 || key.indexOf('rn-cart-purchase-') === 0; })
+        .forEach(function (key) { localStorage.removeItem(key); });
+    }
+  } catch (_) {}
+})();

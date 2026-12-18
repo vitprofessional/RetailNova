@@ -520,7 +520,8 @@ class SalesRegressionTest extends TestCase
                 $this->assertCount(1,$xpath->query('//*[@id="saveSaleForm"]//*[@name="'.$name.'"]'),$locale.' '.$name);
             }
             $this->assertCount(2,$xpath->query('//*[@id="saveSaleForm"]//button[@type="submit" and @disabled]'));
-            $this->assertCount(1,$xpath->query('//a[@data-sale-back and @href="'.route('saleList').'"]'));
+            // Desktop POS reaches the sales list through the section tabs; the classic form has its own back link.
+            $this->assertCount(1,$xpath->query('//a[(@data-sale-back or @data-desktop-route="saleList") and @href="'.route('saleList').'"]'));
             $this->assertCount(1,$xpath->query('//*[@id="productDetails"]'));
             $this->assertCount(1,$xpath->query('//*[@id="saleProductSearch"]'),$locale.' product search input');
             $searchLabels=$xpath->query('//label[@for="saleProductSearch"]');

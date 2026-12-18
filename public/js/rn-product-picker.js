@@ -17,6 +17,11 @@
     } catch (_) { cartState = { counts: {} }; }
     const selectedCounts = cartState.counts || (cartState.counts = {});
     let timer;
+    // The page can tell the grid what is really in the cart (after a line is removed or a cart is restored).
+    root.addEventListener('rn:product-picker:sync', event => {
+      Object.keys(selectedCounts).forEach(key => delete selectedCounts[key]);
+      Object.assign(selectedCounts, event.detail?.counts || {});
+    });
     const label = key => root.dataset[`label${key}`] || '';
     const localized = (template, count) => template.replace('__COUNT__', count.toLocaleString(document.documentElement.lang?.startsWith('bn') ? 'bn-BD' : 'en-US'));
     const setLoading = on => { waiting = on; root.classList.toggle('is-loading', on); more.disabled = on; };
@@ -106,6 +111,8 @@
         const totalCount = Object.values(selectedCounts).reduce((sum, count) => sum + Number(count || 0), 0);
         const shortName = String(item.name || '').trim().slice(0, 32);
         const addedTemplate = root.dataset.labelAdded || ':name যোগ হয়েছে · মোট :countটি';
+        // The desktop sale screen shows the cart beside the grid, so it needs no 'added' message.
+        if (!root.closest('[data-rn-desktop-pos]')) window.RNToast?.success(addedTemplate.replace(':name', shortName).replace(':count', localized('__COUNT__', totalCount)), { duration: 1500 });
       });
       return button;
     };

@@ -19,6 +19,7 @@
          data-purchase-serials-template="{{ route('ajax.purchase.serials.public', ['id' => '__ID__']) }}"
          data-product-edit-template="{{ route('editProduct', ['id' => '__ID__']) }}"></div>
 
+@mobile
 @include('sale.new-sale.header')
 @if($errors->any())<div class="alert alert-danger" role="alert">@foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach<div>{{ __('common.reopen_serial_selection_and_retry_with_the_current_sales_policy') }}</div></div>@endif
 <div class="rn-sale-layout"><div class="rn-sale-workspace">
@@ -26,6 +27,10 @@
 @include('sale.new-sale.search')
 @include('sale.new-sale.items')
 </div><aside class="rn-sale-billing" aria-label="{{ __('sales.billing_summary') }}">@include('sale.new-sale.billing')</aside></div>
+@else
+<link rel="stylesheet" href="{{ asset('css/rn-desktop-pos.css') }}?v={{ filemtime(public_path('css/rn-desktop-pos.css')) }}">
+@include('sale.new-sale.desktop')
+@endmobile
 </form>@mobile @include('sale.new-sale.mobile-pos') @endmobile</div>
 <!-- Serial selection modal for sale rows -->
 <div class="modal fade" id="saleSerialModal" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="saleSerialModalLabel" aria-hidden="true">
@@ -146,6 +151,7 @@
 @section('scripts')
     @include('customScript')
 <script src="{{ asset('js/new-sale.js') }}?v={{ filemtime(public_path('js/new-sale.js')) }}"></script>
+@desktop<script src="{{ asset('js/rn-desktop-pos.js') }}?v={{ filemtime(public_path('js/rn-desktop-pos.js')) }}" defer></script>@enddesktop
     <script>
     (function(){
         document.addEventListener('DOMContentLoaded', function(){
