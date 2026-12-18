@@ -158,3 +158,63 @@
   var reopen = document.querySelector('[data-rn-receive-payment][data-open-on-load]');
   if (reopen) reopen.click();
 })();
+
+// Desktop toasts: one place for warnings, errors and confirmations, shown under the top bar.
+(function () {
+  'use strict';
+  if (window.RNToast && window.RNToast.desktop) return;
+  var host = null;
+  function container() {
+    if (host && host.isConnected) return host;
+    host = document.createElement('div');
+    host.className = 'rn-d-toasts';
+    host.setAttribute('aria-live', 'polite');
+    document.body.appendChild(host);
+    return host;
+  }
+  var icons = { success: 'ri-checkbox-circle-line', warning: 'ri-error-warning-line', error: 'ri-close-circle-line', info: 'ri-information-line' };
+  function show(kind, title, message, options) {
+    options = options || {};
+    if (!title && !message) return null;
+    var box = container();
+    var key = kind + '|' + (title || '') + '|' + (message || '');
+    // The same message twice in a row only refreshes the one on screen.
+    var existing = box.querySelector('[data-key="' + (window.CSS && CSS.escape ? CSS.escape(key) : key) + '"]');
+    if (existing) existing.remove();
+    var toast = document.createElement('div');
+    toast.className = 'rn-d-toast is-' + kind;
+    toast.dataset.key = key;
+    toast.setAttribute('role', kind === 'error' || kind === 'warning' ? 'alert' : 'status');
+    var icon = document.createElement('i'); icon.className = icons[kind] || icons.info; icon.setAttribute('aria-hidden', 'true');
+    var body = document.createElement('div');
+    if (title && message) { var strong = document.createElement('strong'); strong.textContent = title; body.appendChild(strong); }
+    var text = document.createElement('span'); text.textContent = message || title; body.appendChild(text);
+    toast.appendChild(icon); toast.appendChild(body);
+    if (options.action) {
+      var action = document.createElement('button'); action.type = 'button'; action.className = 'rn-d-toast-action'; action.textContent = options.action.label;
+      action.addEventListener('click', function () { toast.remove(); options.action.run(); });
+      toast.appendChild(action);
+    }
+    var close = document.createElement('button'); close.type = 'button'; close.setAttribute('aria-label', 'Close'); close.textContent = '×';
+    close.addEventListener('click', function () { toast.remove(); });
+    toast.appendChild(close);
+    box.appendChild(toast);
+    while (box.children.length > 4) box.firstChild.remove();
+    var duration = options.duration || (kind === 'error' ? 7000 : kind === 'warning' ? 5500 : 2600);
+    setTimeout(function () { toast.remove(); }, duration);
+    return toast;
+  }
+  window.RNToast = {
+    desktop: true,
+    success: function (message, options) { return show('success', '', message, options); },
+    info: function (message, options) { return show('info', '', message, options); },
+    warning: function (message, options) { return show('warning', '', message, options); },
+    error: function (message, options) { return show('error', '', message, options); },
+    undo: function (message, callback) { return show('info', '', message, { action: { label: 'Undo', run: callback }, duration: 6000 }); },
+    show: show
+  };
+  window.showToast = function (title, message, icon) {
+    var kind = icon === 'error' ? 'error' : icon === 'warning' ? 'warning' : icon === 'success' ? 'success' : 'info';
+    show(kind, title, message);
+  };
+
